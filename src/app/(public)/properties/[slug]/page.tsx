@@ -8,17 +8,17 @@ import {
   PhoneIcon,
   StarIcon,
   UserIcon,
-  UsersIcon,
 } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { AmenityIcon } from "@/components/public/amenity-icon";
+import { AmenityList } from "@/components/public/amenity-list";
 import { InquiryForm } from "@/components/public/inquiry-form";
 import { PropertyGallery } from "@/components/public/property-gallery";
 import { ReportDialog } from "@/components/public/report-dialog";
+import { RoomList } from "@/components/public/room-list";
 import { SampleBadge } from "@/components/public/sample-badge";
 import { ShareButton } from "@/components/public/share-button";
 import { Badge } from "@/components/ui/badge";
@@ -103,16 +103,7 @@ async function PropertyContent({ params }: { params: PageProps<"/properties/[slu
 
           {property.amenities.length > 0 && (
             <Section title="Amenities">
-              <ul className="grid gap-3 sm:grid-cols-2">
-                {property.amenities.map((a) => (
-                  <li key={a.id} className="flex items-center gap-3">
-                    <span className="flex size-9 items-center justify-center rounded-md bg-brand-muted">
-                      <AmenityIcon name={a.icon} className="size-5 text-brand" />
-                    </span>
-                    {a.name}
-                  </li>
-                ))}
-              </ul>
+              <AmenityList amenities={property.amenities} />
             </Section>
           )}
 
@@ -173,48 +164,6 @@ function Section({ title, children }: { title: string; children: React.ReactNode
       <h2 className="font-heading text-2xl font-semibold">{title}</h2>
       {children}
     </section>
-  );
-}
-
-const STATUS_BADGE = {
-  available: { label: "Available", variant: "success" },
-  occupied: { label: "Full", variant: "secondary" },
-  unavailable: { label: "Unavailable", variant: "secondary" },
-} as const;
-
-function RoomList({ rooms }: { rooms: PropertyDetail["rooms"] }) {
-  if (!rooms.length) {
-    return <p className="text-muted-foreground">The landlord hasn&apos;t added rooms yet. Send an inquiry to ask.</p>;
-  }
-  return (
-    <ul className="divide-y rounded-lg border bg-card">
-      {rooms.map((room) => {
-        const status = STATUS_BADGE[room.status as keyof typeof STATUS_BADGE] ?? STATUS_BADGE.unavailable;
-        return (
-          <li key={room.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-start sm:justify-between">
-            <div className="space-y-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="font-semibold">{room.name}</h3>
-                <Badge variant={status.variant}>{status.label}</Badge>
-              </div>
-              <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
-                <span className="flex items-center gap-1">
-                  <BedIcon aria-hidden /> {room.room_types?.label}
-                </span>
-                <span className="flex items-center gap-1">
-                  <UsersIcon aria-hidden /> Up to {room.capacity} {room.capacity === 1 ? "person" : "people"}
-                </span>
-              </p>
-              {room.description && <p className="text-sm text-foreground/80">{room.description}</p>}
-            </div>
-            <p className="shrink-0 text-primary sm:text-right">
-              <span className="text-lg font-semibold">{formatPeso(room.monthly_price)}</span>
-              <span className="text-sm text-muted-foreground"> {pricingSuffix(room.pricing_type)} / month</span>
-            </p>
-          </li>
-        );
-      })}
-    </ul>
   );
 }
 

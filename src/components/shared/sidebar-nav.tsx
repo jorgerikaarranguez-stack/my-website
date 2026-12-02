@@ -5,6 +5,7 @@ import {
   ChatCircleTextIcon,
   FlagIcon,
   HouseIcon,
+  ListChecksIcon,
   MegaphoneIcon,
   ReceiptIcon,
   ShieldCheckIcon,
@@ -34,6 +35,7 @@ const icons = {
   landlords: UsersThreeIcon,
   flag: FlagIcon,
   megaphone: MegaphoneIcon,
+  checks: ListChecksIcon,
 } satisfies Record<string, Icon>;
 
 export type NavItem = {

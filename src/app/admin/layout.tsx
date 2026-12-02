@@ -5,8 +5,14 @@ import { PageSkeleton } from "@/components/shared/page-skeleton";
 import { RoleGuard } from "@/components/shared/role-guard";
 import type { NavItem } from "@/components/shared/sidebar-nav";
 
-// Navigation grows in Phase 6 as each admin page is built.
-const nav: NavItem[] = [{ href: "/admin", label: "Overview", icon: "shield", exact: true }];
+const nav: NavItem[] = [
+  { href: "/admin", label: "Overview", icon: "shield", exact: true },
+  { href: "/admin/approvals", label: "Listing approvals", icon: "checks" },
+  { href: "/admin/properties", label: "Properties", icon: "buildings" },
+  { href: "/admin/landlords", label: "Landlords", icon: "landlords" },
+  { href: "/admin/reports", label: "Reports", icon: "flag" },
+  { href: "/admin/announcements", label: "Announcements", icon: "megaphone" },
+];
 
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
