@@ -74,7 +74,7 @@ const faqs = [
 ];
 
 export default async function HomePage() {
-  const [{ barangays }, featured, recent, stats] = await Promise.all([
+  const [{ barangays, roomTypes }, featured, recent, stats] = await Promise.all([
     getLookups(),
     getFeaturedListings(3),
     getRecentListings(6),
@@ -108,8 +108,24 @@ export default async function HomePage() {
             <p className="max-w-xl text-lg text-white/90">
               Compare prices and open slots, then message the landlord directly. No account needed.
             </p>
-            <div className="max-w-2xl">
+            <div className="max-w-2xl space-y-4">
               <HeroSearch barangays={barangays} variant="glass" />
+              {roomTypes.length > 0 && (
+                <nav aria-label="Browse by room type">
+                  <ul className="flex flex-wrap gap-2">
+                    {roomTypes.map((type) => (
+                      <li key={type.id}>
+                        <Link
+                          href={`/properties?type=${type.id}`}
+                          className="flex h-10 items-center rounded-full border border-white/35 bg-sidebar/55 px-4 text-sm font-semibold text-white transition-colors hover:bg-sidebar/75 focus-visible:ring-3 focus-visible:ring-white/70 focus-visible:outline-none supports-[backdrop-filter]:bg-white/15 supports-[backdrop-filter]:backdrop-blur-md supports-[backdrop-filter]:hover:bg-white/25"
+                        >
+                          {type.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              )}
             </div>
             {stats.total > 0 && (
               <p className="text-white/90">
@@ -154,7 +170,7 @@ export default async function HomePage() {
         <ul className="mt-14 grid gap-8 md:grid-cols-3">
           {reasons.map((reason) => (
             <li key={reason.title} className="space-y-4">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-muted">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-muted">
                 {reason.photo ? (
                   <Image
                     src={`/images/${reason.photo}`}
@@ -187,7 +203,7 @@ export default async function HomePage() {
               </h2>
               <p className="mt-2 text-muted-foreground">What renters and landlords ask us most.</p>
             </div>
-            <div className="rounded-xl bg-sidebar p-6 text-sidebar-foreground">
+            <div className="rounded-3xl bg-sidebar p-7 text-sidebar-foreground">
               <h3 className="text-lg font-semibold">Own a boarding house in Mati?</h3>
               <p className="mt-1.5 text-sidebar-foreground/85">
                 List your rooms for free, keep availability up to date, and receive inquiries in one dashboard.
@@ -198,9 +214,9 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <Accordion type="single" collapsible className="self-start">
+          <Accordion type="single" collapsible className="gap-3 self-start">
             {faqs.map((faq, i) => (
-              <AccordionItem key={faq.q} value={`faq-${i}`}>
+              <AccordionItem key={faq.q} value={`faq-${i}`} className="surface border-b-0! px-5 not-last:border-b-0">
                 <AccordionTrigger className="py-5 text-base font-semibold hover:no-underline **:data-[slot=accordion-trigger-icon]:size-5">
                   {faq.q}
                 </AccordionTrigger>
@@ -290,7 +306,7 @@ function ListingSection({
 /** Floating glass card on the hero photo, pointing to one real listing. */
 function SpotlightCard({ listing, featured }: { listing: ListingCard; featured: boolean }) {
   return (
-    <article className="relative rounded-xl border border-white/25 bg-sidebar/80 p-5 text-white shadow-[0_24px_48px_-24px_rgb(0_0_0/0.6)] supports-[backdrop-filter]:bg-white/15 supports-[backdrop-filter]:backdrop-blur-lg">
+    <article className="relative rounded-3xl border border-white/25 bg-sidebar/80 p-5 text-white shadow-[0_24px_48px_-24px_rgb(0_0_0/0.6)] supports-[backdrop-filter]:bg-white/15 supports-[backdrop-filter]:backdrop-blur-lg">
       <p className="flex items-center gap-1.5 text-sm font-semibold text-white/90">
         {featured ? (
           <>
@@ -303,7 +319,7 @@ function SpotlightCard({ listing, featured }: { listing: ListingCard; featured: 
       <h2 className="mt-2 text-lg leading-snug font-semibold">
         <Link
           href={`/properties/${listing.slug}`}
-          className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none after:focus-visible:ring-3 after:focus-visible:ring-white/70"
+          className="after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none after:focus-visible:ring-3 after:focus-visible:ring-white/70"
         >
           {listing.name}
         </Link>
@@ -329,7 +345,7 @@ function SpotlightCard({ listing, featured }: { listing: ListingCard; featured: 
 /** Marked stand-in until a real photo is added to public/images. */
 function PhotoPlaceholder({ subject }: { subject: string }) {
   return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-input/60 bg-background p-6 text-center text-muted-foreground">
+    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-3xl border border-dashed border-input/60 bg-background p-6 text-center text-muted-foreground">
       <CameraIcon className="size-8 text-primary" aria-hidden />
       <p className="text-sm font-semibold">Photo placeholder</p>
       <p className="text-xs">{subject}</p>

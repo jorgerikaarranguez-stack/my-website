@@ -31,6 +31,10 @@ export function RoomList({ rooms }: { rooms: RoomListItem[] }) {
         const status = STATUS_BADGE[room.status as keyof typeof STATUS_BADGE] ?? STATUS_BADGE.unavailable;
         return (
           <li key={room.id} className="flex flex-col gap-3 p-5 sm:flex-row sm:items-start sm:justify-between">
+            <div className="flex gap-4">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-olive-muted text-olive-strong">
+              <BedIcon className="size-[1.375rem]" aria-hidden />
+            </span>
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="text-lg font-semibold">{room.name}</h3>
@@ -49,7 +53,8 @@ export function RoomList({ rooms }: { rooms: RoomListItem[] }) {
               </p>
               {room.description && <p className="pt-1 text-foreground/85">{room.description}</p>}
             </div>
-            <p className="shrink-0 sm:text-right">
+            </div>
+            <p className="shrink-0 pl-15 sm:pl-0 sm:text-right">
               <span className="text-xl font-bold tracking-[-0.01em]">{formatPeso(room.monthly_price)}</span>
               <span className="text-sm text-muted-foreground"> {pricingSuffix(room.pricing_type)} a month</span>
             </p>

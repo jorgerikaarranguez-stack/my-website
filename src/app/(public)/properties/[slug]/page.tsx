@@ -1,14 +1,16 @@
 import {
   ArrowLeftIcon,
   BedIcon,
+  ChatCircleTextIcon,
   CheckIcon,
+  DoorOpenIcon,
   EnvelopeSimpleIcon,
   FacebookLogoIcon,
   MapPinIcon,
   MapTrifoldIcon,
+  MoneyIcon,
   PhoneIcon,
   StarIcon,
-  UserIcon,
 } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -23,6 +25,7 @@ import { ReportDialog } from "@/components/public/report-dialog";
 import { RoomList } from "@/components/public/room-list";
 import { SampleBadge } from "@/components/public/sample-badge";
 import { ShareButton } from "@/components/public/share-button";
+import { InitialsAvatar } from "@/components/shared/initials-avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -115,6 +118,28 @@ async function PropertyContent({ params }: { params: PageProps<"/properties/[slu
 
       <PropertyGallery photos={property.photos} name={property.name} />
 
+      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <FactTile icon={MoneyIcon} label="Starting price">
+          {s?.starting_price ? (
+            <>
+              {formatPeso(s.starting_price)}
+              <span className="text-sm font-medium text-muted-foreground"> {pricingSuffix(s.starting_pricing_type)}</span>
+            </>
+          ) : (
+            "On request"
+          )}
+        </FactTile>
+        <FactTile icon={BedIcon} label="Open slots" highlight={!!s?.available_slots}>
+          {s?.available_slots ?? 0}
+        </FactTile>
+        <FactTile icon={DoorOpenIcon} label={property.rooms.length === 1 ? "Room" : "Rooms"}>
+          {property.rooms.length}
+        </FactTile>
+        <FactTile icon={MapPinIcon} label="Barangay">
+          <span className="text-lg">{property.barangayName}</span>
+        </FactTile>
+      </dl>
+
       <div className="grid gap-12 lg:grid-cols-[1fr_24rem]">
         <div className="min-w-0 divide-y">
           <Section title="About this place">
@@ -205,7 +230,6 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 function ContactCard({ property }: { property: PropertyDetail }) {
   const items = [
-    property.contact_name && { icon: UserIcon, label: property.contact_name },
     property.contact_phone && { icon: PhoneIcon, label: property.contact_phone, href: `tel:${property.contact_phone}` },
     property.contact_email && {
       icon: EnvelopeSimpleIcon,
@@ -213,33 +237,68 @@ function ContactCard({ property }: { property: PropertyDetail }) {
       href: `mailto:${property.contact_email}?subject=${encodeURIComponent(`Inquiry: ${property.name}`)}`,
     },
     property.facebook_url && { icon: FacebookLogoIcon, label: "Message on Facebook", href: property.facebook_url, external: true },
-  ].filter(Boolean) as { icon: typeof UserIcon; label: string; href?: string; external?: boolean }[];
+  ].filter(Boolean) as { icon: typeof PhoneIcon; label: string; href: string; external?: boolean }[];
 
-  if (!items.length) return null;
+  if (!items.length && !property.contact_name) return null;
   return (
     <div className="surface p-5">
-      <h2 className="mb-3 text-lg font-semibold">Contact the landlord</h2>
-      <ul className="space-y-1">
-        {items.map(({ icon: Icon, label, href, external }) => (
-          <li key={label}>
-            {href ? (
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <InitialsAvatar name={property.contact_name || property.name} className="size-12" />
+          <div className="min-w-0">
+            <p className="truncate font-semibold">{property.contact_name || "The landlord"}</p>
+            <p className="text-sm text-muted-foreground">Landlord</p>
+          </div>
+        </div>
+        <Button asChild size="sm" className="shrink-0">
+          <a href="#inquiry">
+            <ChatCircleTextIcon /> Message
+          </a>
+        </Button>
+      </div>
+      {items.length > 0 && (
+        <ul className="mt-4 space-y-1 border-t pt-3">
+          {items.map(({ icon: Icon, label, href, external }) => (
+            <li key={label}>
               <a
                 href={href}
-                className="-mx-2 flex min-h-11 items-center gap-3 rounded-lg px-2 font-medium text-primary transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                className="-mx-2 flex min-h-11 items-center gap-3 rounded-full px-2 font-medium transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               >
-                <Icon className="size-5 shrink-0" aria-hidden />
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-olive-muted text-olive-strong">
+                  <Icon className="size-[1.125rem]" aria-hidden />
+                </span>
                 <span className="truncate">{label}</span>
               </a>
-            ) : (
-              <p className="flex min-h-11 items-center gap-3">
-                <Icon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
-                <span className="truncate">{label}</span>
-              </p>
-            )}
-          </li>
-        ))}
-      </ul>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function FactTile({
+  icon: Icon,
+  label,
+  highlight,
+  children,
+}: {
+  icon: typeof BedIcon;
+  label: string;
+  highlight?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    // The label (dt) comes first for screen readers; CSS order shows the value above it.
+    <div className="surface flex flex-col p-4">
+      <dt className="order-2 mt-1 text-sm text-muted-foreground">{label}</dt>
+      <dd className={cn("order-1 text-xl leading-tight font-bold tracking-[-0.01em]", highlight && "text-success")}>
+        <span className="mb-3 flex size-10 items-center justify-center rounded-full bg-olive-muted text-olive-strong">
+          <Icon className="size-5" aria-hidden />
+        </span>
+        {children}
+      </dd>
     </div>
   );
 }
