@@ -147,11 +147,11 @@ export default async function AdminPropertyPage({ params }: PageProps<"/admin/pr
             )}
           </div>
 
-          <dl className="space-y-1 px-1 text-xs text-muted-foreground">
-            <div>Created {formatDate(p.created_at)}</div>
-            {p.submitted_at && <div>Last submitted {formatDate(p.submitted_at)}</div>}
-            {p.published_at && <div>First published {formatDate(p.published_at)}</div>}
-          </dl>
+          <ul className="space-y-1 px-1 text-xs text-muted-foreground">
+            <li>Created {formatDate(p.created_at)}</li>
+            {p.submitted_at && <li>Last submitted {formatDate(p.submitted_at)}</li>}
+            {p.published_at && <li>First published {formatDate(p.published_at)}</li>}
+          </ul>
         </aside>
       </div>
     </div>

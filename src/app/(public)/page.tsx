@@ -47,7 +47,7 @@ export default async function HomePage() {
       {/* Hero */}
       <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 pt-10 pb-16 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:pt-16 lg:pb-24">
         <FadeIn className="space-y-6">
-          <p className="text-sm font-medium tracking-wide text-brand uppercase">
+          <p className="text-sm font-medium tracking-wide text-primary uppercase">
             {siteConfig.city}, {siteConfig.province}
           </p>
           <h1 className="font-heading text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">

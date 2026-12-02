@@ -50,7 +50,7 @@ export function AppShell({ areaLabel, homeHref, nav, children }: AppShellProps) 
         </div>
       </aside>
 
-      <main className="flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
+      <main id="main-content" tabIndex={-1} className="flex-1 px-4 py-6 outline-none sm:px-6 lg:px-10 lg:py-10">
         {children}
         {/* Mobile: account actions at the bottom of the page */}
         <div className="mt-10 border-t pt-4 lg:hidden">

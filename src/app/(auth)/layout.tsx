@@ -33,7 +33,7 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
         </p>
       </aside>
 
-      <main className="flex flex-col px-4 py-8 sm:px-6">
+      <main id="main-content" tabIndex={-1} className="flex flex-col px-4 py-8 outline-none sm:px-6">
         <Logo className="lg:hidden" />
         <div className="flex flex-1 items-center justify-center py-10">
           <div className="w-full max-w-sm">{children}</div>

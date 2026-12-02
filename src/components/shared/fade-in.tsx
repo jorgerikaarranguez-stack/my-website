@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 
 type FadeInProps = {
   children: React.ReactNode;
@@ -13,15 +13,15 @@ type FadeInProps = {
  * Gentle entrance for above-the-fold content (the homepage hero).
  *
  * The server renders the starting state, so it begins partly visible (not at
- * opacity 0): text stays readable even before JavaScript loads. Don't use it
- * for lists or below-the-fold sections. Respects "reduce motion".
+ * opacity 0): text stays readable even before JavaScript loads. The same element
+ * is rendered on server and client (no branching), and for visitors who prefer
+ * reduced motion a CSS rule in globals.css ([data-fade-in]) shows it at full
+ * opacity with no movement — CSS applies before any script runs.
  */
 export function FadeIn({ children, className, delay = 0 }: FadeInProps) {
-  const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
-
   return (
     <motion.div
+      data-fade-in
       className={className}
       initial={{ opacity: 0.4, y: 10 }}
       animate={{ opacity: 1, y: 0 }}

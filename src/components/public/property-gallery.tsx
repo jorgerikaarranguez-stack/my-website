@@ -1,7 +1,7 @@
 "use client";
 
 import { CaretLeftIcon, CaretRightIcon, ImagesIcon } from "@phosphor-icons/react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { PropertyImage } from "@/components/public/property-image";
 import { Button } from "@/components/ui/button";
@@ -14,6 +14,9 @@ type Photo = { id: string; storage_path: string };
 export function PropertyGallery({ photos, name }: { photos: Photo[]; name: string }) {
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
+  // The gallery opens the viewer from its own buttons (not a DialogTrigger), so
+  // remember which one was used and return keyboard focus there on close.
+  const opener = useRef<HTMLElement | null>(null);
 
   if (!photos.length) {
     return (
@@ -23,7 +26,8 @@ export function PropertyGallery({ photos, name }: { photos: Photo[]; name: strin
     );
   }
 
-  const show = (i: number) => {
+  const show = (i: number, event: React.MouseEvent<HTMLElement>) => {
+    opener.current = event.currentTarget;
     setIndex(i);
     setOpen(true);
   };
@@ -35,7 +39,7 @@ export function PropertyGallery({ photos, name }: { photos: Photo[]; name: strin
       <div className={cn("grid gap-2", thumbs.length && "md:grid-cols-[2fr_1fr]")}>
         <button
           type="button"
-          onClick={() => show(0)}
+          onClick={(e) => show(0, e)}
           className="relative aspect-[4/3] overflow-hidden rounded-xl border focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none md:aspect-auto md:min-h-[24rem]"
           aria-label={`View photos of ${name}`}
         >
@@ -47,7 +51,7 @@ export function PropertyGallery({ photos, name }: { photos: Photo[]; name: strin
               <button
                 key={photo.id}
                 type="button"
-                onClick={() => show(i + 1)}
+                onClick={(e) => show(i + 1, e)}
                 className="relative overflow-hidden rounded-xl border focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
                 aria-label={`View photo ${i + 2}`}
               >
@@ -58,13 +62,18 @@ export function PropertyGallery({ photos, name }: { photos: Photo[]; name: strin
         )}
       </div>
       {photos.length > 1 && (
-        <Button variant="outline" className="mt-3 h-9" onClick={() => show(0)}>
+        <Button variant="outline" className="mt-3 h-9" onClick={(e) => show(0, e)}>
           <ImagesIcon /> See all {photos.length} images
         </Button>
       )}
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-[min(64rem,calc(100vw-2rem))] gap-3 p-3 sm:max-w-[min(64rem,calc(100vw-2rem))]">
+        <DialogContent
+          onCloseAutoFocus={(e) => {
+            e.preventDefault();
+            opener.current?.focus();
+          }}
+          className="max-w-[min(64rem,calc(100vw-2rem))] gap-3 p-3 sm:max-w-[min(64rem,calc(100vw-2rem))]">
           <DialogTitle className="px-1 text-base">
             {name} · {index + 1} / {photos.length}
           </DialogTitle>
