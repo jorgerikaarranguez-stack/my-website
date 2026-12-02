@@ -30,13 +30,15 @@ type Props = {
   trigger: React.ReactNode;
   roomOptions: { id: string; label: string; status: string }[];
   occupant?: { id: string; values: OccupantInput };
+  /** Pre-selects a room when adding (e.g. from that room's row). */
+  defaultRoomId?: string;
 };
 
-export function OccupantDialog({ trigger, roomOptions, occupant }: Props) {
+export function OccupantDialog({ trigger, roomOptions, occupant, defaultRoomId }: Props) {
   const [open, setOpen] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
-  const empty: OccupantInput = { roomId: "", fullName: "", contactPhone: "", moveInDate: today(), moveOutDate: "", notes: "" };
+  const empty: OccupantInput = { roomId: defaultRoomId ?? "", fullName: "", contactPhone: "", moveInDate: today(), moveOutDate: "", notes: "" };
 
   const form = useForm<OccupantInput, unknown, z.output<typeof occupantSchema>>({
     resolver: zodResolver(occupantSchema),

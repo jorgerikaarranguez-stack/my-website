@@ -2,31 +2,32 @@ import {
   BedIcon,
   BuildingsIcon,
   ChatCircleTextIcon,
-  CheckCircleIcon,
-  ClockCounterClockwiseIcon,
   DoorOpenIcon,
   MegaphoneIcon,
   PlusIcon,
+  UsersIcon,
 } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatCard } from "@/components/shared/stat-card";
+import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/format";
-import { getLandlordOverview } from "@/server/queries/landlord";
+import { getLandlordOverview, type OverviewProperty } from "@/server/queries/landlord";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
 export default async function LandlordDashboardPage() {
-  const { user, stats, activity, announcements } = await getLandlordOverview();
+  const { user, properties, summary, announcements } = await getLandlordOverview();
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <PageHeader
         title={`Welcome, ${user.fullName.split(" ")[0]}`}
-        description="Here's how your listings are doing."
+        description="Room and inquiry numbers for each of your properties."
         actions={
           <Button asChild className="h-10">
             <Link href="/dashboard/properties/new">
@@ -51,47 +52,111 @@ export default async function LandlordDashboardPage() {
         </section>
       )}
 
-      <section aria-label="Summary" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        <StatCard
-          label="Properties"
-          value={stats.properties}
-          icon={BuildingsIcon}
-          hint={`${stats.published} published · ${stats.pending} pending review`}
-          href="/dashboard/properties"
-        />
-        <StatCard label="Total rooms" value={stats.rooms} icon={BedIcon} />
-        <StatCard label="Available rooms" value={stats.available} icon={DoorOpenIcon} />
-        <StatCard label="Occupied rooms" value={stats.occupied} icon={CheckCircleIcon} href="/dashboard/occupants" />
-        <StatCard
-          label="New inquiries"
-          value={stats.newInquiries}
-          icon={ChatCircleTextIcon}
-          hint={stats.newInquiries ? "Waiting for your reply" : "You're all caught up"}
-          href="/dashboard/inquiries?status=new"
-        />
+      {/* Account-wide summary — every number shown on its own, never combined. */}
+      <section aria-labelledby="summary-heading" className="space-y-3">
+        <h2 id="summary-heading" className="text-lg font-semibold">
+          All properties
+        </h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <StatCard label="Properties" value={summary.properties} icon={BuildingsIcon} href="/dashboard/properties" />
+          <StatCard label="Total rooms" value={summary.totalRooms} icon={BedIcon} />
+          <StatCard label="Vacant rooms" value={summary.vacantRooms} icon={DoorOpenIcon} />
+          <StatCard label="Occupied rooms" value={summary.occupiedRooms} icon={UsersIcon} href="/dashboard/occupants" />
+          <StatCard
+            label="New inquiries"
+            value={summary.newInquiries}
+            icon={ChatCircleTextIcon}
+            href="/dashboard/inquiries?status=new"
+          />
+        </div>
       </section>
 
-      <section className="rounded-lg border bg-card">
-        <h2 className="flex items-center gap-2 border-b px-5 py-4 font-semibold">
-          <ClockCounterClockwiseIcon className="text-muted-foreground" aria-hidden /> Recent activity
+      {/* One card per property. */}
+      <section aria-labelledby="properties-heading" className="space-y-3">
+        <h2 id="properties-heading" className="text-lg font-semibold">
+          By property
         </h2>
-        {activity.length ? (
-          <ul className="divide-y">
-            {activity.map((item) => (
-              <li key={item.id}>
-                <Link href={item.href} className="flex items-center justify-between gap-4 px-5 py-3 text-sm hover:bg-accent/60">
-                  <span>{item.text}</span>
-                  <span className="shrink-0 text-xs text-muted-foreground">{formatDate(item.at)}</span>
+        {properties.length === 0 ? (
+          <EmptyState
+            icon={BuildingsIcon}
+            title="Add your first property"
+            description="Each property gets its own card here with its rooms, vacancies, and inquiries."
+            action={
+              <Button asChild>
+                <Link href="/dashboard/properties/new">
+                  <PlusIcon /> Add property
                 </Link>
+              </Button>
+            }
+          />
+        ) : (
+          <ul className="grid gap-4 xl:grid-cols-2">
+            {properties.map((p) => (
+              <li key={p.id}>
+                <PropertySummaryCard property={p} />
               </li>
             ))}
           </ul>
-        ) : (
-          <p className="px-5 py-8 text-center text-sm text-muted-foreground">
-            New inquiries and payment records will show up here.
-          </p>
         )}
       </section>
+    </div>
+  );
+}
+
+function PropertySummaryCard({ property: p }: { property: OverviewProperty }) {
+  return (
+    <article className="flex h-full flex-col rounded-lg border bg-card p-5">
+      <header className="flex flex-wrap items-start justify-between gap-2">
+        <h3 className="font-semibold">
+          <span className="text-muted-foreground">Property {p.number}:</span> {p.name}
+        </h3>
+        <StatusBadge kind="property" status={p.status} />
+      </header>
+
+      <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <Metric label="Total rooms" value={p.totalRooms} />
+        <Metric
+          label="Vacant rooms"
+          value={p.vacantRooms}
+          note={p.totalRooms ? `${p.vacantRooms} of ${p.totalRooms} rooms vacant` : "No rooms yet"}
+        />
+        <Metric
+          label="Occupied rooms"
+          value={p.occupiedRooms}
+          note={p.totalRooms ? `${p.occupiedRooms} of ${p.totalRooms} rooms occupied` : undefined}
+        />
+        <Metric label="New inquiries" value={p.newInquiries} note={p.newInquiries ? "Waiting for your reply" : "None waiting"} />
+      </dl>
+      {p.unavailableRooms > 0 && (
+        <p className="mt-3 text-sm text-muted-foreground">
+          {p.unavailableRooms} {p.unavailableRooms === 1 ? "room is" : "rooms are"} marked unavailable.
+        </p>
+      )}
+
+      <div className="mt-auto flex flex-wrap gap-2 pt-4">
+        <Button asChild variant="outline" className="h-10">
+          <Link href={`/dashboard/properties/${p.id}/rooms`}>
+            <BedIcon /> Manage rooms
+          </Link>
+        </Button>
+        {p.newInquiries > 0 && (
+          <Button asChild variant="ghost" className="h-10">
+            <Link href="/dashboard/inquiries?status=new">
+              <ChatCircleTextIcon /> View inquiries
+            </Link>
+          </Button>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function Metric({ label, value, note }: { label: string; value: number; note?: string }) {
+  return (
+    <div className="rounded-md bg-muted/60 px-3 py-2.5">
+      <dt className="text-sm text-muted-foreground">{label}</dt>
+      <dd className="text-2xl font-semibold tabular-nums">{value}</dd>
+      {note && <dd className="text-xs text-muted-foreground">{note}</dd>}
     </div>
   );
 }

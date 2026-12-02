@@ -16,7 +16,7 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 ## Current task checklist (design and fixes pass)
 
 - [x] **Step 1** — Fix photo upload. Root cause: phone photos (3–10 MB, HEIC) were refused by the 5 MB client check before uploading; fix: in-browser resize to 1600px + WebP/JPEG under ~1 MB (`src/lib/prepare-image.ts`), persistent per-file progress and errors, reorder (`movePhotoAction`, existing `sort_order` column). No policy/SQL change needed.
-- [ ] **Step 2** — Landlord dashboard functional layout (per-property overview cards, occupants and payments grouped by property → room, labelled property cards, remove Recent activity)
+- [x] **Step 2** — Landlord dashboard functional layout: overview = account summary row + one card per property (total / vacant "X of Y" / occupied / new inquiries, unavailable noted); occupants grouped property → room, current only (past kept in DB); payments grouped property → room with property filter; "Property N: name" cards with Edit + Manage rooms; Recent activity removed. Read-only query changes only (`src/server/queries/landlord.ts`).
 - [ ] **Step 3** — Admin dashboard: remove Recent activity
 - [ ] **Step 4** — Propose design direction (no code; font options A: all Inter, B: Inter + warm serif hero headline) — wait for approval
 - [ ] **Step 5** — Design system and shared components
