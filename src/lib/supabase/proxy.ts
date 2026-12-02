@@ -6,6 +6,9 @@ import { env } from "@/lib/env";
 /** Route prefixes that require a logged-in user. */
 const PROTECTED_PREFIXES = ["/dashboard", "/admin"];
 
+/** Pages that make no sense once logged in. */
+const AUTH_PAGES = ["/login", "/register"];
+
 /**
  * Runs before every matching request (called from src/proxy.ts):
  * 1. Refreshes the Supabase session cookie if it is about to expire.
@@ -59,6 +62,15 @@ export async function updateSession(request: NextRequest) {
     loginUrl.search = "";
     loginUrl.searchParams.set("next", pathname);
     return NextResponse.redirect(loginUrl);
+  }
+
+  // Logged-in users skip the login/register pages. /dashboard then sends
+  // admins on to /admin (role check happens on the server, not here).
+  if (isLoggedIn && AUTH_PAGES.includes(pathname)) {
+    const homeUrl = request.nextUrl.clone();
+    homeUrl.pathname = "/dashboard";
+    homeUrl.search = "";
+    return NextResponse.redirect(homeUrl);
   }
 
   return response;

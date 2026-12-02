@@ -3,6 +3,7 @@ import "server-only";
 import { createClient } from "@supabase/supabase-js";
 
 import { env } from "@/lib/env";
+import type { Database } from "@/types/database";
 
 /**
  * Cookie-less Supabase client for PUBLIC data (published listings, lookups).
@@ -13,7 +14,7 @@ import { env } from "@/lib/env";
  * data can end up in a shared cache.
  */
 export function createPublicClient() {
-  return createClient(env.supabaseUrl, env.supabasePublishableKey, {
+  return createClient<Database>(env.supabaseUrl, env.supabasePublishableKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 }

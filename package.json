@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "check": "npm run lint && npm run typecheck",
-    "test:db": "node --test supabase/tests/*.test.mjs"
+    "test:db": "node --test supabase/tests/*.test.mjs",
+    "db:types": "node scripts/generate-db-types.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.10",
