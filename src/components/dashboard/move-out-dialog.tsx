@@ -36,8 +36,8 @@ export function MoveOutDialog({ occupantId, name, moveInDate }: { occupantId: st
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="ghost" size="sm">
-          <SignOutIcon /> Move out
+        <Button variant="ghost" size="sm" aria-label={`Move out ${name}`}>
+          <SignOutIcon /> <span className="hidden md:inline">Move out</span>
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-sm">

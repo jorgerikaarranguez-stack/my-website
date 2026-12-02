@@ -57,7 +57,7 @@ export default async function PropertyRoomsPage({ params }: PageProps<"/dashboar
             <TableRow>
               <TableHead>Room</TableHead>
               <TableHead>Price</TableHead>
-              <TableHead>Occupancy</TableHead>
+              <TableHead className="hidden sm:table-cell">Occupancy</TableHead>
               <TableHead>Status</TableHead>
               <TableHead className="text-right">
                 <span className="sr-only">Actions</span>
@@ -67,7 +67,7 @@ export default async function PropertyRoomsPage({ params }: PageProps<"/dashboar
           <TableBody>
             {rooms.map((room) => (
               <TableRow key={room.id} className={room.archived_at ? "opacity-60" : undefined}>
-                <TableCell>
+                <TableCell className="whitespace-normal">
                   <p className="font-medium">{room.name}</p>
                   <p className="text-xs text-muted-foreground">{room.room_types?.label}</p>
                 </TableCell>
@@ -75,7 +75,7 @@ export default async function PropertyRoomsPage({ params }: PageProps<"/dashboar
                   {formatPeso(room.monthly_price)}{" "}
                   <span className="text-muted-foreground">{pricingSuffix(room.pricing_type)}</span>
                 </TableCell>
-                <TableCell className="whitespace-nowrap">
+                <TableCell className="hidden whitespace-nowrap sm:table-cell">
                   {room.activeOccupants} / {room.capacity}
                 </TableCell>
                 <TableCell>

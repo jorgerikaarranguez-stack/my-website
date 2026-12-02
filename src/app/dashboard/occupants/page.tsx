@@ -67,8 +67,8 @@ export default async function OccupantsPage({ searchParams }: PageProps<"/dashbo
             <TableHeader>
               <TableRow>
                 <TableHead>Name</TableHead>
-                <TableHead>Room</TableHead>
-                <TableHead>Moved in</TableHead>
+                <TableHead className="hidden sm:table-cell">Room</TableHead>
+                <TableHead className="hidden md:table-cell">Moved in</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead className="text-right">
                   <span className="sr-only">Actions</span>
@@ -78,15 +78,18 @@ export default async function OccupantsPage({ searchParams }: PageProps<"/dashbo
             <TableBody>
               {occupants.map((o) => (
                 <TableRow key={o.id}>
-                  <TableCell>
+                  <TableCell className="whitespace-normal">
                     <p className="font-medium">{o.full_name}</p>
                     {o.contact_phone && <p className="text-xs text-muted-foreground">{o.contact_phone}</p>}
+                    <p className="text-xs text-muted-foreground sm:hidden">
+                      {o.propertyName} · {o.roomName}
+                    </p>
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="hidden sm:table-cell">
                     <p>{o.roomName}</p>
                     <p className="text-xs text-muted-foreground">{o.propertyName}</p>
                   </TableCell>
-                  <TableCell className="whitespace-nowrap">{formatDate(o.move_in_date)}</TableCell>
+                  <TableCell className="hidden whitespace-nowrap md:table-cell">{formatDate(o.move_in_date)}</TableCell>
                   <TableCell>
                     {o.move_out_date ? (
                       <Badge variant="secondary">Moved out {formatDate(o.move_out_date)}</Badge>
@@ -112,7 +115,7 @@ export default async function OccupantsPage({ searchParams }: PageProps<"/dashbo
                         }}
                         trigger={
                           <Button variant="ghost" size="sm" aria-label={`Edit ${o.full_name}`}>
-                            <PencilSimpleIcon /> Edit
+                            <PencilSimpleIcon /> <span className="hidden md:inline">Edit</span>
                           </Button>
                         }
                       />

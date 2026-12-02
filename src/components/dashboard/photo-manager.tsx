@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { PHOTO_BUCKET } from "@/lib/photos";
 import { createClient } from "@/lib/supabase/client";
+import { useIsHydrated } from "@/lib/use-is-hydrated";
 import { deletePhotoAction, recordPhotoAction, setCoverPhotoAction } from "@/server/actions/photos";
 
 const MAX_PHOTOS = 10;
@@ -35,6 +36,8 @@ export function PhotoManager({ landlordId, propertyId, propertyStatus, photos }:
   const [uploading, setUploading] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const remaining = MAX_PHOTOS - photos.length;
+  const hydrated = useIsHydrated();
+  const blocked = !hydrated || !!uploading || remaining <= 0;
 
   const upload = async (files: FileList | null) => {
     if (!files?.length) return;
@@ -98,10 +101,10 @@ export function PhotoManager({ landlordId, propertyId, propertyStatus, photos }:
           className="sr-only"
           id="photo-upload"
           onChange={(e) => upload(e.target.files)}
-          disabled={!!uploading || remaining <= 0}
+          disabled={blocked}
         />
-        <Button asChild className="h-10 shrink-0" disabled={!!uploading || remaining <= 0}>
-          <label htmlFor="photo-upload" aria-disabled={!!uploading || remaining <= 0} className={remaining <= 0 ? "pointer-events-none opacity-50" : "cursor-pointer"}>
+        <Button asChild className="h-10 shrink-0">
+          <label htmlFor="photo-upload" aria-disabled={blocked} className={blocked ? "pointer-events-none opacity-50" : "cursor-pointer"}>
             {uploading ? <SpinnerIcon className="animate-spin" /> : <UploadSimpleIcon />}
             {uploading ?? "Choose photos"}
           </label>

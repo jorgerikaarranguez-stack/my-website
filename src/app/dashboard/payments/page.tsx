@@ -92,9 +92,9 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/dashboa
               <TableHeader>
                 <TableRow>
                   <TableHead>Occupant</TableHead>
-                  <TableHead>Period</TableHead>
+                  <TableHead className="hidden md:table-cell">Period</TableHead>
                   <TableHead>Amount</TableHead>
-                  <TableHead>Status</TableHead>
+                  <TableHead className="hidden sm:table-cell">Status</TableHead>
                   <TableHead className="text-right">
                     <span className="sr-only">Actions</span>
                   </TableHead>
@@ -103,17 +103,23 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/dashboa
               <TableBody>
                 {payments.map((p) => (
                   <TableRow key={p.id}>
-                    <TableCell>
+                    <TableCell className="whitespace-normal">
                       <p className="font-medium">{p.occupantName}</p>
                       <p className="text-xs text-muted-foreground">
                         {p.propertyName} · {p.roomName}
                       </p>
+                      <p className="text-xs text-muted-foreground md:hidden">
+                        {formatDate(p.period_start)} – {formatDate(p.period_end)}
+                      </p>
+                      <div className="mt-1 sm:hidden">
+                        <StatusBadge kind="payment" status={p.status} />
+                      </div>
                     </TableCell>
-                    <TableCell className="whitespace-nowrap">
+                    <TableCell className="hidden whitespace-nowrap md:table-cell">
                       {formatDate(p.period_start)} – {formatDate(p.period_end)}
                     </TableCell>
                     <TableCell className="whitespace-nowrap font-medium">{formatPeso(Number(p.amount))}</TableCell>
-                    <TableCell>
+                    <TableCell className="hidden sm:table-cell">
                       <StatusBadge kind="payment" status={p.status} />
                       {p.payment_date && <p className="mt-1 text-xs text-muted-foreground">Paid {formatDate(p.payment_date)}</p>}
                     </TableCell>
@@ -122,8 +128,8 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/dashboa
                         {p.status !== "paid" && (
                           <ConfirmDialog
                             trigger={
-                              <Button variant="ghost" size="sm">
-                                <CheckIcon /> Mark paid
+                              <Button variant="ghost" size="sm" aria-label="Mark paid">
+                                <CheckIcon /> <span className="hidden lg:inline">Mark paid</span>
                               </Button>
                             }
                             title="Mark as paid today?"
