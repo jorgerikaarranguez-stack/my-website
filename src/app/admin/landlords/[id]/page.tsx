@@ -31,7 +31,7 @@ export default async function LandlordPage({ params }: PageProps<"/admin/landlor
         actions={<LandlordStatusButton id={landlord.id} name={landlord.full_name} status={landlord.status} />}
       />
 
-      <div className="mb-8 flex flex-wrap gap-x-6 gap-y-2 rounded-xl border bg-card p-5 text-sm">
+      <div className="mb-8 flex flex-wrap gap-x-6 gap-y-2 surface p-5 text-sm">
         <span className="flex items-center gap-2 break-all"><EnvelopeSimpleIcon className="shrink-0 text-muted-foreground" /> {landlord.email}</span>
         <span className="flex items-center gap-2"><PhoneIcon className="text-muted-foreground" /> {landlord.phone ?? "No phone given"}</span>
       </div>
@@ -40,7 +40,7 @@ export default async function LandlordPage({ params }: PageProps<"/admin/landlor
       {!properties.length ? (
         <EmptyState icon={BuildingsIcon} title="No properties" description="This landlord hasn't created any listings yet." />
       ) : (
-        <ul className="divide-y rounded-xl border bg-card">
+        <ul className="divide-y surface">
           {properties.map((p) => (
             <li key={p.id}>
               <Link href={`/admin/properties/${p.id}`} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 hover:bg-accent/60">

@@ -1,5 +1,7 @@
 import {
   BuildingsIcon,
+  ChecksIcon,
+  MegaphoneIcon,
   CheckCircleIcon,
   FlagIcon,
   HourglassIcon,
@@ -8,21 +10,37 @@ import {
 } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
 
-import { PageHeader } from "@/components/shared/page-header";
+import { DashboardGreeting } from "@/components/shared/dashboard-greeting";
+import { QuickActions } from "@/components/shared/quick-actions";
 import { StatCard, StatGroup } from "@/components/shared/stat-card";
+import { getCurrentUser } from "@/lib/auth";
 import { getAdminOverview } from "@/server/queries/admin";
 
 export const metadata: Metadata = { title: "Admin" };
 
 export default async function AdminOverviewPage() {
-  const { stats } = await getAdminOverview();
+  const [{ stats }, user] = await Promise.all([getAdminOverview(), getCurrentUser()]);
 
   return (
     <div className="space-y-8">
-      <PageHeader title="Platform overview" description="Everything happening on Abodee at a glance." />
+      <DashboardGreeting
+        name={user?.fullName ?? "Admin"}
+        title="Platform overview"
+        description="Everything happening on Abodee at a glance."
+      />
+
+      <QuickActions
+        label="Shortcuts"
+        actions={[
+          { href: "/admin/approvals", label: "Review listings", icon: ChecksIcon },
+          { href: "/admin/reports?status=open", label: "Open reports", icon: FlagIcon },
+          { href: "/admin/landlords", label: "Landlords", icon: UsersThreeIcon },
+          { href: "/admin/announcements", label: "Announcements", icon: MegaphoneIcon },
+        ]}
+      />
 
       <section aria-label="Summary">
-        <StatGroup className="[&>*]:basis-60">
+        <StatGroup className="md:grid-cols-3 xl:grid-cols-3">
         <StatCard
           label="Landlords"
           value={stats.landlords}

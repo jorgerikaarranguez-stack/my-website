@@ -160,7 +160,7 @@ async function PropertyContent({ params }: { params: PageProps<"/properties/[slu
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-          <div id="inquiry" className="scroll-mt-24 overflow-hidden rounded-xl border bg-card">
+          <div id="inquiry" className="scroll-mt-24 overflow-hidden surface">
             <div className="border-b bg-muted/50 px-5 py-4">
               {priceLine}
               <p
@@ -217,7 +217,7 @@ function ContactCard({ property }: { property: PropertyDetail }) {
 
   if (!items.length) return null;
   return (
-    <div className="rounded-xl border bg-card p-5">
+    <div className="surface p-5">
       <h2 className="mb-3 text-lg font-semibold">Contact the landlord</h2>
       <ul className="space-y-1">
         {items.map(({ icon: Icon, label, href, external }) => (

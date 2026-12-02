@@ -6,6 +6,7 @@ import { MoveOutDialog } from "@/components/dashboard/move-out-dialog";
 import { OccupantDialog } from "@/components/dashboard/occupant-dialog";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { EmptyState } from "@/components/shared/empty-state";
+import { InitialsAvatar } from "@/components/shared/initials-avatar";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
@@ -74,10 +75,12 @@ function PropertyGroup({
   roomOptions: Awaited<ReturnType<typeof getMyRoomOptions>>;
 }) {
   return (
-    <section aria-labelledby={`prop-${property.id}`} className="rounded-xl border bg-card">
+    <section aria-labelledby={`prop-${property.id}`} className="surface">
       <header className="flex flex-wrap items-baseline justify-between gap-2 border-b px-5 py-4">
         <h2 id={`prop-${property.id}`} className="text-lg font-semibold">
-          <span className="text-muted-foreground">Property {property.number}:</span> {property.name}
+          <span className="mr-2 rounded-full bg-muted px-3 py-1 align-middle text-xs font-semibold">Property {property.number}</span>
+          <span className="sr-only">: </span>
+          {property.name}
         </h2>
         <p className="text-sm font-medium">
           {people(property.occupantCount)}
@@ -92,8 +95,11 @@ function PropertyGroup({
         {property.rooms.map((room) => (
           <li key={room.id} className="px-5 py-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="flex items-center gap-2 font-medium">
-                <BedIcon className="text-muted-foreground" aria-hidden /> {room.name}
+              <h3 className="flex items-center gap-3 font-semibold">
+                <span className="flex size-9 items-center justify-center rounded-full bg-olive-muted text-olive-strong">
+                  <BedIcon className="size-5" aria-hidden />
+                </span>
+                {room.name}
               </h3>
               <div className="flex items-center gap-2">
                 <span className="text-sm">
@@ -111,7 +117,7 @@ function PropertyGroup({
                     roomOptions={roomOptions}
                     defaultRoomId={room.id}
                     trigger={
-                      <Button variant="outline" size="sm" className="h-9">
+                      <Button variant="outline" size="sm">
                         <PlusIcon /> Add occupant
                       </Button>
                     }
@@ -121,13 +127,16 @@ function PropertyGroup({
             ) : (
               <ul className="mt-3 space-y-2">
                 {room.current.map((o) => (
-                  <li key={o.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-muted/60 px-4 py-2">
-                    <div className="min-w-0">
+                  <li key={o.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-muted/60 p-3">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <InitialsAvatar name={o.full_name} />
+                      <div className="min-w-0">
                       <p className="font-medium">{o.full_name}</p>
                       <p className="text-sm text-muted-foreground">
                         Moved in {formatDate(o.move_in_date)}
                         {o.contact_phone ? `, ${o.contact_phone}` : ""}
                       </p>
+                      </div>
                     </div>
                     <div className="flex gap-1">
                       <MoveOutDialog occupantId={o.id} name={o.full_name} moveInDate={o.move_in_date} />

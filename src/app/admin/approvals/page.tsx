@@ -23,30 +23,33 @@ export default async function ApprovalsPage() {
       {!pending.length ? (
         <EmptyState icon={CheckCircleIcon} title="All caught up" description="There are no listings waiting for review." />
       ) : (
-        <ul className="grid gap-4">
+        <ul className="grid gap-5 md:grid-cols-2 2xl:grid-cols-3">
           {pending.map((p) => {
             const cover = p.property_photos.find((ph) => ph.is_cover) ?? p.property_photos[0];
             return (
-              <li key={p.id} className="flex flex-col gap-4 rounded-xl border bg-card p-4 sm:flex-row sm:items-center">
-                <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-md sm:w-36">
-                  <PropertyImage path={cover?.storage_path} alt="" sizes="144px" />
+              <li key={p.id} className="surface flex flex-col p-2">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-muted">
+                  <PropertyImage path={cover?.storage_path} alt="" sizes="(min-width: 768px) 45vw, 100vw" />
+                  <span className="absolute top-3 left-3 rounded-full bg-card px-3 py-1 text-xs font-semibold">
+                    {p.published_at ? "Edited listing" : "New listing"}
+                  </span>
                 </div>
-                <div className="min-w-0 flex-1 space-y-1.5">
-                  <h2 className="font-semibold">{p.name}</h2>
-                  <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
-                    <span className="flex items-center gap-1"><UserIcon aria-hidden /> {p.profiles?.full_name}</span>
-                    <span className="flex items-center gap-1"><MapPinIcon aria-hidden /> {p.barangays?.name}</span>
-                    <span className="flex items-center gap-1"><BedIcon aria-hidden /> {p.rooms.length} rooms</span>
-                    <span className="flex items-center gap-1"><ImagesIcon aria-hidden /> {p.property_photos.length} photos</span>
-                  </p>
-                  <p className="text-xs text-muted-foreground">
+                <div className="flex flex-1 flex-col gap-3 px-3 pt-4 pb-3">
+                  <h2 className="text-lg leading-snug font-semibold">{p.name}</h2>
+                  <ul className="flex flex-wrap gap-2 text-sm">
+                    <li className="flex items-center gap-1.5 rounded-full bg-muted px-3 py-1.5 font-medium"><UserIcon className="size-[1.125rem] text-olive-strong" aria-hidden /> {p.profiles?.full_name}</li>
+                    <li className="flex items-center gap-1.5 rounded-full bg-muted px-3 py-1.5 font-medium"><MapPinIcon className="size-[1.125rem] text-olive-strong" aria-hidden /> {p.barangays?.name}</li>
+                    <li className="flex items-center gap-1.5 rounded-full bg-muted px-3 py-1.5 font-medium"><BedIcon className="size-[1.125rem] text-olive-strong" aria-hidden /> {p.rooms.length} rooms</li>
+                    <li className="flex items-center gap-1.5 rounded-full bg-muted px-3 py-1.5 font-medium"><ImagesIcon className="size-[1.125rem] text-olive-strong" aria-hidden /> {p.property_photos.length} photos</li>
+                  </ul>
+                  <p className="text-sm text-muted-foreground">
                     Submitted {p.submitted_at ? formatDate(p.submitted_at) : "—"}
                     {p.published_at ? ". Edit of a previously published listing." : ". New listing."}
                   </p>
+                  <Button asChild className="mt-auto self-start">
+                    <Link href={`/admin/properties/${p.id}`}>Review listing</Link>
+                  </Button>
                 </div>
-                <Button asChild className="shrink-0">
-                  <Link href={`/admin/properties/${p.id}`}>Review</Link>
-                </Button>
               </li>
             );
           })}

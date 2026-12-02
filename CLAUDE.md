@@ -27,6 +27,11 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 - [x] **Step 9** — Sample/test data removed by the owner: `supabase/maintenance/step9-preview.sql` (read-only) then `step9-delete.sql` (one transaction with safety checks) removed the demo landlord + 3 sample listings, jade@gmail.com, and all abodee.test.* accounts with their data; owner emptied Storage → property-photos by hand (all folders belonged to test accounts). Verified: no public listings, test admin login fails. Migration 7 still holds the sample-listing seed (runs only on a fresh database).
 - [x] **Step 10** — Final review: `docs/final-review.md` (files and scope, colour/contrast table, checks, live-site test checklist, owner to-dos). Last fixes: footer links 44px, sort box flexible at 320px, hero barangay value left-aligned, unused `Reveal` removed. Final: check + build + 46/46 db tests pass; axe 0 and no sideways scroll on 30 public page×width runs (320–1440).
 
+## Follow-up: app-style redesign (owner's reference images)
+
+- [x] **Step 11, part 1** — shared look + dashboards: pill buttons/fields/selects, `surface` utility (white, `rounded-3xl`, soft shadow) for every card, radius 0.75rem, chip tabs (dark active chip), coloured `StatusSelect` chip dropdown (inquiry status), `InitialsAvatar`, `DashboardGreeting` ("Hi, name"), `QuickActions` tiles, `StatCard` fact tiles with icon circles, photo-led `PropertySummaryCard` and property/approval cards, `InquiryCard` message cards, floating sidebar on desktop and floating `MobileTabBar` on phones (`short` labels in nav items). Read-only: overview query adds cover photo + barangay.
+- [ ] **Step 11, part 2** — public pages (homepage, listing cards, listing page) in the same app style.
+
 ## Useful commands
 
 ```bash

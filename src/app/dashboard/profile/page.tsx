@@ -13,11 +13,11 @@ export default async function ProfilePage() {
     <div className="max-w-2xl">
       <PageHeader title="Profile" description="Your account details." />
       <div className="space-y-6">
-        <section className="rounded-xl border bg-card p-6">
+        <section className="surface p-6">
           <h2 className="mb-5 text-lg font-semibold">Personal information</h2>
           <ProfileForm email={user.email} values={{ fullName: user.fullName, phone: user.phone ?? "" }} />
         </section>
-        <section className="rounded-xl border bg-card p-6">
+        <section className="surface p-6">
           <h2 className="mb-5 text-lg font-semibold">Change password</h2>
           <PasswordForm />
         </section>

@@ -83,8 +83,9 @@
   --color-card: var(--card);
   /* Soft lift for solid dashboard cards (Step 7). */
   /* Flat surfaces: cards are drawn by their border; only a lifted (hovered) link card casts a shadow. */
-  --shadow-card: 0 0 #0000;
-  --shadow-card-hover: 0 12px 24px -16px rgb(22 33 27 / 0.28);
+  /* Soft elevation for white cards on the limewash ground (app-style, from the owner's references). */
+  --shadow-card: 0 1px 2px rgb(22 33 27 / 0.04), 0 10px 30px -14px rgb(22 33 27 / 0.14);
+  --shadow-card-hover: 0 2px 4px rgb(22 33 27 / 0.05), 0 18px 40px -16px rgb(22 33 27 / 0.24);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -101,7 +102,7 @@
    * the trees around it. Neutral walls instead of cream, pine instead of brown.
    */
   /* Surfaces & text */
-  --background: #f3f4f0; /* Limewash */
+  --background: #f0f1ec; /* Limewash */
   --foreground: #18201b; /* Ink — green-black, 15:1 on limewash */
   --card: #ffffff;
   --card-foreground: #18201b;
@@ -136,10 +137,10 @@
   --info-muted: #e2edf2;
 
   /* Lines, focus, shape */
-  --border: #dde1da;
+  --border: #e2e5df;
   --input: #8f978f; /* field outlines, 3:1 on white */
   --ring: #2e5b44;
-  --radius: 0.5rem; /* one scale: 8px controls, 11px cards, 14px photos */
+  --radius: 0.75rem; /* app-style scale: pill controls, 21px cards (rounded-2xl), 26px panels (rounded-3xl) */
 
   /* Charts */
   --chart-1: #2e5b44;
@@ -157,6 +158,15 @@
   --sidebar-accent-foreground: #eef1ec;
   --sidebar-border: #2b3b31;
   --sidebar-ring: #cfe3d3;
+}
+
+/* One card style for the whole app (owner's app-style references): white,
+   26px corners, a hairline edge and a soft shadow on the limewash ground. */
+@utility surface {
+  border-radius: var(--radius-3xl);
+  border: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+  background-color: var(--card);
+  box-shadow: var(--shadow-card);
 }
 
 @layer base {

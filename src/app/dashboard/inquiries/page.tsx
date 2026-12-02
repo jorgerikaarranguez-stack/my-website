@@ -1,13 +1,11 @@
-import { ChatCircleTextIcon, EnvelopeSimpleIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
+import { ChatCircleTextIcon } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
-import Link from "next/link";
 
-import { InquiryStatusSelect } from "@/components/dashboard/inquiry-status-select";
+import { InquiryCard } from "@/components/dashboard/inquiry-card";
 import { ViewTabs } from "@/components/dashboard/view-tabs";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
-import { StatusBadge, statusLabel } from "@/components/shared/status-badge";
-import { formatDate } from "@/lib/format";
+import { statusLabel } from "@/components/shared/status-badge";
 import { INQUIRY_STATUSES, type InquiryStatus } from "@/lib/validations/landlord";
 import { getMyInquiries } from "@/server/queries/landlord";
 
@@ -43,41 +41,9 @@ export default async function InquiriesPage({ searchParams }: PageProps<"/dashbo
           description="When someone sends a message from one of your published listings, it appears here."
         />
       ) : (
-        <ul className="space-y-3">
+        <ul className="grid gap-4 xl:grid-cols-2">
           {inquiries.map((inq) => (
-            <li key={inq.id} className="rounded-xl border bg-card p-5">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                <div className="min-w-0 space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <p className="font-semibold">{inq.full_name}</p>
-                    <StatusBadge kind="inquiry" status={inq.status} />
-                  </div>
-                  <p className="text-sm text-muted-foreground">
-                    <Link href={`/properties/${inq.properties.slug}`} target="_blank" className="hover:underline">
-                      {inq.properties.name}
-                    </Link>
-                    {inq.rooms?.name && `, ${inq.rooms.name}`}, {formatDate(inq.created_at)}
-                  </p>
-                </div>
-                <InquiryStatusSelect id={inq.id} status={inq.status} />
-              </div>
-              <p className="mt-3 whitespace-pre-line text-foreground/90">{inq.message}</p>
-              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-                {inq.email && (
-                  <a
-                    href={`mailto:${inq.email}?subject=${encodeURIComponent(`Re: your inquiry about ${inq.properties.name}`)}`}
-                    className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline"
-                  >
-                    <EnvelopeSimpleIcon /> {inq.email}
-                  </a>
-                )}
-                {inq.phone && (
-                  <a href={`tel:${inq.phone}`} className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline">
-                    <PhoneIcon /> {inq.phone}
-                  </a>
-                )}
-              </div>
-            </li>
+            <InquiryCard key={inq.id} inquiry={inq} />
           ))}
         </ul>
       )}

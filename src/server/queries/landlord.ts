@@ -273,7 +273,9 @@ export async function getLandlordOverview() {
   const [properties, announcements] = await Promise.all([
     supabase
       .from("properties")
-      .select("id, name, status, rooms ( status, archived_at ), inquiries ( status )")
+      .select(
+        "id, name, status, barangays ( name ), rooms ( status, archived_at ), inquiries ( status ), property_photos ( storage_path, is_cover, sort_order )",
+      )
       .eq("landlord_id", user.id)
       .is("archived_at", null)
       .order("created_at", { ascending: true }),
@@ -287,11 +289,16 @@ export async function getLandlordOverview() {
 
   const perProperty = list(properties, "properties").map((p, index) => {
     const rooms = p.rooms.filter((r) => !r.archived_at);
+    const cover = [...p.property_photos].sort(
+      (a, b) => Number(b.is_cover) - Number(a.is_cover) || a.sort_order - b.sort_order,
+    )[0];
     return {
       id: p.id,
       name: p.name,
       status: p.status,
       number: index + 1,
+      barangayName: p.barangays?.name ?? "",
+      coverPath: (cover?.storage_path ?? null) as string | null, // a property may have no photos yet
       totalRooms: rooms.length,
       vacantRooms: rooms.filter((r) => r.status === "available").length,
       occupiedRooms: rooms.filter((r) => r.status === "occupied").length,
