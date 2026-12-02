@@ -93,7 +93,7 @@ export default async function AdminPropertyPage({ params }: PageProps<"/admin/pr
         </div>
 
         <aside className="space-y-4">
-          <div className="rounded-lg border bg-card p-5 text-sm">
+          <div className="rounded-2xl border bg-card shadow-card p-5 text-sm">
             <h2 className="mb-3 font-semibold">Landlord</h2>
             <p className="flex items-center gap-2">
               <UserIcon className="text-muted-foreground" />
@@ -106,7 +106,7 @@ export default async function AdminPropertyPage({ params }: PageProps<"/admin/pr
             {p.profiles?.phone && <p className="mt-2 flex items-center gap-2"><PhoneIcon className="text-muted-foreground" /> {p.profiles.phone}</p>}
           </div>
 
-          <div className="rounded-lg border bg-card p-5 text-sm">
+          <div className="rounded-2xl border bg-card shadow-card p-5 text-sm">
             <h2 className="mb-3 font-semibold">Public contact details</h2>
             {[p.contact_name, p.contact_phone, p.contact_email, p.facebook_url].some(Boolean) ? (
               <ul className="space-y-1.5 break-all text-foreground/80">
@@ -120,7 +120,7 @@ export default async function AdminPropertyPage({ params }: PageProps<"/admin/pr
             )}
           </div>
 
-          <div className="rounded-lg border bg-card p-5 text-sm">
+          <div className="rounded-2xl border bg-card shadow-card p-5 text-sm">
             <h2 className="mb-3 flex items-center gap-2 font-semibold">
               <FlagIcon className="text-muted-foreground" /> Reports ({p.reports.length})
             </h2>

@@ -26,15 +26,17 @@ export default async function AdminOverviewPage() {
           label="Landlords"
           value={stats.landlords}
           icon={UsersThreeIcon}
+          tone="brown"
           hint={stats.suspendedLandlords ? `${stats.suspendedLandlords} suspended` : "All active"}
           href="/admin/landlords"
         />
-        <StatCard label="Properties" value={stats.properties} icon={BuildingsIcon} hint="Excluding archived" href="/admin/properties" />
+        <StatCard label="Properties" value={stats.properties} icon={BuildingsIcon} tone="clay" hint="Excluding archived" href="/admin/properties" />
         <StatCard label="Published listings" value={stats.published} icon={CheckCircleIcon} href="/admin/properties?status=published" />
         <StatCard
           label="Pending approvals"
           value={stats.pending}
           icon={HourglassIcon}
+          tone={stats.pending ? "attention" : "olive"}
           hint={stats.pending ? "Waiting for your review" : "Queue is empty"}
           href="/admin/approvals"
         />
@@ -42,12 +44,14 @@ export default async function AdminOverviewPage() {
           label="Rejected / suspended"
           value={`${stats.rejected} / ${stats.suspended}`}
           icon={XCircleIcon}
+          tone="info"
           href="/admin/properties?status=rejected"
         />
         <StatCard
           label="Open reports"
           value={stats.openReports}
           icon={FlagIcon}
+          tone={stats.openReports ? "attention" : "olive"}
           hint={stats.openReports ? "Need attention" : "Nothing to review"}
           href="/admin/reports?status=open"
         />

@@ -75,7 +75,10 @@ export function HeroSearch({ barangays, variant = "solid" }: HeroSearchProps) {
           </SelectContent>
         </Select>
       </div>
-      <Button type="submit" className="h-12 px-6 text-base">
+      <Button
+        type="submit"
+        className={cn("h-12 px-6 text-base", variant === "glass" && "bg-olive-strong text-white hover:bg-olive-strong/90")}
+      >
         Search
       </Button>
     </form>

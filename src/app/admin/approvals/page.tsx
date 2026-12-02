@@ -27,7 +27,7 @@ export default async function ApprovalsPage() {
           {pending.map((p) => {
             const cover = p.property_photos.find((ph) => ph.is_cover) ?? p.property_photos[0];
             return (
-              <li key={p.id} className="flex flex-col gap-4 rounded-lg border bg-card p-4 sm:flex-row sm:items-center">
+              <li key={p.id} className="flex flex-col gap-4 rounded-2xl border bg-card shadow-card p-4 sm:flex-row sm:items-center">
                 <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-md sm:w-36">
                   <PropertyImage path={cover?.storage_path} alt="" sizes="144px" />
                 </div>

@@ -51,7 +51,7 @@ export default async function PropertyRoomsPage({ params }: PageProps<"/dashboar
         {addButton}
       </div>
 
-      <div className="overflow-hidden rounded-lg border bg-card">
+      <div className="overflow-hidden rounded-2xl border bg-card shadow-card">
         <Table>
           <TableHeader>
             <TableRow>

@@ -74,7 +74,7 @@ function PropertyGroup({
   roomOptions: Awaited<ReturnType<typeof getMyRoomOptions>>;
 }) {
   return (
-    <section aria-labelledby={`prop-${property.id}`} className="rounded-lg border bg-card">
+    <section aria-labelledby={`prop-${property.id}`} className="rounded-2xl border bg-card shadow-card">
       <header className="flex flex-wrap items-baseline justify-between gap-2 border-b px-5 py-4">
         <h2 id={`prop-${property.id}`} className="text-lg font-semibold">
           <span className="text-muted-foreground">Property {property.number}:</span> {property.name}
@@ -121,7 +121,7 @@ function PropertyGroup({
             ) : (
               <ul className="mt-3 space-y-2">
                 {room.current.map((o) => (
-                  <li key={o.id} className="flex flex-wrap items-center justify-between gap-2 rounded-md bg-muted/50 px-3 py-2">
+                  <li key={o.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-muted/60 px-4 py-2">
                     <div className="min-w-0">
                       <p className="font-medium">{o.full_name}</p>
                       <p className="text-sm text-muted-foreground">

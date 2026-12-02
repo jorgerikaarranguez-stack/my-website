@@ -132,20 +132,20 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/dashboa
         />
       ) : (
         <>
-          <dl className="mb-6 flex flex-wrap gap-x-8 gap-y-2 text-sm">
-            <div>
-              <dt className="text-muted-foreground">Paid (shown)</dt>
-              <dd className="text-lg font-semibold text-success">{formatPeso(totals.paid)}</dd>
+          <dl className="mb-6 grid grid-cols-2 gap-3 sm:max-w-xl">
+            <div className="rounded-2xl bg-success-muted px-4 py-3.5">
+              <dt className="text-sm font-medium text-foreground/80">Paid (shown)</dt>
+              <dd className="mt-1 text-2xl font-bold text-success tabular-nums">{formatPeso(totals.paid)}</dd>
             </div>
-            <div>
-              <dt className="text-muted-foreground">Pending or overdue (shown)</dt>
-              <dd className="text-lg font-semibold text-warning">{formatPeso(totals.unpaid)}</dd>
+            <div className="rounded-2xl bg-warning-muted px-4 py-3.5">
+              <dt className="text-sm font-medium text-foreground/80">Pending or overdue (shown)</dt>
+              <dd className="mt-1 text-2xl font-bold text-warning tabular-nums">{formatPeso(totals.unpaid)}</dd>
             </div>
           </dl>
 
           <div className="space-y-8">
             {groups.map((property) => (
-              <section key={property.id} aria-labelledby={`pay-${property.id}`} className="rounded-lg border bg-card">
+              <section key={property.id} aria-labelledby={`pay-${property.id}`} className="rounded-2xl border bg-card shadow-card">
                 <header className="flex flex-wrap items-baseline justify-between gap-2 border-b px-5 py-4">
                   <h2 id={`pay-${property.id}`} className="text-lg font-semibold">
                     {property.name}
@@ -185,7 +185,7 @@ function PaymentItem({
   occupantOptions: { id: string; label: string }[];
 }) {
   return (
-    <li className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-muted/50 px-3 py-2.5">
+    <li className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-muted/60 px-4 py-2.5">
       <div className="min-w-0">
         <p className="font-medium">
           {p.occupantName} · <span className="tabular-nums">{formatPeso(Number(p.amount))}</span>
