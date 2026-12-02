@@ -1,27 +1,35 @@
 "use client";
 
 import { CaretLeftIcon, CaretRightIcon, ImagesIcon } from "@phosphor-icons/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useRef, useState } from "react";
 
 import { PropertyImage } from "@/components/public/property-image";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { isIllustration } from "@/lib/photos";
 import { cn } from "@/lib/utils";
 
 type Photo = { id: string; storage_path: string };
 
-/** Main photo + thumbnails, with a full-screen viewer. */
-export function PropertyGallery({ photos, name }: { photos: Photo[]; name: string }) {
+/**
+ * Photo-first gallery: one large photo with up to four beside it, and a
+ * full-screen viewer (arrow keys, thumbnails, a short crossfade).
+ */
+export function PropertyGallery({ photos: allPhotos, name }: { photos: Photo[]; name: string }) {
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
-  // The gallery opens the viewer from its own buttons (not a DialogTrigger), so
+  // The viewer opens from the gallery's own buttons (not a DialogTrigger), so
   // remember which one was used and return keyboard focus there on close.
   const opener = useRef<HTMLElement | null>(null);
+  // Old drawn illustrations are not shown as photos.
+  const photos = allPhotos.filter((p) => !isIllustration(p.storage_path));
 
   if (!photos.length) {
     return (
-      <div className="relative aspect-[16/9] overflow-hidden rounded-xl border">
+      <div className="relative flex aspect-[16/9] items-center md:aspect-[3/1] justify-center overflow-hidden rounded-xl border bg-muted">
         <PropertyImage path={null} alt="" sizes="100vw" />
+        <p className="absolute bottom-4 left-4 rounded-md bg-card px-2.5 py-1 text-sm font-medium">No photos yet</p>
       </div>
     );
   }
@@ -32,40 +40,52 @@ export function PropertyGallery({ photos, name }: { photos: Photo[]; name: strin
     setOpen(true);
   };
   const step = (delta: number) => setIndex((i) => (i + delta + photos.length) % photos.length);
-  const thumbs = photos.slice(1, 3);
+  const side = photos.slice(1, 5);
 
   return (
     <>
-      <div className={cn("grid gap-2", thumbs.length && "md:grid-cols-[2fr_1fr]")}>
-        <button
-          type="button"
+      <div
+        className={cn(
+          "relative grid gap-2 overflow-hidden rounded-xl",
+          side.length === 1 && "md:grid-cols-2",
+          side.length >= 2 && "md:grid-cols-4 md:grid-rows-2",
+        )}
+      >
+        <PhotoButton
+          photo={photos[0]}
+          label={`View photos of ${name}`}
+          alt={`${name}, photo 1`}
+          sizes="(min-width: 768px) 50vw, 100vw"
+          priority
           onClick={(e) => show(0, e)}
-          className="relative aspect-[4/3] overflow-hidden rounded-xl border focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none md:aspect-auto md:min-h-[24rem]"
-          aria-label={`View photos of ${name}`}
-        >
-          <PropertyImage path={photos[0].storage_path} alt={`${name}, photo 1`} sizes="(min-width: 768px) 66vw, 100vw" priority />
-        </button>
-        {thumbs.length > 0 && (
-          <div className="hidden grid-rows-2 gap-2 md:grid">
-            {thumbs.map((photo, i) => (
-              <button
-                key={photo.id}
-                type="button"
-                onClick={(e) => show(i + 1, e)}
-                className="relative overflow-hidden rounded-xl border focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-                aria-label={`View photo ${i + 2}`}
-              >
-                <PropertyImage path={photo.storage_path} alt={`${name}, photo ${i + 2}`} sizes="33vw" />
-              </button>
-            ))}
-          </div>
+          className={cn("aspect-[4/3] md:aspect-auto md:min-h-[26rem]", side.length >= 2 && "md:col-span-2 md:row-span-2")}
+        />
+        {side.map((photo, i) => (
+          <PhotoButton
+            key={photo.id}
+            photo={photo}
+            label={`View photo ${i + 2}`}
+            alt={`${name}, photo ${i + 2}`}
+            sizes="25vw"
+            onClick={(e) => show(i + 1, e)}
+            className={cn(
+              "hidden md:block",
+              side.length === 2 && "md:row-span-2",
+              side.length === 3 && i === 2 && "md:col-span-2",
+              side.length === 1 && "md:min-h-[26rem]",
+            )}
+          />
+        ))}
+        {photos.length > 1 && (
+          <button
+            type="button"
+            onClick={(e) => show(0, e)}
+            className="absolute right-3 bottom-3 flex h-10 items-center gap-2 rounded-lg border border-white/40 bg-sidebar/75 px-3.5 text-sm font-semibold text-white transition-colors hover:bg-sidebar/90 focus-visible:ring-3 focus-visible:ring-white/70 focus-visible:outline-none supports-[backdrop-filter]:bg-sidebar/55 supports-[backdrop-filter]:backdrop-blur-md"
+          >
+            <ImagesIcon className="size-[1.125rem]" aria-hidden /> All {photos.length} photos
+          </button>
         )}
       </div>
-      {photos.length > 1 && (
-        <Button variant="outline" className="mt-3 h-9" onClick={(e) => show(0, e)}>
-          <ImagesIcon /> See all {photos.length} images
-        </Button>
-      )}
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent
@@ -73,30 +93,102 @@ export function PropertyGallery({ photos, name }: { photos: Photo[]; name: strin
             e.preventDefault();
             opener.current?.focus();
           }}
-          className="max-w-[min(64rem,calc(100vw-2rem))] gap-3 p-3 sm:max-w-[min(64rem,calc(100vw-2rem))]">
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight") step(1);
+            if (e.key === "ArrowLeft") step(-1);
+          }}
+          className="max-w-[min(64rem,calc(100vw-2rem))] gap-3 p-3 sm:max-w-[min(64rem,calc(100vw-2rem))]"
+        >
           <DialogTitle className="px-1 text-base">
             Photo {index + 1} of {photos.length}
           </DialogTitle>
           <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-muted">
-            <PropertyImage
-              path={photos[index].storage_path}
-              alt={`${name}, photo ${index + 1}`}
-              sizes="100vw"
-              className="object-contain"
-            />
+            <AnimatePresence initial={false}>
+              <motion.div
+                key={photos[index].id}
+                className="absolute inset-0"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                <PropertyImage
+                  path={photos[index].storage_path}
+                  alt={`${name}, photo ${index + 1}`}
+                  sizes="100vw"
+                  className="object-contain"
+                />
+              </motion.div>
+            </AnimatePresence>
           </div>
           {photos.length > 1 && (
-            <div className="flex justify-between">
-              <Button variant="outline" onClick={() => step(-1)} aria-label="Previous photo">
-                <CaretLeftIcon /> Previous
+            <div className="flex items-center gap-2">
+              <Button variant="outline" size="icon" onClick={() => step(-1)} aria-label="Previous photo">
+                <CaretLeftIcon />
               </Button>
-              <Button variant="outline" onClick={() => step(1)} aria-label="Next photo">
-                Next <CaretRightIcon />
+              <ul className="flex flex-1 gap-2 overflow-x-auto py-1">
+                {photos.map((photo, i) => (
+                  <li key={photo.id} className="shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setIndex(i)}
+                      aria-label={`Show photo ${i + 1}`}
+                      aria-current={i === index ? "true" : undefined}
+                      className={cn(
+                        "relative block h-14 w-20 overflow-hidden rounded-md ring-offset-2 transition-opacity focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+                        i === index ? "ring-2 ring-primary" : "opacity-70 hover:opacity-100",
+                      )}
+                    >
+                      <PropertyImage path={photo.storage_path} alt="" sizes="80px" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <Button variant="outline" size="icon" onClick={() => step(1)} aria-label="Next photo">
+                <CaretRightIcon />
               </Button>
             </div>
           )}
         </DialogContent>
       </Dialog>
     </>
+  );
+}
+
+function PhotoButton({
+  photo,
+  label,
+  alt,
+  sizes,
+  priority,
+  onClick,
+  className,
+}: {
+  photo: Photo;
+  label: string;
+  alt: string;
+  sizes: string;
+  priority?: boolean;
+  onClick: (e: React.MouseEvent<HTMLElement>) => void;
+  className?: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      className={cn(
+        "group relative overflow-hidden bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none focus-visible:ring-inset",
+        className,
+      )}
+    >
+      <PropertyImage
+        path={photo.storage_path}
+        alt={alt}
+        sizes={sizes}
+        priority={priority}
+        className="transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none"
+      />
+    </button>
   );
 }

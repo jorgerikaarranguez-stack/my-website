@@ -54,7 +54,7 @@ export function ReportDialog({ propertyId }: { propertyId: string }) {
   return (
     <Dialog open={open} onOpenChange={(v) => { setOpen(v); if (!v) setServerError(null); }}>
       <DialogTrigger asChild>
-        <Button variant="ghost" className="h-9 text-muted-foreground">
+        <Button variant="ghost" className="text-muted-foreground">
           <FlagIcon /> Report this listing
         </Button>
       </DialogTrigger>

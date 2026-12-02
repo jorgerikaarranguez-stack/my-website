@@ -2,12 +2,10 @@ import { AmenityIcon } from "@/components/public/amenity-icon";
 
 export function AmenityList({ amenities }: { amenities: { id: number; name: string; icon: string }[] }) {
   return (
-    <ul className="grid gap-3 sm:grid-cols-2">
+    <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2 xl:grid-cols-3">
       {amenities.map((a) => (
         <li key={a.id} className="flex items-center gap-3">
-          <span className="flex size-9 items-center justify-center rounded-md bg-brand-muted">
-            <AmenityIcon name={a.icon} className="size-5 text-brand" />
-          </span>
+          <AmenityIcon name={a.icon} className="size-6 shrink-0 text-primary" />
           {a.name}
         </li>
       ))}
