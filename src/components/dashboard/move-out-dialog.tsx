@@ -49,7 +49,7 @@ export function MoveOutDialog({ occupantId, name, moveInDate }: { occupantId: st
         </DialogHeader>
         <Field>
           <FieldLabel htmlFor="move-out-date">Move-out date</FieldLabel>
-          <Input id="move-out-date" type="date" min={moveInDate} value={date} onChange={(e) => setDate(e.target.value)} className="h-10" />
+          <Input id="move-out-date" type="date" min={moveInDate} value={date} onChange={(e) => setDate(e.target.value)} />
         </Field>
         <DialogFooter>
           <Button variant="ghost" onClick={() => setOpen(false)}>

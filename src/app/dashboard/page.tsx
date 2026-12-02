@@ -12,7 +12,8 @@ import Link from "next/link";
 
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
-import { StatCard } from "@/components/shared/stat-card";
+import { StatCard, StatGroup } from "@/components/shared/stat-card";
+import { OccupancyBar } from "@/components/dashboard/occupancy-bar";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/format";
@@ -41,10 +42,8 @@ export default async function LandlordDashboardPage() {
       {announcements.length > 0 && (
         <section aria-label="Announcements" className="space-y-2">
           {announcements.map((a) => (
-            <div key={a.id} className="flex gap-4 rounded-2xl border border-info/20 bg-info-muted p-5">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-card text-info">
-                <MegaphoneIcon weight="duotone" className="size-5" aria-hidden />
-              </span>
+            <div key={a.id} className="flex gap-3 rounded-xl border border-info/25 bg-info-muted p-5">
+              <MegaphoneIcon className="mt-0.5 size-5 shrink-0 text-info" aria-hidden />
               <div className="min-w-0">
                 <p className="font-semibold">{a.title}</p>
                 <p className="mt-0.5 text-sm whitespace-pre-line text-foreground/80">{a.body}</p>
@@ -60,9 +59,9 @@ export default async function LandlordDashboardPage() {
         <h2 id="summary-heading" className="text-xl font-semibold">
           All properties
         </h2>
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-5">
-          <StatCard label="Properties" value={summary.properties} icon={BuildingsIcon} href="/dashboard/properties" tone="brown" />
-          <StatCard label="Total rooms" value={summary.totalRooms} icon={BedIcon} tone="clay" />
+        <StatGroup>
+          <StatCard label="Properties" value={summary.properties} icon={BuildingsIcon} href="/dashboard/properties" />
+          <StatCard label="Total rooms" value={summary.totalRooms} icon={BedIcon} />
           <StatCard
             label="Vacant rooms"
             value={summary.vacantRooms}
@@ -74,7 +73,7 @@ export default async function LandlordDashboardPage() {
             value={summary.occupiedRooms}
             icon={UsersIcon}
             href="/dashboard/occupants"
-            tone="info"
+           
             hint={summary.totalRooms ? `${summary.occupiedRooms} of ${summary.totalRooms} rooms` : undefined}
           />
           <StatCard
@@ -82,10 +81,10 @@ export default async function LandlordDashboardPage() {
             value={summary.newInquiries}
             icon={ChatCircleTextIcon}
             href="/dashboard/inquiries?status=new"
-            tone={summary.newInquiries ? "attention" : "olive"}
+            tone={summary.newInquiries ? "attention" : "default"}
             hint={summary.newInquiries ? "Waiting for a reply" : "All caught up"}
           />
-        </div>
+        </StatGroup>
       </section>
 
       {/* One card per property. */}
@@ -121,15 +120,11 @@ export default async function LandlordDashboardPage() {
 }
 
 function PropertySummaryCard({ property: p }: { property: OverviewProperty }) {
-  const occupiedShare = p.totalRooms ? Math.round((p.occupiedRooms / p.totalRooms) * 100) : 0;
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-card">
-      <header className="flex items-start gap-4 p-5">
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand-muted text-primary">
-          <BuildingsIcon weight="duotone" className="size-6" aria-hidden />
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Property {p.number}</p>
+    <article className="flex h-full flex-col rounded-xl border bg-card">
+      <header className="flex items-start justify-between gap-3 p-5 pb-4">
+        <div className="min-w-0">
+          <p className="text-sm text-muted-foreground">Property {p.number}</p>
           <h3 className="text-lg leading-snug font-semibold">
             <span className="sr-only">Property {p.number}: </span>
             {p.name}
@@ -145,64 +140,58 @@ function PropertySummaryCard({ property: p }: { property: OverviewProperty }) {
             {p.totalRooms ? `${p.occupiedRooms} of ${p.totalRooms} rooms occupied` : "No rooms yet"}
           </span>
         </div>
-        <div aria-hidden className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
-          <div className="h-full rounded-full bg-olive" style={{ width: `${occupiedShare}%` }} />
-        </div>
+        <OccupancyBar occupied={p.occupiedRooms} total={p.totalRooms} />
       </div>
 
-      <dl className="mt-5 grid grid-cols-2 gap-3 px-5 sm:grid-cols-4">
-        <Metric label="Total rooms" value={p.totalRooms} className="bg-muted/70" />
+      <dl className="mt-5 grid grid-cols-2 border-t sm:grid-cols-4 [&>div]:border-b [&>div:nth-child(odd)]:border-r sm:[&>div]:border-b-0 sm:[&>div:not(:last-child)]:border-r">
+        <Metric label="Total rooms" value={p.totalRooms} />
         <Metric
           label="Vacant rooms"
           value={p.vacantRooms}
           note={p.totalRooms ? `${p.vacantRooms} of ${p.totalRooms} rooms vacant` : "No rooms yet"}
-          className="bg-olive-muted"
         />
         <Metric
           label="Occupied rooms"
           value={p.occupiedRooms}
           note={p.totalRooms ? `${p.occupiedRooms} of ${p.totalRooms} rooms occupied` : undefined}
-          className="bg-info-muted"
         />
         <Metric
           label="New inquiries"
           value={p.newInquiries}
           note={p.newInquiries ? "Waiting for your reply" : "None waiting"}
-          className={p.newInquiries ? "bg-warning-muted" : "bg-muted/70"}
+          attention={p.newInquiries > 0}
         />
       </dl>
       {p.unavailableRooms > 0 && (
-        <p className="mt-3 px-5 text-sm text-muted-foreground">
+        <p className="border-t px-5 pt-3 text-sm text-muted-foreground">
           {p.unavailableRooms} {p.unavailableRooms === 1 ? "room is" : "rooms are"} marked unavailable.
         </p>
       )}
 
-      <div className="mt-auto pt-5">
-        <div className="flex flex-wrap gap-2 border-t bg-muted/30 px-5 py-4">
-          <Button asChild variant="outline" size="sm">
-            <Link href={`/dashboard/properties/${p.id}/rooms`}>
-              <BedIcon /> Manage rooms
+      <div className="mt-auto flex flex-wrap gap-2 border-t px-5 py-4">
+        <Button asChild variant="outline" size="sm">
+          <Link href={`/dashboard/properties/${p.id}/rooms`}>
+            <BedIcon /> Manage rooms
+          </Link>
+        </Button>
+        {p.newInquiries > 0 && (
+          <Button asChild variant="ghost" size="sm">
+            <Link href="/dashboard/inquiries?status=new">
+              <ChatCircleTextIcon /> View inquiries
             </Link>
           </Button>
-          {p.newInquiries > 0 && (
-            <Button asChild variant="ghost" size="sm">
-              <Link href="/dashboard/inquiries?status=new">
-                <ChatCircleTextIcon /> View inquiries
-              </Link>
-            </Button>
-          )}
-        </div>
+        )}
       </div>
     </article>
   );
 }
 
-function Metric({ label, value, note, className }: { label: string; value: number; note?: string; className?: string }) {
+function Metric({ label, value, note, attention }: { label: string; value: number; note?: string; attention?: boolean }) {
   return (
-    <div className={cn("rounded-xl px-3.5 py-3", className)}>
-      <dt className="text-sm font-medium text-foreground/80">{label}</dt>
-      <dd className="mt-1 text-2xl font-bold tabular-nums">{value}</dd>
-      {note && <dd className="mt-0.5 text-xs text-foreground/75">{note}</dd>}
+    <div className="px-5 py-4">
+      <dt className="text-sm text-muted-foreground">{label}</dt>
+      <dd className={cn("mt-1 text-2xl font-bold tabular-nums", attention && "text-warning")}>{value}</dd>
+      {note && <dd className={cn("mt-0.5 text-sm", attention ? "font-medium text-warning" : "text-muted-foreground")}>{note}</dd>}
     </div>
   );
 }

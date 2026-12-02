@@ -43,7 +43,7 @@ export default async function AdminPropertiesPage({ searchParams }: PageProps<"/
       {!properties.length ? (
         <EmptyState icon={BuildingsIcon} title="No properties found" description="Try a different search or status." />
       ) : (
-        <div className="overflow-hidden rounded-2xl border bg-card shadow-card">
+        <div className="overflow-hidden rounded-xl border bg-card">
           <Table>
             <TableHeader>
               <TableRow>

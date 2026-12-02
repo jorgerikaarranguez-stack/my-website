@@ -79,7 +79,7 @@ export function PhotoManager({ landlordId, propertyId, propertyStatus, photos }:
       key: `${Date.now()}-${i}`,
       name: file.name,
       status: i < remaining ? "waiting" : "error",
-      detail: i < remaining ? undefined : `Limit reached — a property can have ${MAX_PHOTOS} photos.`,
+      detail: i < remaining ? undefined : `Limit reached. A property can have ${MAX_PHOTOS} photos.`,
     }));
     setQueue(items);
 
@@ -123,7 +123,7 @@ export function PhotoManager({ landlordId, propertyId, propertyStatus, photos }:
     if (added) {
       toast.success(
         sentToReview
-          ? `${added} photo${added === 1 ? "" : "s"} added — your listing was sent back for review.`
+          ? `${added} photo${added === 1 ? "" : "s"} added. Your listing was sent back for review.`
           : `${added} photo${added === 1 ? "" : "s"} added.`,
       );
     }
@@ -141,11 +141,11 @@ export function PhotoManager({ landlordId, propertyId, propertyStatus, photos }:
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 rounded-2xl border border-dashed bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-xl border border-dashed bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="font-medium">Upload photos</p>
           <p className="text-sm text-muted-foreground">
-            Photos straight from your phone are fine — they&apos;re resized automatically. {photos.length} of {MAX_PHOTOS}{" "}
+            Photos straight from your phone are fine. They&apos;re resized automatically. {photos.length} of {MAX_PHOTOS}{" "}
             used.
             {propertyStatus === "published" && " Adding or removing photos sends a live listing back for review."}
           </p>
@@ -173,7 +173,7 @@ export function PhotoManager({ landlordId, propertyId, propertyStatus, photos }:
       </div>
 
       {queue.length > 0 && (
-        <section aria-label="Upload progress" className="rounded-2xl border bg-card shadow-card p-4">
+        <section aria-label="Upload progress" className="rounded-xl border bg-card p-4">
           <div className="mb-3 flex items-center justify-between gap-3">
             <p className="text-sm font-medium">
               {uploading ? `Processing ${Math.min(done + 1, queue.length)} of ${queue.length}` : "Upload finished"}
@@ -208,7 +208,7 @@ export function PhotoManager({ landlordId, propertyId, propertyStatus, photos }:
                   <p>
                     <span className="font-medium break-all">{item.name}</span>{" "}
                     <span className={item.status === "error" ? "text-destructive" : "text-muted-foreground"}>
-                      — {STATUS_TEXT[item.status]}
+                      {STATUS_TEXT[item.status]}
                     </span>
                   </p>
                   {item.detail && (
@@ -234,7 +234,7 @@ export function PhotoManager({ landlordId, propertyId, propertyStatus, photos }:
           </p>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {photos.map((photo, i) => (
-              <li key={photo.id} className="overflow-hidden rounded-2xl border bg-card shadow-card">
+              <li key={photo.id} className="overflow-hidden rounded-xl border bg-card">
                 <div className="relative aspect-[4/3]">
                   <PropertyImage path={photo.storage_path} alt={`Photo ${i + 1}`} sizes="(min-width: 1024px) 33vw, 50vw" />
                   <Badge variant="secondary" className="absolute top-2 right-2 bg-card/95">

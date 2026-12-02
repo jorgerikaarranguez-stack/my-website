@@ -45,18 +45,18 @@ export function ProfileForm({ email, values }: { email: string; values: ProfileI
       <FieldGroup className="gap-5">
         <Field>
           <FieldLabel htmlFor="pr-email">Email</FieldLabel>
-          <Input id="pr-email" value={email} disabled readOnly className="h-10" />
+          <Input id="pr-email" value={email} disabled readOnly />
           <FieldDescription>Your login email. It is never shown on your listings.</FieldDescription>
         </Field>
         <Field data-invalid={!!errors.fullName}>
           <FieldLabel htmlFor="pr-name">Full name</FieldLabel>
-          <Input id="pr-name" autoComplete="name" className="h-10" aria-invalid={!!errors.fullName} {...form.register("fullName")} />
+          <Input id="pr-name" autoComplete="name" aria-invalid={!!errors.fullName} {...form.register("fullName")} />
           <FieldError errors={[errors.fullName]} />
         </Field>
         <Field data-invalid={!!errors.phone}>
           <FieldLabel htmlFor="pr-phone">Mobile number</FieldLabel>
-          <Input id="pr-phone" type="tel" placeholder="09171234567" className="h-10" aria-invalid={!!errors.phone} {...form.register("phone")} />
-          <FieldDescription>Private — only the administrator can see it. Set public contact details on each listing.</FieldDescription>
+          <Input id="pr-phone" type="tel" placeholder="09171234567" aria-invalid={!!errors.phone} {...form.register("phone")} />
+          <FieldDescription>Private. Only the administrator can see it. Set public contact details on each listing.</FieldDescription>
           <FieldError errors={[errors.phone]} />
         </Field>
       </FieldGroup>
@@ -95,18 +95,18 @@ export function PasswordForm() {
       <FieldGroup className="gap-5">
         <Field data-invalid={!!errors.currentPassword}>
           <FieldLabel htmlFor="pw-current">Current password</FieldLabel>
-          <PasswordInput id="pw-current" autoComplete="current-password" className="h-10" aria-invalid={!!errors.currentPassword} {...form.register("currentPassword")} />
+          <PasswordInput id="pw-current" autoComplete="current-password" aria-invalid={!!errors.currentPassword} {...form.register("currentPassword")} />
           <FieldError errors={[errors.currentPassword]} />
         </Field>
         <Field data-invalid={!!errors.newPassword}>
           <FieldLabel htmlFor="pw-new">New password</FieldLabel>
-          <PasswordInput id="pw-new" autoComplete="new-password" className="h-10" aria-invalid={!!errors.newPassword} {...form.register("newPassword")} />
+          <PasswordInput id="pw-new" autoComplete="new-password" aria-invalid={!!errors.newPassword} {...form.register("newPassword")} />
           <FieldDescription>At least 8 characters, with a letter and a number.</FieldDescription>
           <FieldError errors={[errors.newPassword]} />
         </Field>
         <Field data-invalid={!!errors.confirmPassword}>
           <FieldLabel htmlFor="pw-confirm">Confirm new password</FieldLabel>
-          <PasswordInput id="pw-confirm" autoComplete="new-password" className="h-10" aria-invalid={!!errors.confirmPassword} {...form.register("confirmPassword")} />
+          <PasswordInput id="pw-confirm" autoComplete="new-password" aria-invalid={!!errors.confirmPassword} {...form.register("confirmPassword")} />
           <FieldError errors={[errors.confirmPassword]} />
         </Field>
       </FieldGroup>

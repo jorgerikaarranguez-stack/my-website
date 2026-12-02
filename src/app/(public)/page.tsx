@@ -1,17 +1,17 @@
-import { ArrowRightIcon, CameraIcon, HouseLineIcon, MapPinIcon, StarIcon } from "@phosphor-icons/react/ssr";
+import { CameraIcon, HouseLineIcon, MapPinIcon, StarIcon } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
 import Link from "next/link";
 
+import { HeroPhoto } from "@/components/home/hero-photo";
+import { WordHighlight } from "@/components/home/word-highlight";
 import { HeroSearch } from "@/components/public/hero-search";
 import { PropertyCard } from "@/components/public/property-card";
 import { EmptyState } from "@/components/shared/empty-state";
 import { FadeIn } from "@/components/shared/fade-in";
-import { Reveal } from "@/components/shared/reveal";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/constants";
 import { formatPeso, pricingSuffix, slotsLabel } from "@/lib/format";
-import { cn } from "@/lib/utils";
 import {
   getFeaturedListings,
   getListingStats,
@@ -81,6 +81,7 @@ export default async function HomePage() {
     getListingStats(),
   ]);
   const spotlight = featured[0] ?? recent[0];
+  const listings = [...featured, ...recent.filter((r) => !featured.some((f) => f.id === r.id))].slice(0, 6);
 
   return (
     <main>
@@ -90,14 +91,7 @@ export default async function HomePage() {
         aria-labelledby="hero-title"
         className="relative -mt-16 flex min-h-[640px] items-end overflow-hidden bg-sidebar text-white sm:min-h-[700px] lg:min-h-[min(92svh,860px)]"
       >
-        <Image
-          src="/images/hero-boarding-house.jpg"
-          alt="A two-storey boarding house with a front gate and trees"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[50%_35%]"
-        />
+        <HeroPhoto src="/images/hero-boarding-house.jpg" alt="A two-storey boarding house with a front gate and trees" />
         {/* Scrims keep white text readable on any part of the photo. */}
         <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/55 to-transparent" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/5" />
@@ -105,9 +99,6 @@ export default async function HomePage() {
 
         <div className="relative mx-auto grid w-full max-w-6xl items-end gap-10 px-4 pt-36 pb-12 sm:px-6 sm:pb-16 lg:grid-cols-[1fr_20rem] lg:pb-20">
           <FadeIn className="max-w-3xl space-y-6">
-            <p className="flex items-center gap-1.5 text-sm font-semibold tracking-wide text-white/90 uppercase">
-              <MapPinIcon weight="fill" aria-hidden /> {siteConfig.city}, {siteConfig.province}
-            </p>
             <h1
               id="hero-title"
               className="text-[2.5rem] leading-[1.05] font-bold tracking-[-0.02em] text-balance sm:text-6xl lg:text-[4.5rem]"
@@ -122,15 +113,13 @@ export default async function HomePage() {
             </div>
             {stats.total > 0 && (
               <p className="text-white/90">
-                <span className="font-semibold text-white">
-                  {stats.total} {stats.total === 1 ? "listing" : "listings"}
-                </span>
-                {stats.lowestPrice && <> · rooms from {formatPeso(stats.lowestPrice)} a month</>} ·{" "}
+                {stats.total} {stats.total === 1 ? "place is" : "places are"} listed right now
+                {stats.lowestPrice ? `, with rooms from ${formatPeso(stats.lowestPrice)} a month.` : "."}{" "}
                 <Link
                   href="/properties"
-                  className="font-semibold text-white underline underline-offset-4 hover:decoration-2"
+                  className="font-semibold whitespace-nowrap text-white underline decoration-white/50 underline-offset-4 transition-[text-decoration-color] hover:decoration-white"
                 >
-                  Browse all
+                  See every listing
                 </Link>
               </p>
             )}
@@ -144,32 +133,28 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Featured (only when the admin has featured something) */}
-      {featured.length > 0 && (
-        <ListingSection
-          id="featured"
-          title="Featured boarding houses"
-          description="Picked by the Abodee team."
-          listings={featured}
-        />
-      )}
-
-      {/* Recently added */}
+      {/* Listings: the admin's featured picks first, then the newest */}
       <ListingSection
-        id="recent"
-        title="Recently added"
-        description={`The newest places to stay in ${siteConfig.city}.`}
-        listings={recent}
-        band
+        id="listings"
+        title={`Places to stay in ${siteConfig.city}`}
+        description="Featured picks first, then the newest listings."
+        listings={listings}
       />
 
       {/* Why Abodee */}
-      <section aria-labelledby="why-title" className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
-        <SectionHeading id="why-title" title="Why Abodee" description={`A simple way to find a room in ${siteConfig.city}.`} />
-        <ul className="grid gap-8 md:grid-cols-3">
-          {reasons.map((reason, i) => (
-            <Reveal as="li" key={reason.title} index={i} className="space-y-4">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
+      <section aria-labelledby="why-title" className="border-y bg-card">
+        <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+        <h2 id="why-title" className="text-sm font-semibold text-primary">
+          Why Abodee
+        </h2>
+        <WordHighlight
+          className="mt-4 max-w-4xl text-[1.75rem] leading-[1.25] font-semibold tracking-[-0.02em] text-balance sm:text-[2.5rem]"
+          text={`Every boarding house here shows its rooms, its monthly price and its open slots, so you can compare places around ${siteConfig.city} and message the landlord yourself.`}
+        />
+        <ul className="mt-14 grid gap-8 md:grid-cols-3">
+          {reasons.map((reason) => (
+            <li key={reason.title} className="space-y-4">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-muted">
                 {reason.photo ? (
                   <Image
                     src={`/images/${reason.photo}`}
@@ -186,13 +171,14 @@ export default async function HomePage() {
                 <h3 className="text-lg font-semibold">{reason.title}</h3>
                 <p className="text-muted-foreground">{reason.text}</p>
               </div>
-            </Reveal>
+            </li>
           ))}
         </ul>
+        </div>
       </section>
 
       {/* FAQ + landlord call to action */}
-      <section id="faq" aria-labelledby="faq-title" className="scroll-mt-20 border-t bg-card">
+      <section id="faq" aria-labelledby="faq-title" className="scroll-mt-20">
         <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.5fr] lg:gap-16 lg:py-24">
           <div className="space-y-8">
             <div>
@@ -201,15 +187,13 @@ export default async function HomePage() {
               </h2>
               <p className="mt-2 text-muted-foreground">What renters and landlords ask us most.</p>
             </div>
-            <div className="rounded-2xl bg-primary p-6 text-primary-foreground">
+            <div className="rounded-xl bg-sidebar p-6 text-sidebar-foreground">
               <h3 className="text-lg font-semibold">Own a boarding house in Mati?</h3>
-              <p className="mt-1.5 text-primary-foreground/85">
+              <p className="mt-1.5 text-sidebar-foreground/85">
                 List your rooms for free, keep availability up to date, and receive inquiries in one dashboard.
               </p>
               <Button asChild variant="secondary" className="mt-5">
-                <Link href="/register">
-                  List your property <ArrowRightIcon />
-                </Link>
+                <Link href="/register">List your property</Link>
               </Button>
             </div>
           </div>
@@ -254,9 +238,9 @@ function SectionHeading({
       {viewAll && (
         <Link
           href="/properties"
-          className="hidden shrink-0 items-center gap-1 rounded-md font-semibold text-primary hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:flex"
+          className="hidden shrink-0 items-center gap-1 rounded-md font-semibold text-primary underline decoration-primary/30 underline-offset-4 transition-[text-decoration-color] hover:decoration-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:flex"
         >
-          View all <ArrowRightIcon aria-hidden />
+          See every listing
         </Link>
       )}
     </div>
@@ -268,25 +252,22 @@ function ListingSection({
   title,
   description,
   listings,
-  band,
 }: {
   id: string;
   title: string;
   description: string;
   listings: ListingCard[];
-  /** White background band, to separate it from the sections around it. */
-  band?: boolean;
 }) {
   return (
-    <section aria-labelledby={`${id}-title`} className={cn(band && "border-y bg-card")}>
+    <section aria-labelledby={`${id}-title`}>
       <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
         <SectionHeading id={`${id}-title`} title={title} description={description} viewAll={listings.length > 0} />
         {listings.length ? (
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {listings.map((listing, i) => (
-              <Reveal as="li" key={listing.id} index={i}>
+            {listings.map((listing) => (
+              <li key={listing.id}>
                 <PropertyCard listing={listing} />
-              </Reveal>
+              </li>
             ))}
           </ul>
         ) : (
@@ -309,8 +290,8 @@ function ListingSection({
 /** Floating glass card on the hero photo, pointing to one real listing. */
 function SpotlightCard({ listing, featured }: { listing: ListingCard; featured: boolean }) {
   return (
-    <article className="relative rounded-2xl border border-white/25 bg-sidebar/80 p-5 text-white shadow-[0_24px_48px_-24px_rgb(0_0_0/0.6)] supports-[backdrop-filter]:bg-white/15 supports-[backdrop-filter]:backdrop-blur-lg">
-      <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-white/90 uppercase">
+    <article className="relative rounded-xl border border-white/25 bg-sidebar/80 p-5 text-white shadow-[0_24px_48px_-24px_rgb(0_0_0/0.6)] supports-[backdrop-filter]:bg-white/15 supports-[backdrop-filter]:backdrop-blur-lg">
+      <p className="flex items-center gap-1.5 text-sm font-semibold text-white/90">
         {featured ? (
           <>
             <StarIcon weight="fill" aria-hidden /> Featured
@@ -322,7 +303,7 @@ function SpotlightCard({ listing, featured }: { listing: ListingCard; featured: 
       <h2 className="mt-2 text-lg leading-snug font-semibold">
         <Link
           href={`/properties/${listing.slug}`}
-          className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none after:focus-visible:ring-3 after:focus-visible:ring-white/70"
+          className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none after:focus-visible:ring-3 after:focus-visible:ring-white/70"
         >
           {listing.name}
         </Link>
@@ -348,8 +329,8 @@ function SpotlightCard({ listing, featured }: { listing: ListingCard; featured: 
 /** Marked stand-in until a real photo is added to public/images. */
 function PhotoPlaceholder({ subject }: { subject: string }) {
   return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-input p-6 text-center text-muted-foreground">
-      <CameraIcon weight="duotone" className="size-8 text-olive-strong" aria-hidden />
+    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-input/60 bg-background p-6 text-center text-muted-foreground">
+      <CameraIcon className="size-8 text-primary" aria-hidden />
       <p className="text-sm font-semibold">Photo placeholder</p>
       <p className="text-xs">{subject}</p>
     </div>

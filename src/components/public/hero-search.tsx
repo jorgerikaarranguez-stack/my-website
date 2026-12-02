@@ -38,7 +38,7 @@ export function HeroSearch({ barangays, variant = "solid" }: HeroSearchProps) {
       className={cn(
         "flex flex-col gap-2 rounded-xl border bg-card p-2 shadow-[0_12px_32px_-16px_rgb(55_31_23/0.35)] sm:flex-row sm:items-center",
         variant === "glass" &&
-          "rounded-2xl border-white/30 bg-sidebar/70 p-2.5 text-foreground shadow-[0_24px_48px_-24px_rgb(0_0_0/0.6)] supports-[backdrop-filter]:bg-white/20 supports-[backdrop-filter]:backdrop-blur-lg",
+          "rounded-xl border-white/30 bg-sidebar/70 p-2.5 text-foreground shadow-[0_24px_48px_-24px_rgb(0_0_0/0.6)] supports-[backdrop-filter]:bg-white/20 supports-[backdrop-filter]:backdrop-blur-lg",
       )}
     >
       <div className="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:gap-0 sm:rounded-xl sm:bg-card">
@@ -60,8 +60,7 @@ export function HeroSearch({ barangays, variant = "solid" }: HeroSearchProps) {
               "h-12! w-full border-0 bg-transparent text-base shadow-none sm:w-56",
               variant === "glass" && "rounded-xl bg-card! sm:rounded-none sm:bg-transparent!",
             )}
-            aria-label="Barangay"
-          >
+            aria-label="Barangay">
             <MapPinIcon className="size-5 text-muted-foreground" />
             <SelectValue />
           </SelectTrigger>

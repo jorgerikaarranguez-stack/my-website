@@ -27,7 +27,7 @@ export default async function ApprovalsPage() {
           {pending.map((p) => {
             const cover = p.property_photos.find((ph) => ph.is_cover) ?? p.property_photos[0];
             return (
-              <li key={p.id} className="flex flex-col gap-4 rounded-2xl border bg-card shadow-card p-4 sm:flex-row sm:items-center">
+              <li key={p.id} className="flex flex-col gap-4 rounded-xl border bg-card p-4 sm:flex-row sm:items-center">
                 <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-md sm:w-36">
                   <PropertyImage path={cover?.storage_path} alt="" sizes="144px" />
                 </div>
@@ -41,7 +41,7 @@ export default async function ApprovalsPage() {
                   </p>
                   <p className="text-xs text-muted-foreground">
                     Submitted {p.submitted_at ? formatDate(p.submitted_at) : "—"}
-                    {p.published_at ? " · edit of a previously published listing" : " · new listing"}
+                    {p.published_at ? ". Edit of a previously published listing." : ". New listing."}
                   </p>
                 </div>
                 <Button asChild className="shrink-0">

@@ -65,7 +65,7 @@ export function AnnouncementDialog({ trigger, announcement }: { trigger: React.R
           <FieldGroup className="gap-4">
             <Field>
               <FieldLabel htmlFor="an-title">Title</FieldLabel>
-              <Input id="an-title" value={values.title} maxLength={150} className="h-10" onChange={(e) => setValues({ ...values, title: e.target.value })} />
+              <Input id="an-title" value={values.title} maxLength={150}  onChange={(e) => setValues({ ...values, title: e.target.value })} />
             </Field>
             <Field>
               <FieldLabel htmlFor="an-body">Message</FieldLabel>

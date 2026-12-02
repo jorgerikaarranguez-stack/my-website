@@ -42,7 +42,7 @@ export function ReportDialog({ propertyId }: { propertyId: string }) {
     startTransition(async () => {
       const result = await sendReportAction(values);
       if (result.ok) {
-        toast.success("Thanks — the Abodee team will review this listing.");
+        toast.success("Thanks. The Abodee team will review this listing.");
         form.reset();
         setOpen(false);
       } else {
@@ -75,7 +75,7 @@ export function ReportDialog({ propertyId }: { propertyId: string }) {
                 value={reason ?? ""}
                 onValueChange={(v) => form.setValue("reason", v as ReportReason, { shouldValidate: true })}
               >
-                <SelectTrigger id="rep-reason" className="h-10! w-full" aria-invalid={!!errors.reason}>
+                <SelectTrigger id="rep-reason" className="w-full" aria-invalid={!!errors.reason}>
                   <SelectValue placeholder="Choose a reason" />
                 </SelectTrigger>
                 <SelectContent>
@@ -97,7 +97,7 @@ export function ReportDialog({ propertyId }: { propertyId: string }) {
               <FieldLabel htmlFor="rep-email">
                 Your email <span className="font-normal text-muted-foreground">(optional)</span>
               </FieldLabel>
-              <Input id="rep-email" type="email" className="h-10" aria-invalid={!!errors.reporterEmail} {...form.register("reporterEmail")} />
+              <Input id="rep-email" type="email" aria-invalid={!!errors.reporterEmail} {...form.register("reporterEmail")} />
               <FieldError errors={[errors.reporterEmail]} />
             </Field>
           </FieldGroup>

@@ -74,7 +74,7 @@ function PropertyGroup({
   roomOptions: Awaited<ReturnType<typeof getMyRoomOptions>>;
 }) {
   return (
-    <section aria-labelledby={`prop-${property.id}`} className="rounded-2xl border bg-card shadow-card">
+    <section aria-labelledby={`prop-${property.id}`} className="rounded-xl border bg-card">
       <header className="flex flex-wrap items-baseline justify-between gap-2 border-b px-5 py-4">
         <h2 id={`prop-${property.id}`} className="text-lg font-semibold">
           <span className="text-muted-foreground">Property {property.number}:</span> {property.name}

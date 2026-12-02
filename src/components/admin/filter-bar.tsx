@@ -20,7 +20,7 @@ export function FilterBar({ action, q, placeholder, select }: FilterBarProps) {
       <label className="relative flex-1">
         <span className="sr-only">Search</span>
         <MagnifyingGlassIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-        <Input name="q" defaultValue={q} placeholder={placeholder} className="h-10 bg-card pl-9" maxLength={80} />
+        <Input name="q" defaultValue={q} placeholder={placeholder} className="pl-9" maxLength={80} />
       </label>
       {select && (
         <label className="sm:w-52">
@@ -28,7 +28,7 @@ export function FilterBar({ action, q, placeholder, select }: FilterBarProps) {
           <select
             name={select.name}
             defaultValue={select.value ?? ""}
-            className="h-10 w-full rounded-md border border-input bg-card px-3 text-sm focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="h-11 w-full rounded-lg border border-input bg-card px-3.5 text-[0.9375rem] hover:border-foreground/60 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
           >
             <option value="">{select.label}: all</option>
             {select.options.map((o) => (

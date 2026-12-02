@@ -33,7 +33,7 @@ export default async function AnnouncementsPage() {
       ) : (
         <ul className="space-y-3">
           {announcements.map((a) => (
-            <li key={a.id} className="rounded-2xl border bg-card shadow-card p-5">
+            <li key={a.id} className="rounded-xl border bg-card p-5">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">

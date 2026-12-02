@@ -47,7 +47,6 @@ export function LoginForm() {
             type="email"
             autoComplete="email"
             inputMode="email"
-            className="h-10"
             aria-invalid={!!errors.email}
             {...form.register("email")}
           />
@@ -59,7 +58,6 @@ export function LoginForm() {
           <PasswordInput
             id="password"
             autoComplete="current-password"
-            className="h-10"
             aria-invalid={!!errors.password}
             {...form.register("password")}
           />

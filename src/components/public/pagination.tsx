@@ -21,7 +21,7 @@ export function Pagination({ page, pageCount, params }: PaginationProps) {
   };
 
   const linkClass =
-    "flex h-10 items-center gap-1 rounded-md border bg-card px-3 text-sm font-medium hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none";
+    "flex h-11 items-center gap-1 rounded-lg border border-input bg-card px-3.5 text-sm font-semibold hover:border-foreground/60 hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none";
 
   return (
     <nav aria-label="Pagination" className="flex items-center justify-center gap-2">

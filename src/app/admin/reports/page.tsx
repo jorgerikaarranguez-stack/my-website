@@ -38,7 +38,7 @@ export default async function ReportsPage({ searchParams }: PageProps<"/admin/re
       ) : (
         <ul className="space-y-3">
           {reports.map((r) => (
-            <li key={r.id} className="rounded-2xl border bg-card shadow-card p-5">
+            <li key={r.id} className="rounded-xl border bg-card p-5">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
@@ -53,7 +53,7 @@ export default async function ReportsPage({ searchParams }: PageProps<"/admin/re
                     ) : (
                       "Deleted listing"
                     )}
-                    {r.properties && <> · listing is {statusLabel("property", r.properties.status).toLowerCase()}</>} ·{" "}
+                    {r.properties && <>, listing is {statusLabel("property", r.properties.status).toLowerCase()}</>},{" "}
                     {formatDate(r.created_at)}
                   </p>
                 </div>

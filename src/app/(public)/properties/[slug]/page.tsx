@@ -235,7 +235,7 @@ function ContactCard({ property }: { property: PropertyDetail }) {
 function DetailSkeleton() {
   return (
     <div className="space-y-8" aria-busy="true" aria-label="Loading listing">
-      <Skeleton className="h-10 w-2/3" />
+      <Skeleton className="h-11 w-2/3" />
       <Skeleton className="aspect-[16/9] w-full rounded-xl" />
       <div className="grid gap-10 lg:grid-cols-[1fr_22rem]">
         <Skeleton className="h-96" />

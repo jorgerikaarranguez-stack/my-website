@@ -61,7 +61,7 @@ export default async function MyPropertiesPage({ searchParams }: PageProps<"/das
         <ul className="grid gap-4">
           {properties.map((p) => (
             <li key={p.id}>
-              <article className="flex flex-col gap-4 rounded-2xl border bg-card shadow-card p-4 sm:flex-row sm:items-center">
+              <article className="flex flex-col gap-4 rounded-xl border bg-card p-4 sm:flex-row sm:items-center">
                 <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-md sm:w-36">
                   <PropertyImage path={p.coverPath} alt="" sizes="144px" />
                 </div>

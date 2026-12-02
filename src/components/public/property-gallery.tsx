@@ -43,7 +43,7 @@ export function PropertyGallery({ photos, name }: { photos: Photo[]; name: strin
           className="relative aspect-[4/3] overflow-hidden rounded-xl border focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none md:aspect-auto md:min-h-[24rem]"
           aria-label={`View photos of ${name}`}
         >
-          <PropertyImage path={photos[0].storage_path} alt={`${name} — photo 1`} sizes="(min-width: 768px) 66vw, 100vw" priority />
+          <PropertyImage path={photos[0].storage_path} alt={`${name}, photo 1`} sizes="(min-width: 768px) 66vw, 100vw" priority />
         </button>
         {thumbs.length > 0 && (
           <div className="hidden grid-rows-2 gap-2 md:grid">
@@ -55,7 +55,7 @@ export function PropertyGallery({ photos, name }: { photos: Photo[]; name: strin
                 className="relative overflow-hidden rounded-xl border focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
                 aria-label={`View photo ${i + 2}`}
               >
-                <PropertyImage path={photo.storage_path} alt={`${name} — photo ${i + 2}`} sizes="33vw" />
+                <PropertyImage path={photo.storage_path} alt={`${name}, photo ${i + 2}`} sizes="33vw" />
               </button>
             ))}
           </div>
@@ -75,12 +75,12 @@ export function PropertyGallery({ photos, name }: { photos: Photo[]; name: strin
           }}
           className="max-w-[min(64rem,calc(100vw-2rem))] gap-3 p-3 sm:max-w-[min(64rem,calc(100vw-2rem))]">
           <DialogTitle className="px-1 text-base">
-            {name} · {index + 1} / {photos.length}
+            Photo {index + 1} of {photos.length}
           </DialogTitle>
           <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-muted">
             <PropertyImage
               path={photos[index].storage_path}
-              alt={`${name} — photo ${index + 1}`}
+              alt={`${name}, photo ${index + 1}`}
               sizes="100vw"
               className="object-contain"
             />

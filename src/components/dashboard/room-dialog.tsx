@@ -89,7 +89,7 @@ export function RoomDialog({ trigger, propertyId, roomTypes, room }: RoomDialogP
             <div className="grid gap-4 sm:grid-cols-2">
               <Field data-invalid={!!errors.name}>
                 <FieldLabel htmlFor="r-name">Room name or number</FieldLabel>
-                <Input id="r-name" placeholder="Room 1" className="h-10" aria-invalid={!!errors.name} {...form.register("name")} />
+                <Input id="r-name" placeholder="Room 1" aria-invalid={!!errors.name} {...form.register("name")} />
                 <FieldError errors={[errors.name]} />
               </Field>
               <Field data-invalid={!!errors.roomTypeId}>
@@ -99,7 +99,7 @@ export function RoomDialog({ trigger, propertyId, roomTypes, room }: RoomDialogP
                   name="roomTypeId"
                   render={({ field }) => (
                     <Select value={field.value ? String(field.value) : ""} onValueChange={field.onChange}>
-                      <SelectTrigger id="r-type" className="h-10! w-full" aria-invalid={!!errors.roomTypeId}>
+                      <SelectTrigger id="r-type" className="w-full" aria-invalid={!!errors.roomTypeId}>
                         <SelectValue placeholder="Choose" />
                       </SelectTrigger>
                       <SelectContent>
@@ -119,7 +119,7 @@ export function RoomDialog({ trigger, propertyId, roomTypes, room }: RoomDialogP
             <div className="grid gap-4 sm:grid-cols-2">
               <Field data-invalid={!!errors.monthlyPrice}>
                 <FieldLabel htmlFor="r-price">Monthly price (₱)</FieldLabel>
-                <Input id="r-price" type="number" inputMode="decimal" min={1} step="0.01" className="h-10" aria-invalid={!!errors.monthlyPrice} {...form.register("monthlyPrice")} />
+                <Input id="r-price" type="number" inputMode="decimal" min={1} step="0.01" aria-invalid={!!errors.monthlyPrice} {...form.register("monthlyPrice")} />
                 <FieldError errors={[errors.monthlyPrice]} />
               </Field>
               <Field>
@@ -129,7 +129,7 @@ export function RoomDialog({ trigger, propertyId, roomTypes, room }: RoomDialogP
                   name="pricingType"
                   render={({ field }) => (
                     <Select value={field.value} onValueChange={field.onChange}>
-                      <SelectTrigger id="r-pricing" className="h-10! w-full">
+                      <SelectTrigger id="r-pricing" className="w-full">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -145,7 +145,7 @@ export function RoomDialog({ trigger, propertyId, roomTypes, room }: RoomDialogP
             <div className="grid gap-4 sm:grid-cols-2">
               <Field data-invalid={!!errors.capacity}>
                 <FieldLabel htmlFor="r-capacity">Capacity (people)</FieldLabel>
-                <Input id="r-capacity" type="number" inputMode="numeric" min={1} max={20} className="h-10" aria-invalid={!!errors.capacity} {...form.register("capacity")} />
+                <Input id="r-capacity" type="number" inputMode="numeric" min={1} max={20} aria-invalid={!!errors.capacity} {...form.register("capacity")} />
                 <FieldError errors={[errors.capacity]} />
               </Field>
               <Field>
@@ -155,7 +155,7 @@ export function RoomDialog({ trigger, propertyId, roomTypes, room }: RoomDialogP
                   name="status"
                   render={({ field }) => (
                     <Select value={field.value} onValueChange={field.onChange}>
-                      <SelectTrigger id="r-status" className="h-10! w-full">
+                      <SelectTrigger id="r-status" className="w-full">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>

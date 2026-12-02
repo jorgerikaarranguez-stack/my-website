@@ -54,7 +54,7 @@ export default async function PropertyLayout({ children, params }: LayoutProps<"
       />
 
       {(property.status === "rejected" || property.status === "suspended") && (
-        <div role="alert" className="mb-6 flex gap-3 rounded-2xl border border-destructive/20 bg-destructive-muted p-4 text-sm">
+        <div role="alert" className="mb-6 flex gap-3 rounded-xl border border-destructive/20 bg-destructive-muted p-4 text-sm">
           <WarningCircleIcon className="mt-0.5 size-5 shrink-0 text-destructive" />
           <div>
             <p className="font-semibold text-destructive">

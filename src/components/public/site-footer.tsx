@@ -10,8 +10,8 @@ export function SiteFooter() {
         <div className="space-y-3">
           <Logo inverted />
           <p className="max-w-sm text-sm text-sidebar-foreground/80">
-            Boarding houses and rooms for rent in {siteConfig.city}, {siteConfig.province}. Browse freely — no
-            account needed — and message landlords directly.
+            Boarding houses and rooms for rent in {siteConfig.city}, {siteConfig.province}. Browse without an
+            account and message landlords directly.
           </p>
         </div>
         <FooterColumn

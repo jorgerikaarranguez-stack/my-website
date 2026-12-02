@@ -21,7 +21,7 @@ export function PropertyFilter({ options, value }: { options: { id: string; labe
 
   return (
     <Select value={value ?? ALL} onValueChange={change}>
-      <SelectTrigger className="h-10! w-full bg-card sm:w-72" aria-label="Filter by property">
+      <SelectTrigger className="w-full bg-card sm:w-72" aria-label="Filter by property">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

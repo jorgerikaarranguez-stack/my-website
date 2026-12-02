@@ -95,7 +95,7 @@ function ResultsSkeleton() {
     <div className="grid gap-8 lg:grid-cols-[17rem_1fr]" aria-busy="true" aria-label="Loading listings">
       <Skeleton className="hidden h-[32rem] lg:block" />
       <div className="space-y-6">
-        <Skeleton className="h-10 w-full" />
+        <Skeleton className="h-11 w-full" />
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: 6 }, (_, i) => (
             <Skeleton key={i} className="aspect-[4/5]" />

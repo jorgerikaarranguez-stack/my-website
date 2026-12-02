@@ -64,7 +64,7 @@ export function ListingsToolbar({ total, lookups, filters, activeFilterCount }: 
         </Sheet>
 
         <Select value={filters.sort ?? "newest"} onValueChange={changeSort}>
-          <SelectTrigger className="h-10! w-48" aria-label="Sort listings">
+          <SelectTrigger className="w-48" aria-label="Sort listings">
             <SelectValue />
           </SelectTrigger>
           <SelectContent align="end">
