@@ -102,7 +102,7 @@ export default async function AdminPropertyPage({ params }: PageProps<"/admin/pr
               </Link>
               {p.profiles?.status === "suspended" && <Badge variant="destructive">Suspended</Badge>}
             </p>
-            <p className="mt-2 flex items-center gap-2 break-all"><EnvelopeSimpleIcon className="shrink-0 text-muted-foreground" /> {p.profiles?.email}</p>
+            <p className="mt-2 flex min-w-0 items-center gap-2"><EnvelopeSimpleIcon className="shrink-0 text-muted-foreground" /> <span className="truncate" title={p.profiles?.email}>{p.profiles?.email}</span></p>
             {p.profiles?.phone && <p className="mt-2 flex items-center gap-2"><PhoneIcon className="text-muted-foreground" /> {p.profiles.phone}</p>}
           </div>
 

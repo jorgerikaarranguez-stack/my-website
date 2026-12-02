@@ -55,7 +55,7 @@ export default async function LandlordsPage({ searchParams }: PageProps<"/admin/
                     <Link href={`/admin/landlords/${l.id}`} className="font-medium text-primary hover:underline">
                       {l.full_name}
                     </Link>
-                    <p className="text-xs break-all text-muted-foreground">{l.email}</p>
+                    <p className="max-w-[14rem] truncate text-xs text-muted-foreground sm:max-w-none" title={l.email}>{l.email}</p>
                   </TableCell>
                   <TableCell className="whitespace-nowrap">
                     {l.propertyCount} <span className="text-muted-foreground">({l.publishedCount} live)</span>
