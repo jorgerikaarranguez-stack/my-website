@@ -6,6 +6,7 @@ import { FilterBar } from "@/components/admin/filter-bar";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
+import { InitialsAvatar } from "@/components/shared/initials-avatar";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatDate } from "@/lib/format";
 import { getLandlords } from "@/server/queries/admin";
@@ -38,7 +39,7 @@ export default async function LandlordsPage({ searchParams }: PageProps<"/admin/
       {!landlords.length ? (
         <EmptyState icon={UsersThreeIcon} title="No landlords found" description="Try a different search." />
       ) : (
-        <div className="overflow-hidden rounded-xl border bg-card">
+        <div className="overflow-hidden surface">
           <Table>
             <TableHeader>
               <TableRow>
@@ -52,10 +53,15 @@ export default async function LandlordsPage({ searchParams }: PageProps<"/admin/
               {landlords.map((l) => (
                 <TableRow key={l.id}>
                   <TableCell className="whitespace-normal">
-                    <Link href={`/admin/landlords/${l.id}`} className="font-medium text-primary hover:underline">
-                      {l.full_name}
-                    </Link>
-                    <p className="max-w-[14rem] truncate text-xs text-muted-foreground sm:max-w-none" title={l.email}>{l.email}</p>
+                    <div className="flex items-center gap-3">
+                      <InitialsAvatar name={l.full_name} className="size-10" />
+                      <div className="min-w-0">
+                        <Link href={`/admin/landlords/${l.id}`} className="font-semibold hover:underline">
+                          {l.full_name}
+                        </Link>
+                        <p className="max-w-[12rem] truncate text-sm text-muted-foreground sm:max-w-none" title={l.email}>{l.email}</p>
+                      </div>
+                    </div>
                   </TableCell>
                   <TableCell className="whitespace-nowrap">
                     {l.propertyCount} <span className="text-muted-foreground">({l.publishedCount} live)</span>

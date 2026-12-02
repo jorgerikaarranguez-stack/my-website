@@ -8,6 +8,7 @@ import { PropertyFilter } from "@/components/dashboard/property-filter";
 import { ViewTabs } from "@/components/dashboard/view-tabs";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { EmptyState } from "@/components/shared/empty-state";
+import { InitialsAvatar } from "@/components/shared/initials-avatar";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
@@ -133,11 +134,11 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/dashboa
       ) : (
         <>
           <dl className="mb-6 grid grid-cols-2 gap-3 sm:max-w-xl">
-            <div className="rounded-xl bg-success-muted px-4 py-3.5">
+            <div className="rounded-3xl bg-success-muted px-5 py-4">
               <dt className="text-sm font-medium text-foreground/80">Paid (shown)</dt>
               <dd className="mt-1 text-2xl font-bold text-success tabular-nums">{formatPeso(totals.paid)}</dd>
             </div>
-            <div className="rounded-xl bg-warning-muted px-4 py-3.5">
+            <div className="rounded-3xl bg-warning-muted px-5 py-4">
               <dt className="text-sm font-medium text-foreground/80">Pending or overdue (shown)</dt>
               <dd className="mt-1 text-2xl font-bold text-warning tabular-nums">{formatPeso(totals.unpaid)}</dd>
             </div>
@@ -145,7 +146,7 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/dashboa
 
           <div className="space-y-8">
             {groups.map((property) => (
-              <section key={property.id} aria-labelledby={`pay-${property.id}`} className="rounded-xl border bg-card">
+              <section key={property.id} aria-labelledby={`pay-${property.id}`} className="surface">
                 <header className="flex flex-wrap items-baseline justify-between gap-2 border-b px-5 py-4">
                   <h2 id={`pay-${property.id}`} className="text-lg font-semibold">
                     {property.name}
@@ -157,8 +158,11 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/dashboa
                 <ul className="divide-y">
                   {property.rooms.map((room) => (
                     <li key={room.id} className="px-5 py-4">
-                      <h3 className="mb-3 flex items-center gap-2 font-medium">
-                        <BedIcon className="text-muted-foreground" aria-hidden /> {room.name}
+                      <h3 className="mb-3 flex items-center gap-3 font-semibold">
+                        <span className="flex size-9 items-center justify-center rounded-full bg-olive-muted text-olive-strong">
+                          <BedIcon className="size-5" aria-hidden />
+                        </span>
+                        {room.name}
                       </h3>
                       <ul className="space-y-2">
                         {room.payments.map((p) => (
@@ -185,8 +189,10 @@ function PaymentItem({
   occupantOptions: { id: string; label: string }[];
 }) {
   return (
-    <li className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-muted/60 px-4 py-2.5">
-      <div className="min-w-0">
+    <li className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-muted/60 p-3">
+      <div className="flex min-w-0 items-center gap-3">
+        <InitialsAvatar name={p.occupantName} />
+        <div className="min-w-0">
         <p className="font-medium">
           {p.occupantName} <span className="ml-1 font-semibold tabular-nums">{formatPeso(Number(p.amount))}</span>
         </p>
@@ -194,6 +200,7 @@ function PaymentItem({
           {formatDate(p.period_start)} – {formatDate(p.period_end)}
           {p.payment_date && `, paid ${formatDate(p.payment_date)}`}
         </p>
+        </div>
       </div>
       <div className="flex items-center gap-1">
         <StatusBadge kind="payment" status={p.status} />

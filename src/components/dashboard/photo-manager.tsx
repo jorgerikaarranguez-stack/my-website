@@ -173,7 +173,7 @@ export function PhotoManager({ landlordId, propertyId, propertyStatus, photos }:
       </div>
 
       {queue.length > 0 && (
-        <section aria-label="Upload progress" className="rounded-xl border bg-card p-4">
+        <section aria-label="Upload progress" className="surface p-4">
           <div className="mb-3 flex items-center justify-between gap-3">
             <p className="text-sm font-medium">
               {uploading ? `Processing ${Math.min(done + 1, queue.length)} of ${queue.length}` : "Upload finished"}
@@ -234,7 +234,7 @@ export function PhotoManager({ landlordId, propertyId, propertyStatus, photos }:
           </p>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {photos.map((photo, i) => (
-              <li key={photo.id} className="overflow-hidden rounded-xl border bg-card">
+              <li key={photo.id} className="overflow-hidden surface">
                 <div className="relative aspect-[4/3]">
                   <PropertyImage path={photo.storage_path} alt={`Photo ${i + 1}`} sizes="(min-width: 1024px) 33vw, 50vw" />
                   <Badge variant="secondary" className="absolute top-2 right-2 bg-card/95">

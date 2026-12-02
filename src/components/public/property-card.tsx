@@ -12,7 +12,7 @@ export function PropertyCard({ listing, priority }: { listing: ListingCard; prio
   const full = !listing.available_slots;
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border/70 bg-card shadow-card transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <div className="relative aspect-[4/3] overflow-hidden bg-muted">
         <PropertyImage
           path={listing.cover_photo_path}

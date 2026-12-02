@@ -26,7 +26,7 @@ export function RoomList({ rooms }: { rooms: RoomListItem[] }) {
     return <p className="text-muted-foreground">The landlord hasn&apos;t added rooms yet. Send an inquiry to ask.</p>;
   }
   return (
-    <ul className="divide-y rounded-xl border bg-card">
+    <ul className="divide-y surface">
       {rooms.map((room) => {
         const status = STATUS_BADGE[room.status as keyof typeof STATUS_BADGE] ?? STATUS_BADGE.unavailable;
         return (

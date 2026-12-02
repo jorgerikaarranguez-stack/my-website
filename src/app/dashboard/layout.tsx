@@ -6,8 +6,8 @@ import { RoleGuard } from "@/components/shared/role-guard";
 import type { NavItem } from "@/components/shared/sidebar-nav";
 
 const nav: NavItem[] = [
-  { href: "/dashboard", label: "Overview", icon: "house", exact: true },
-  { href: "/dashboard/properties", label: "My properties", icon: "buildings" },
+  { href: "/dashboard", label: "Overview", icon: "house", exact: true, short: "Home" },
+  { href: "/dashboard/properties", label: "My properties", icon: "buildings", short: "Properties" },
   { href: "/dashboard/inquiries", label: "Inquiries", icon: "chat" },
   { href: "/dashboard/occupants", label: "Occupants", icon: "users" },
   { href: "/dashboard/payments", label: "Payments", icon: "receipt" },

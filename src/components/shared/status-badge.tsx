@@ -45,6 +45,11 @@ export function statusLabel(kind: StatusKind, status: string): string {
   return STATUS_STYLES[kind]?.[status]?.label ?? status;
 }
 
+/** The colour family of a status (used by the coloured status dropdown). */
+export function statusVariant(kind: StatusKind, status: string): Variant {
+  return STATUS_STYLES[kind]?.[status]?.variant ?? "secondary";
+}
+
 export function StatusBadge({ kind, status }: { kind: StatusKind; status: string }) {
   const style = STATUS_STYLES[kind]?.[status] ?? { label: status, variant: "secondary" as const };
   return (

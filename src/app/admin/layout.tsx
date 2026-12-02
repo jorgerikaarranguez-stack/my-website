@@ -6,12 +6,12 @@ import { RoleGuard } from "@/components/shared/role-guard";
 import type { NavItem } from "@/components/shared/sidebar-nav";
 
 const nav: NavItem[] = [
-  { href: "/admin", label: "Overview", icon: "shield", exact: true },
-  { href: "/admin/approvals", label: "Listing approvals", icon: "checks" },
+  { href: "/admin", label: "Overview", icon: "shield", exact: true, short: "Home" },
+  { href: "/admin/approvals", label: "Listing approvals", icon: "checks", short: "Approvals" },
   { href: "/admin/properties", label: "Properties", icon: "buildings" },
   { href: "/admin/landlords", label: "Landlords", icon: "landlords" },
   { href: "/admin/reports", label: "Reports", icon: "flag" },
-  { href: "/admin/announcements", label: "Announcements", icon: "megaphone" },
+  { href: "/admin/announcements", label: "Announcements", icon: "megaphone", short: "Notices" },
 ];
 
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {

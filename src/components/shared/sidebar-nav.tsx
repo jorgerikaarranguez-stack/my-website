@@ -45,6 +45,8 @@ export type NavItem = {
   icon: keyof typeof icons;
   /** Highlight only on an exact match (used for overview pages). */
   exact?: boolean;
+  /** Shorter name for the phone menu bar, where space is tight. */
+  short?: string;
 };
 
 /**
@@ -65,7 +67,7 @@ function ActiveNavList({ items }: { items: NavItem[] }) {
 
 function NavList({ items, pathname }: { items: NavItem[]; pathname: string | null }) {
   return (
-    <ul className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1 lg:mx-0 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:px-0 lg:pb-0">
+    <ul className="flex flex-col gap-1">
       {items.map((item) => {
         const active = pathname !== null && (item.exact ? pathname === item.href : pathname.startsWith(item.href));
         const IconComponent = icons[item.icon];
@@ -75,7 +77,7 @@ function NavList({ items, pathname }: { items: NavItem[]; pathname: string | nul
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "relative flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold whitespace-nowrap transition-colors duration-150 focus-visible:ring-3 focus-visible:ring-sidebar-ring/50 focus-visible:outline-none lg:h-11 lg:gap-3 lg:text-[0.9375rem]",
+                "relative flex h-12 items-center gap-3 rounded-full px-4 text-[0.9375rem] font-semibold whitespace-nowrap transition-colors duration-150 focus-visible:ring-3 focus-visible:ring-sidebar-ring/50 focus-visible:outline-none",
                 active
                   ? "text-sidebar-primary-foreground"
                   : "text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground",
@@ -86,12 +88,68 @@ function NavList({ items, pathname }: { items: NavItem[]; pathname: string | nul
                 <motion.span
                   layoutId="sidebar-active"
                   aria-hidden
-                  className="absolute inset-0 rounded-lg bg-sidebar-primary"
+                  className="absolute inset-0 rounded-full bg-sidebar-primary"
                   transition={{ type: "spring", stiffness: 500, damping: 40 }}
                 />
               )}
-              <IconComponent weight={active ? "fill" : "regular"} className="relative size-5 shrink-0" aria-hidden />
+              <IconComponent weight={active ? "fill" : "regular"} className="relative size-[1.375rem] shrink-0" aria-hidden />
               <span className="relative">{item.label}</span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/**
+ * Phones: a floating dark bar at the bottom (like a mobile app). Icons only,
+ * except the current page, which shows its name in a light pill.
+ */
+export function MobileTabBar({ items, label }: { items: NavItem[]; label: string }) {
+  return (
+    <nav
+      aria-label={label}
+      className="fixed inset-x-3 bottom-3 z-40 rounded-full bg-sidebar/95 p-1.5 shadow-[0_16px_40px_-12px_rgb(0_0_0/0.45)] supports-[backdrop-filter]:bg-sidebar/90 supports-[backdrop-filter]:backdrop-blur lg:hidden"
+    >
+      <Suspense fallback={<TabList items={items} pathname={null} />}>
+        <ActiveTabList items={items} />
+      </Suspense>
+    </nav>
+  );
+}
+
+function ActiveTabList({ items }: { items: NavItem[] }) {
+  return <TabList items={items} pathname={usePathname()} />;
+}
+
+function TabList({ items, pathname }: { items: NavItem[]; pathname: string | null }) {
+  return (
+    <ul className="flex items-center justify-between gap-0.5">
+      {items.map((item) => {
+        const active = pathname !== null && (item.exact ? pathname === item.href : pathname.startsWith(item.href));
+        const IconComponent = icons[item.icon];
+        return (
+          <li key={item.href} className={active ? "min-w-0" : "shrink-0"}>
+            <Link
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              aria-label={item.label}
+              className={cn(
+                "relative flex h-12 items-center justify-center gap-2 rounded-full text-sm font-semibold transition-colors focus-visible:ring-3 focus-visible:ring-sidebar-ring/60 focus-visible:outline-none",
+                active ? "px-3.5 text-sidebar-primary-foreground" : "w-11 text-sidebar-foreground/80 hover:text-sidebar-foreground",
+              )}
+            >
+              {active && (
+                <motion.span
+                  layoutId="tabbar-active"
+                  aria-hidden
+                  className="absolute inset-0 rounded-full bg-sidebar-primary"
+                  transition={{ type: "spring", stiffness: 500, damping: 40 }}
+                />
+              )}
+              <IconComponent weight={active ? "fill" : "regular"} className="relative size-[1.375rem] shrink-0" aria-hidden />
+              {active && <span className="relative truncate text-[0.8125rem]">{item.short ?? item.label}</span>}
             </Link>
           </li>
         );
