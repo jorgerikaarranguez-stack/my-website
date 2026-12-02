@@ -1,4 +1,6 @@
-# Step 4 — Design direction (proposal, awaiting approval)
+# Step 4 — Design direction
+
+**Owner decision (2026-12-02): Font option A — Inter only.** Colour approval pending.
 
 Visual reference: `step4-style-tile.png` (palette, both font options, type scale, buttons, badges, listing card).
 
