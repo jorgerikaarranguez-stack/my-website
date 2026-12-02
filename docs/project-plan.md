@@ -264,29 +264,35 @@ Note: the repository is named `my-website`; the app is built at the repo root.
 
 ---
 
-## 7. Design System (proposal)
+## 7. Design System
 
-**Concept: "Coastal home".** Mati is known for its coastline (Dahican), and a boarding house should feel warm and safe. The palette pairs a calm, trustworthy sea-teal with a warm clay accent on a soft, paper-like background, avoiding the cold blue/grey look of generic admin templates.
+**Concept: "Rustic earthy"** (palette chosen by the project owner). Warm woods, leather, and forest tones communicate home, comfort, and trustworthiness. To keep the site modern rather than heavy, the layout follows a **60-30-10** rule: ~60% light Birch surfaces, ~30% neutrals (white cards, Sandbox borders), ~10% strong colour (Leather buttons, Cabin Logs highlights).
 
-| Token | Value | Use | Why |
+### 7.1 Palette and roles (contrast measured against Birch `#F6F0E6`; WCAG AA needs ≥ 4.5:1 for body text)
+
+| Name | Hex | Contrast | Role / token |
 |---|---|---|---|
-| `background` | `#FAF8F5` warm off-white | Page background | Softer and homier than pure white |
-| `foreground` | `#1C2629` deep ink | Text | High contrast without harsh black |
-| `primary` | `#0F5E63` deep sea-teal | Buttons, links, active nav | Trust, calm, local coastal identity |
-| `accent` | `#C8643F` terracotta clay | Featured badge, small highlights only | Warmth of "home" (roof tiles); used sparingly |
-| `muted` | `#EFEBE5` / text `#6B7375` | Cards, secondary text | Warm neutrals |
-| `border` | `#E3DED6` | Dividers, inputs | Subtle |
-| Status | success `#2F7D4F`, warning `#B7791F`, danger `#B42318`, info `#0F5E63` | Badges, toasts | Conventional meanings, checked for contrast |
+| Birch Tree | `#F6F0E6` | — | `background` (page) |
+| White | `#FFFFFF` | — | `card`, `popover`, inputs |
+| Oak Bark | `#371F17` | 13.5 ✅ | `foreground` (text), public footer |
+| Rustic Leather | `#5E3E2E` | 8.4 ✅ | `primary` (buttons, links, focus ring); text on it = Birch |
+| Forest Floor | `#403F34` | 9.4 ✅ | Dashboard sidebar background (Birch text) |
+| River Blue | `#5F6D6C` | 4.8 ✅ | `muted-foreground`, `secondary`, info badges |
+| Evergreen | `#6D6A46` | 4.9 ✅ | `success` (Published, Paid, Available) |
+| Cabin Logs | `#936538` | 4.45 ⚠️ | `accent` — icons, large price text, featured star only; **never** small text or button backgrounds |
+| Sandbox | `#BDAE8F` | 1.9 ❌ | `border`, dividers, subtle tinted surfaces (decorative only) |
+| *Brick (derived)* | `#9A3324` | 6.5 ✅ | `destructive` (Rejected, Overdue, Delete) — added because the palette has no red |
+| *Ochre (derived)* | `#8A6216` | 4.8 ✅ | `warning` (Pending) — added because the palette has no amber |
 
-- **Typography:** *Fraunces* (soft serif) for public-site display headings only — warm and distinctive; *Plus Jakarta Sans* for all UI and body text — friendly and highly legible. Dashboards use the sans font only.
+Status badges use a light tint of the status colour as background with the full colour as text.
+
+### 7.2 Other foundations
+
+- **Typography:** *Fraunces* (soft serif) for public-site display headings only; *Plus Jakarta Sans* for all UI and body text. Dashboards use the sans font only.
 - **Shape:** 8 px radius (modest, not bubbly); thin borders over heavy shadows.
 - **Icons:** Phosphor, "regular" weight everywhere, "fill" only for active states.
 - **Motion:** 150–250 ms fades/slides on page sections, cards, dialogs; respects `prefers-reduced-motion`.
 - **Dark mode:** not planned (out of scope unless requested).
-
-All colour pairs will be contrast-checked (WCAG AA) during Phase 2.
-
----
 
 ## 8. Technical Risks
 
