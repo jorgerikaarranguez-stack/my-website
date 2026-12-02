@@ -56,4 +56,5 @@ src/proxy.ts     Session refresh + redirect for protected routes
 - [Data dictionary](docs/database/data-dictionary.md) — every table, column, and constraint
 - [Normalization](docs/database/normalization.md) — UNF → 1NF → 2NF → 3NF walkthrough
 - [Database security](docs/database/security.md) — roles, RLS matrix, triggers, admin provisioning
+- [Deployment guide](docs/deployment.md) — Vercel setup, environment variables, Supabase URLs
 - [Testing report](docs/testing.md) — automated, security, end-to-end, accessibility and responsive results

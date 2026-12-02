@@ -4,7 +4,7 @@ import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import { SkipLink } from "@/components/shared/skip-link";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { siteConfig } from "@/lib/constants";
+import { siteConfig, siteUrl } from "@/lib/constants";
 import "./globals.css";
 
 // UI and body text
@@ -20,11 +20,17 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${siteConfig.name} — Boarding houses in ${siteConfig.city}`,
     template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  openGraph: {
+    type: "website",
+    siteName: siteConfig.name,
+    locale: "en_PH",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

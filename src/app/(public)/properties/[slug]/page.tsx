@@ -24,6 +24,7 @@ import { ShareButton } from "@/components/public/share-button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { siteConfig } from "@/lib/constants";
+import { isIllustration, photoUrl } from "@/lib/photos";
 import { formatPeso, pricingSuffix, slotsLabel } from "@/lib/format";
 import { getPropertyBySlug, type PropertyDetail } from "@/server/queries/listings";
 
@@ -33,6 +34,7 @@ export async function generateMetadata({ params }: PageProps<"/properties/[slug]
   if (!property) return { title: "Listing not found" };
 
   const description = property.description.slice(0, 160);
+  const cover = property.photos[0]?.storage_path;
   return {
     title: property.name,
     description,
@@ -40,6 +42,11 @@ export async function generateMetadata({ params }: PageProps<"/properties/[slug]
       title: `${property.name} · ${property.barangayName}, ${siteConfig.city}`,
       description,
       type: "website",
+      // Real photos become the preview image; illustrations fall back to the site image.
+      images:
+        cover && !isIllustration(cover)
+          ? [{ url: photoUrl(cover), alt: property.name }]
+          : [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: siteConfig.name }],
     },
   };
 }
