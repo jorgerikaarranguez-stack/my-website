@@ -189,8 +189,7 @@
 /* Visitors who ask their device for less motion: entrances show their final,
    fully visible state immediately (see components/shared/fade-in.tsx). */
 @media (prefers-reduced-motion: reduce) {
-  [data-fade-in],
-  [data-reveal] {
+  [data-fade-in] {
     opacity: 1 !important;
     transform: none !important;
   }

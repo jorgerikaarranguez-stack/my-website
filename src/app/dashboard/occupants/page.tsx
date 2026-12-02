@@ -30,7 +30,7 @@ export default async function OccupantsPage() {
           <OccupantDialog
             roomOptions={roomOptions}
             trigger={
-              <Button  disabled={!roomOptions.length}>
+              <Button disabled={!roomOptions.length}>
                 <PlusIcon /> Add occupant
               </Button>
             }

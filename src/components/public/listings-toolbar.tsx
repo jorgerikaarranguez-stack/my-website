@@ -38,7 +38,7 @@ export function ListingsToolbar({ total, lookups, filters, activeFilterCount }: 
         <span className="font-semibold text-foreground">{total}</span> {total === 1 ? "place" : "places"} found
       </p>
 
-      <div className="flex items-center gap-2">
+      <div className="flex w-full min-w-0 items-center gap-2 sm:w-auto">
         {/* Mobile / tablet: filters live in a sheet */}
         <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
           <SheetTrigger asChild>
@@ -64,7 +64,7 @@ export function ListingsToolbar({ total, lookups, filters, activeFilterCount }: 
         </Sheet>
 
         <Select value={filters.sort ?? "newest"} onValueChange={changeSort}>
-          <SelectTrigger className="w-48" aria-label="Sort listings">
+          <SelectTrigger className="min-w-0 flex-1 sm:w-48 sm:flex-none" aria-label="Sort listings">
             <SelectValue />
           </SelectTrigger>
           <SelectContent align="end">

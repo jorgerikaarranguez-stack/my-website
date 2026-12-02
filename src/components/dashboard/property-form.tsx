@@ -242,7 +242,7 @@ export function PropertyForm({ barangays, amenities, property }: PropertyFormPro
             {isEdit ? "Save changes" : "Create property"}
           </Button>
           {!isEdit && (
-            <Button type="button" variant="ghost"  onClick={() => router.back()}>
+            <Button type="button" variant="ghost" onClick={() => router.back()}>
               Cancel
             </Button>
           )}

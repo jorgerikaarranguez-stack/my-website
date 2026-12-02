@@ -57,7 +57,7 @@ export function HeroSearch({ barangays, variant = "solid" }: HeroSearchProps) {
         <Select value={barangay} onValueChange={setBarangay}>
           <SelectTrigger
             className={cn(
-              "h-12! w-full border-0 bg-transparent text-base shadow-none sm:w-56",
+              "h-12! w-full border-0 bg-transparent text-base shadow-none sm:w-56 *:data-[slot=select-value]:flex-1 *:data-[slot=select-value]:text-left",
               variant === "glass" && "rounded-xl bg-card! sm:rounded-none sm:bg-transparent!",
             )}
             aria-label="Barangay">

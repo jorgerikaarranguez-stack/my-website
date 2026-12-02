@@ -170,7 +170,7 @@ export function ListingFilters({ lookups, filters, onApplied, idPrefix = "f" }: 
         <Button type="submit" className="flex-1">
           Apply filters
         </Button>
-        <Button type="button" variant="ghost"  onClick={clear}>
+        <Button type="button" variant="ghost" onClick={clear}>
           Clear
         </Button>
       </div>

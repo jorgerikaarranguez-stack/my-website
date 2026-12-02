@@ -42,10 +42,10 @@ function FooterColumn({ title, links }: { title: string; links: { href: string; 
   return (
     <div>
       <h2 className="text-sm font-semibold text-sidebar-primary">{title}</h2>
-      <ul className="mt-3 space-y-2 text-sm">
+      <ul className="mt-2 text-sm">
         {links.map((link) => (
           <li key={link.href}>
-            <Link href={link.href} className="text-sidebar-foreground/85 hover:text-sidebar-foreground hover:underline">
+            <Link href={link.href} className="inline-flex min-h-11 items-center rounded-md text-sidebar-foreground/85 underline-offset-4 hover:text-sidebar-foreground hover:underline focus-visible:ring-3 focus-visible:ring-sidebar-ring/50 focus-visible:outline-none">
               {link.label}
             </Link>
           </li>
