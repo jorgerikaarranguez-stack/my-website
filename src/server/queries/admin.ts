@@ -22,49 +22,15 @@ const clean = (q: string) => q.replace(/[%,()*\\:"']/g, " ").replace(/\s+/g, " "
 
 export async function getAdminOverview() {
   const { supabase } = await ctx();
-  const [landlords, properties, openReports, recentProps, recentLandlords, recentReports] = await Promise.all([
+  const [landlords, properties, openReports] = await Promise.all([
     supabase.from("profiles").select("status").eq("role", "landlord"),
     supabase.from("properties").select("status, archived_at"),
     supabase.from("reports").select("id", { count: "exact", head: true }).eq("status", "open"),
-    supabase
-      .from("properties")
-      .select("id, name, status, updated_at, profiles!properties_landlord_id_fkey ( full_name )")
-      .order("updated_at", { ascending: false })
-      .limit(5),
-    supabase.from("profiles").select("id, full_name, created_at").eq("role", "landlord").order("created_at", { ascending: false }).limit(5),
-    supabase
-      .from("reports")
-      .select("id, reason, created_at, properties ( name )")
-      .order("created_at", { ascending: false })
-      .limit(5),
   ]);
 
   const lls = list(landlords, "landlords");
   const props = list(properties, "properties").filter((p) => !p.archived_at);
   if (openReports.error) throw new Error(openReports.error.message);
-
-  const activity = [
-    ...list(recentProps, "properties").map((p) => ({
-      id: `p-${p.id}`,
-      at: p.updated_at,
-      text: `${p.name} (${p.profiles?.full_name ?? "landlord"}) — now ${p.status}`,
-      href: `/admin/properties/${p.id}`,
-    })),
-    ...list(recentLandlords, "landlords").map((l) => ({
-      id: `l-${l.id}`,
-      at: l.created_at,
-      text: `${l.full_name} registered as a landlord`,
-      href: `/admin/landlords/${l.id}`,
-    })),
-    ...list(recentReports, "reports").map((r) => ({
-      id: `r-${r.id}`,
-      at: r.created_at,
-      text: `Report filed about ${r.properties?.name ?? "a listing"}`,
-      href: "/admin/reports",
-    })),
-  ]
-    .sort((a, b) => b.at.localeCompare(a.at))
-    .slice(0, 8);
 
   return {
     stats: {
@@ -77,7 +43,6 @@ export async function getAdminOverview() {
       suspended: props.filter((p) => p.status === "suspended").length,
       openReports: openReports.count ?? 0,
     },
-    activity,
   };
 }
 
