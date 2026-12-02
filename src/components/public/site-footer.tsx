@@ -18,7 +18,7 @@ export function SiteFooter() {
           title="Renters"
           links={[
             { href: "/properties", label: "Browse listings" },
-            { href: "/#how-it-works", label: "How it works" },
+            { href: "/#faq", label: "Questions (FAQ)" },
           ]}
         />
         <FooterColumn
@@ -31,7 +31,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-sidebar-border">
         <p className="mx-auto w-full max-w-6xl px-4 py-5 text-xs text-sidebar-foreground/75 sm:px-6">
-          © {2026} {siteConfig.name}. Listings marked “Sample listing” are fictional and use illustrations, not photos.
+          © {2026} {siteConfig.name}. Abodee lists boarding houses only; rent and deposits are arranged directly with landlords.
         </p>
       </div>
     </footer>

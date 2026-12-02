@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: PageProps<"/properties/[slug]
       images:
         cover && !isIllustration(cover)
           ? [{ url: photoUrl(cover), alt: property.name }]
-          : [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: siteConfig.name }],
+          : [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: siteConfig.name }],
     },
   };
 }

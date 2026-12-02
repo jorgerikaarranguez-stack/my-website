@@ -6,14 +6,21 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
 
-export function MobileNav({ items }: { items: { href: string; label: string }[] }) {
+export function MobileNav({
+  items,
+  triggerClassName,
+}: {
+  items: { href: string; label: string }[];
+  triggerClassName?: string;
+}) {
   const [open, setOpen] = useState(false);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon-lg" className="md:hidden" aria-label="Open menu">
+        <Button variant="ghost" size="icon-lg" className={cn("md:hidden", triggerClassName)} aria-label="Open menu">
           <ListIcon className="size-6" />
         </Button>
       </SheetTrigger>

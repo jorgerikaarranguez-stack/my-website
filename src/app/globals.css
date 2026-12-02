@@ -7,6 +7,15 @@
  * a `.dark` class) stops shadcn's `dark:` styles from following the OS setting.
  */
 @custom-variant dark (&:is(.dark *));
+/* Header sitting on top of the homepage photo, before the visitor scrolls. */
+@custom-variant over-photo {
+  &:is(
+      body:has([data-photo-hero]) [data-site-header]:not([data-scrolled]),
+      body:has([data-photo-hero]) [data-site-header]:not([data-scrolled]) *
+    ) {
+    @slot;
+  }
+}
 
 /*
  * Abodee design tokens — approved in Step 4 (docs/design/step4-proposal.md).
