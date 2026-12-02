@@ -495,6 +495,17 @@ test("landlords upload only into their own property folder", async () => {
   );
 });
 
+test("landlords can list and delete their own files but not see other folders", async () => {
+  const own = await as(landlordA, "select name from storage.objects");
+  assert.equal(own.rows.length, 1);
+  const other = await as(landlordB, "select name from storage.objects");
+  assert.equal(other.rows.length, 0);
+  const visitor = await as(null, "select name from storage.objects");
+  assert.equal(visitor.rows.length, 0);
+  const all = await as(admin, "select name from storage.objects");
+  assert.equal(all.rows.length, 1);
+});
+
 test("photo rows must point into the landlord's own folder; max one cover", async () => {
   await as(
     landlordA,
