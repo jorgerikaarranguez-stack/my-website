@@ -1,6 +1,18 @@
 "use client";
 
-import { HouseIcon, ShieldCheckIcon, type Icon } from "@phosphor-icons/react";
+import {
+  BuildingsIcon,
+  ChatCircleTextIcon,
+  FlagIcon,
+  HouseIcon,
+  MegaphoneIcon,
+  ReceiptIcon,
+  ShieldCheckIcon,
+  UserCircleIcon,
+  UsersIcon,
+  UsersThreeIcon,
+  type Icon,
+} from "@phosphor-icons/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -13,6 +25,14 @@ import { cn } from "@/lib/utils";
 const icons = {
   house: HouseIcon,
   shield: ShieldCheckIcon,
+  buildings: BuildingsIcon,
+  chat: ChatCircleTextIcon,
+  users: UsersIcon,
+  receipt: ReceiptIcon,
+  user: UserCircleIcon,
+  landlords: UsersThreeIcon,
+  flag: FlagIcon,
+  megaphone: MegaphoneIcon,
 } satisfies Record<string, Icon>;
 
 export type NavItem = {
