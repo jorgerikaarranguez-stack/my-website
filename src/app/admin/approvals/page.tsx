@@ -44,7 +44,7 @@ export default async function ApprovalsPage() {
                     {p.published_at ? " · edit of a previously published listing" : " · new listing"}
                   </p>
                 </div>
-                <Button asChild className="h-10 shrink-0">
+                <Button asChild className="shrink-0">
                   <Link href={`/admin/properties/${p.id}`}>Review</Link>
                 </Button>
               </li>

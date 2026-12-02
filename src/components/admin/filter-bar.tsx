@@ -39,7 +39,7 @@ export function FilterBar({ action, q, placeholder, select }: FilterBarProps) {
           </select>
         </label>
       )}
-      <Button type="submit" variant="outline" className="h-10">
+      <Button type="submit" variant="outline">
         Apply
       </Button>
     </form>

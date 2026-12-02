@@ -237,12 +237,12 @@ export function PropertyForm({ barangays, amenities, property }: PropertyFormPro
         </FieldSet>
 
         <div className="flex gap-2 border-t pt-6">
-          <Button type="submit" className="h-10 px-5" disabled={isPending || (isEdit && !form.formState.isDirty)}>
+          <Button type="submit" className="px-5" disabled={isPending || (isEdit && !form.formState.isDirty)}>
             {isPending && <SpinnerIcon className="animate-spin" />}
             {isEdit ? "Save changes" : "Create property"}
           </Button>
           {!isEdit && (
-            <Button type="button" variant="ghost" className="h-10" onClick={() => router.back()}>
+            <Button type="button" variant="ghost"  onClick={() => router.back()}>
               Cancel
             </Button>
           )}

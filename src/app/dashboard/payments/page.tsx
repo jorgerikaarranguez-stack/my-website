@@ -74,7 +74,7 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/dashboa
     <PaymentDialog
       occupantOptions={occupantOptions}
       trigger={
-        <Button className="h-10" disabled={!occupantOptions.length}>
+        <Button  disabled={!occupantOptions.length}>
           <PlusIcon /> Record payment
         </Button>
       }

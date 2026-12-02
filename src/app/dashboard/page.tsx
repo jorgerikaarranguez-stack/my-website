@@ -29,7 +29,7 @@ export default async function LandlordDashboardPage() {
         title={`Welcome, ${user.fullName.split(" ")[0]}`}
         description="Room and inquiry numbers for each of your properties."
         actions={
-          <Button asChild className="h-10">
+          <Button asChild>
             <Link href="/dashboard/properties/new">
               <PlusIcon /> Add property
             </Link>
@@ -134,13 +134,13 @@ function PropertySummaryCard({ property: p }: { property: OverviewProperty }) {
       )}
 
       <div className="mt-auto flex flex-wrap gap-2 pt-4">
-        <Button asChild variant="outline" className="h-10">
+        <Button asChild variant="outline">
           <Link href={`/dashboard/properties/${p.id}/rooms`}>
             <BedIcon /> Manage rooms
           </Link>
         </Button>
         {p.newInquiries > 0 && (
-          <Button asChild variant="ghost" className="h-10">
+          <Button asChild variant="ghost">
             <Link href="/dashboard/inquiries?status=new">
               <ChatCircleTextIcon /> View inquiries
             </Link>

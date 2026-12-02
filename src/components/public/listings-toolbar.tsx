@@ -42,7 +42,7 @@ export function ListingsToolbar({ total, lookups, filters, activeFilterCount }: 
         {/* Mobile / tablet: filters live in a sheet */}
         <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
           <SheetTrigger asChild>
-            <Button variant="outline" className="h-10 lg:hidden">
+            <Button variant="outline" className="lg:hidden">
               <FadersHorizontalIcon />
               Filters
               {activeFilterCount > 0 && <Badge className="ml-1">{activeFilterCount}</Badge>}

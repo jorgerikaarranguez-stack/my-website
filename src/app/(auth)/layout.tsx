@@ -13,7 +13,7 @@ const points = [
 export default function AuthLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="grid min-h-svh lg:grid-cols-[1fr_1.1fr]">
-      <aside className="relative hidden flex-col justify-between overflow-hidden bg-foreground p-10 text-background lg:flex">
+      <aside className="relative hidden flex-col justify-between overflow-hidden bg-sidebar p-10 text-sidebar-foreground lg:flex">
         <Logo inverted />
         <div className="max-w-md space-y-8">
           <h2 className="font-heading text-4xl leading-tight font-semibold">
@@ -21,7 +21,7 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
           </h2>
           <ul className="space-y-4">
             {points.map(({ icon: Icon, text }) => (
-              <li key={text} className="flex gap-3 text-background/85">
+              <li key={text} className="flex gap-3 text-sidebar-foreground/85">
                 <Icon className="mt-0.5 size-5 shrink-0 text-sidebar-primary" />
                 <span>{text}</span>
               </li>

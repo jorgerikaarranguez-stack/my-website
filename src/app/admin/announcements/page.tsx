@@ -18,7 +18,7 @@ export default async function AnnouncementsPage() {
   const newButton = (
     <AnnouncementDialog
       trigger={
-        <Button className="h-10">
+        <Button>
           <PlusIcon /> New announcement
         </Button>
       }

@@ -60,7 +60,7 @@ export function ProfileForm({ email, values }: { email: string; values: ProfileI
           <FieldError errors={[errors.phone]} />
         </Field>
       </FieldGroup>
-      <Button type="submit" className="h-10" disabled={isPending || !isDirty}>
+      <Button type="submit"  disabled={isPending || !isDirty}>
         {isPending && <SpinnerIcon className="animate-spin" />}
         Save profile
       </Button>
@@ -110,7 +110,7 @@ export function PasswordForm() {
           <FieldError errors={[errors.confirmPassword]} />
         </Field>
       </FieldGroup>
-      <Button type="submit" variant="outline" className="h-10" disabled={isPending}>
+      <Button type="submit" variant="outline"  disabled={isPending}>
         {isPending && <SpinnerIcon className="animate-spin" />}
         Change password
       </Button>

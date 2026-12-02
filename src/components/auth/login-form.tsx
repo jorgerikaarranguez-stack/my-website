@@ -67,7 +67,7 @@ export function LoginForm() {
         </Field>
       </FieldGroup>
 
-      <Button type="submit" className="h-10 w-full" disabled={isPending}>
+      <Button type="submit" className="w-full" disabled={isPending}>
         {isPending && <SpinnerIcon className="animate-spin" />}
         {isPending ? "Logging in…" : "Log in"}
       </Button>

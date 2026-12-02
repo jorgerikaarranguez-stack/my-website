@@ -5,11 +5,11 @@ import { siteConfig } from "@/lib/constants";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t bg-foreground text-background">
+    <footer className="mt-auto bg-sidebar text-sidebar-foreground">
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[2fr_1fr_1fr]">
         <div className="space-y-3">
           <Logo inverted />
-          <p className="max-w-sm text-sm text-background/75">
+          <p className="max-w-sm text-sm text-sidebar-foreground/80">
             Boarding houses and rooms for rent in {siteConfig.city}, {siteConfig.province}. Browse freely — no
             account needed — and message landlords directly.
           </p>
@@ -29,8 +29,8 @@ export function SiteFooter() {
           ]}
         />
       </div>
-      <div className="border-t border-background/10">
-        <p className="mx-auto w-full max-w-6xl px-4 py-5 text-xs text-background/60 sm:px-6">
+      <div className="border-t border-sidebar-border">
+        <p className="mx-auto w-full max-w-6xl px-4 py-5 text-xs text-sidebar-foreground/75 sm:px-6">
           © {2026} {siteConfig.name}. Listings marked “Sample listing” are fictional and use illustrations, not photos.
         </p>
       </div>
@@ -45,7 +45,7 @@ function FooterColumn({ title, links }: { title: string; links: { href: string; 
       <ul className="mt-3 space-y-2 text-sm">
         {links.map((link) => (
           <li key={link.href}>
-            <Link href={link.href} className="text-background/80 hover:text-background hover:underline">
+            <Link href={link.href} className="text-sidebar-foreground/85 hover:text-sidebar-foreground hover:underline">
               {link.label}
             </Link>
           </li>

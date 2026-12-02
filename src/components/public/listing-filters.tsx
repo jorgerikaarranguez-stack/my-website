@@ -170,10 +170,10 @@ export function ListingFilters({ lookups, filters, onApplied, idPrefix = "f" }: 
       </FieldGroup>
 
       <div className="flex gap-2">
-        <Button type="submit" className="h-10 flex-1">
+        <Button type="submit" className="flex-1">
           Apply filters
         </Button>
-        <Button type="button" variant="ghost" className="h-10" onClick={clear}>
+        <Button type="button" variant="ghost"  onClick={clear}>
           Clear
         </Button>
       </div>

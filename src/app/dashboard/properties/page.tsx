@@ -24,7 +24,7 @@ export default async function MyPropertiesPage({ searchParams }: PageProps<"/das
         title="My properties"
         description="Manage your boarding houses, their rooms, and their photos."
         actions={
-          <Button asChild className="h-10">
+          <Button asChild>
             <Link href="/dashboard/properties/new">
               <PlusIcon /> Add property
             </Link>
@@ -85,12 +85,12 @@ export default async function MyPropertiesPage({ searchParams }: PageProps<"/das
                   ) : null}
                 </div>
                 <div className="flex shrink-0 flex-wrap gap-2 sm:flex-col">
-                  <Button asChild className="h-10">
+                  <Button asChild>
                     <Link href={`/dashboard/properties/${p.id}`} aria-label={`Edit ${p.name}`}>
                       <PencilSimpleIcon /> Edit
                     </Link>
                   </Button>
-                  <Button asChild variant="outline" className="h-10">
+                  <Button asChild variant="outline">
                     <Link href={`/dashboard/properties/${p.id}/rooms`} aria-label={`Manage rooms of ${p.name}`}>
                       <BedIcon /> Manage rooms
                     </Link>

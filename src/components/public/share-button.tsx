@@ -39,7 +39,7 @@ export function ShareButton({ path, title }: { path: string; title: string }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" className="h-10">
+        <Button variant="outline">
           <ShareNetworkIcon /> Share
         </Button>
       </DropdownMenuTrigger>

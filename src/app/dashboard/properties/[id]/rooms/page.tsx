@@ -20,7 +20,7 @@ export default async function PropertyRoomsPage({ params }: PageProps<"/dashboar
       propertyId={id}
       roomTypes={roomTypes}
       trigger={
-        <Button className="h-10">
+        <Button>
           <PlusIcon /> Add room
         </Button>
       }
