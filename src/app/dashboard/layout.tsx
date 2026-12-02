@@ -1,0 +1,25 @@
+import { Suspense } from "react";
+
+import { AppShell } from "@/components/shared/app-shell";
+import { PageSkeleton } from "@/components/shared/page-skeleton";
+import { RoleGuard } from "@/components/shared/role-guard";
+import type { NavItem } from "@/components/shared/sidebar-nav";
+
+const nav: NavItem[] = [
+  { href: "/dashboard", label: "Overview", icon: "house", exact: true },
+  { href: "/dashboard/properties", label: "My properties", icon: "buildings" },
+  { href: "/dashboard/inquiries", label: "Inquiries", icon: "chat" },
+  { href: "/dashboard/occupants", label: "Occupants", icon: "users" },
+  { href: "/dashboard/payments", label: "Payments", icon: "receipt" },
+  { href: "/dashboard/profile", label: "Profile", icon: "user" },
+];
+
+export default function LandlordLayout({ children }: LayoutProps<"/dashboard">) {
+  return (
+    <AppShell areaLabel="Landlord" homeHref="/dashboard" nav={nav}>
+      <Suspense fallback={<PageSkeleton />}>
+        <RoleGuard role="landlord">{children}</RoleGuard>
+      </Suspense>
+    </AppShell>
+  );
+}

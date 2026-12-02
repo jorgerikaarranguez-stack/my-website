@@ -1,0 +1,47 @@
+import { MagnifyingGlassIcon } from "@phosphor-icons/react/ssr";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
+type FilterBarProps = {
+  action: string;
+  q?: string;
+  placeholder: string;
+  select?: { name: string; label: string; value?: string; options: { value: string; label: string }[] };
+};
+
+/**
+ * Search + filter for admin lists. A plain GET form: filters live in the URL,
+ * it works without JavaScript, and links to filtered views can be shared.
+ */
+export function FilterBar({ action, q, placeholder, select }: FilterBarProps) {
+  return (
+    <form action={action} method="get" role="search" className="mb-6 flex flex-col gap-2 sm:flex-row">
+      <label className="relative flex-1">
+        <span className="sr-only">Search</span>
+        <MagnifyingGlassIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+        <Input name="q" defaultValue={q} placeholder={placeholder} className="h-10 bg-card pl-9" maxLength={80} />
+      </label>
+      {select && (
+        <label className="sm:w-52">
+          <span className="sr-only">{select.label}</span>
+          <select
+            name={select.name}
+            defaultValue={select.value ?? ""}
+            className="h-10 w-full rounded-md border border-input bg-card px-3 text-sm focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          >
+            <option value="">{select.label}: all</option>
+            {select.options.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      <Button type="submit" variant="outline" className="h-10">
+        Apply
+      </Button>
+    </form>
+  );
+}
