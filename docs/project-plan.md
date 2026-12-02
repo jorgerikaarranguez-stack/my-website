@@ -330,7 +330,7 @@ Each phase ends with checks and your approval. Planned commits are shown to reac
 - [x] Phase 1 — Planning & architecture
 - [x] Phase 2 — Project setup
 - [x] Phase 3 — Database & authentication
-- [ ] Phase 4 — Public website
+- [x] Phase 4 — Public website
 - [ ] Phase 5 — Landlord dashboard
 - [ ] Phase 6 — Admin dashboard
 - [ ] Phase 7 — Testing & refinement
