@@ -4,7 +4,7 @@
 -- =============================================================================
 
 -- Barangays of Mati City, Davao Oriental (26).
--- ⚠ VERIFY against the official PSGC list before running (see docs).
+-- List confirmed by the project owner (local to Mati City) on 2026-12-02.
 insert into public.barangays (name) values
   ('Badas'),
   ('Bobon'),
