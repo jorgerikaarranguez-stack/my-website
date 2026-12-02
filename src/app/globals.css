@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Dark mode is out of scope. Keeping this class-based variant (and never adding
+ * a `.dark` class) stops shadcn's `dark:` styles from following the OS setting.
+ */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Abodee design tokens — "Rustic earthy" palette.
+ * See docs/project-plan.md §7 for roles and measured contrast ratios.
+ *
+ * Note: in shadcn/ui, `accent` is the subtle HOVER background used by menus
+ * and lists, not a brand colour. The Cabin Logs brand colour is `brand`.
+ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-jakarta);
+  --font-heading: var(--font-fraunces);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-muted: var(--destructive-muted);
+  --color-success: var(--success);
+  --color-success-muted: var(--success-muted);
+  --color-warning: var(--warning);
+  --color-warning-muted: var(--warning-muted);
+  --color-info: var(--info);
+  --color-info-muted: var(--info-muted);
+  --color-brand: var(--brand);
+  --color-brand-muted: var(--brand-muted);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Surfaces & text */
+  --background: #f6f0e6; /* Birch Tree */
+  --foreground: #371f17; /* Oak Bark */
+  --card: #ffffff;
+  --card-foreground: #371f17;
+  --popover: #ffffff;
+  --popover-foreground: #371f17;
+
+  /* Actions */
+  --primary: #5e3e2e; /* Rustic Leather */
+  --primary-foreground: #f6f0e6;
+  --secondary: #eae2d3;
+  --secondary-foreground: #371f17;
+  --muted: #efe8dc;
+  --muted-foreground: #56625f; /* deepened River Blue — passes AA on all surfaces */
+  --accent: #efe6d8; /* hover background (shadcn convention) */
+  --accent-foreground: #371f17;
+
+  /* Brand highlight — Cabin Logs: icons, large prices, featured star only */
+  --brand: #936538;
+  --brand-muted: #f3e7d9;
+
+  /* Status (text colour / tinted background) */
+  --success: #5a5838; /* Evergreen, deepened for small text */
+  --success-muted: #eceadb;
+  --warning: #7a5513; /* Ochre (derived) */
+  --warning-muted: #f6ecd4;
+  --destructive: #9a3324; /* Brick (derived) */
+  --destructive-muted: #f7e3de;
+  --info: #4e5b5a; /* River Blue, deepened */
+  --info-muted: #e4eae8;
+
+  /* Lines & focus */
+  --border: #e2d8c6; /* Sandbox, lightened */
+  --input: #d9cdb8;
+  --ring: #5e3e2e;
+  --radius: 0.5rem;
+
+  /* Charts */
+  --chart-1: #5e3e2e;
+  --chart-2: #936538;
+  --chart-3: #6d6a46;
+  --chart-4: #5f6d6c;
+  --chart-5: #bdae8f;
+
+  /* Dashboard sidebar — Forest Floor */
+  --sidebar: #403f34;
+  --sidebar-foreground: #f6f0e6;
+  --sidebar-primary: #bdae8f;
+  --sidebar-primary-foreground: #371f17;
+  --sidebar-accent: #545246;
+  --sidebar-accent-foreground: #f6f0e6;
+  --sidebar-border: #545246;
+  --sidebar-ring: #bdae8f;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+  }
+}
