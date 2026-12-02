@@ -30,7 +30,7 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 ## Follow-up: app-style redesign (owner's reference images)
 
 - [x] **Step 11, part 1** — shared look + dashboards: pill buttons/fields/selects, `surface` utility (white, `rounded-3xl`, soft shadow) for every card, radius 0.75rem, chip tabs (dark active chip), coloured `StatusSelect` chip dropdown (inquiry status), `InitialsAvatar`, `DashboardGreeting` ("Hi, name"), `QuickActions` tiles, `StatCard` fact tiles with icon circles, photo-led `PropertySummaryCard` and property/approval cards, `InquiryCard` message cards, floating sidebar on desktop and floating `MobileTabBar` on phones (`short` labels in nav items). Read-only: overview query adds cover photo + barangay.
-- [ ] **Step 11, part 2** — public pages (homepage, listing cards, listing page) in the same app style.
+- [x] **Step 11, part 2** — public pages in the same app style: listing card with the photo inset and a price pill on it plus fact chips (slots open, rooms free); homepage room-type chips under the search (link to `/properties?type=`), rounder spotlight/Why/landlord boxes, FAQ questions as cards, empty state with an icon circle; listing page fact tiles (starting price, open slots, rooms, barangay), landlord card with initials and a Message button, amenities as chips, room rows with icon circles, rounder gallery. axe 0 / no sideways scroll on 35 public page×width runs incl. a real listing.
 
 ## Useful commands
 

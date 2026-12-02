@@ -29,7 +29,7 @@ export function PropertyGallery({ photos: allPhotos, name }: { photos: Photo[]; 
     return (
       <div className="relative flex aspect-[16/9] items-center md:aspect-[3/1] justify-center overflow-hidden rounded-xl border bg-muted">
         <PropertyImage path={null} alt="" sizes="100vw" />
-        <p className="absolute bottom-4 left-4 rounded-md bg-card px-2.5 py-1 text-sm font-medium">No photos yet</p>
+        <p className="absolute bottom-4 left-4 rounded-full bg-card px-3.5 py-1.5 text-sm font-semibold">No photos yet</p>
       </div>
     );
   }
@@ -46,7 +46,7 @@ export function PropertyGallery({ photos: allPhotos, name }: { photos: Photo[]; 
     <>
       <div
         className={cn(
-          "relative grid gap-2 overflow-hidden rounded-xl",
+          "relative grid gap-2 overflow-hidden rounded-3xl",
           side.length === 1 && "md:grid-cols-2",
           side.length >= 2 && "md:grid-cols-4 md:grid-rows-2",
         )}
@@ -80,7 +80,7 @@ export function PropertyGallery({ photos: allPhotos, name }: { photos: Photo[]; 
           <button
             type="button"
             onClick={(e) => show(0, e)}
-            className="absolute right-3 bottom-3 flex h-10 items-center gap-2 rounded-lg border border-white/40 bg-sidebar/75 px-3.5 text-sm font-semibold text-white transition-colors hover:bg-sidebar/90 focus-visible:ring-3 focus-visible:ring-white/70 focus-visible:outline-none supports-[backdrop-filter]:bg-sidebar/55 supports-[backdrop-filter]:backdrop-blur-md"
+            className="absolute right-3 bottom-3 flex h-10 items-center gap-2 rounded-full border border-white/40 bg-sidebar/75 px-3.5 text-sm font-semibold text-white transition-colors hover:bg-sidebar/90 focus-visible:ring-3 focus-visible:ring-white/70 focus-visible:outline-none supports-[backdrop-filter]:bg-sidebar/55 supports-[backdrop-filter]:backdrop-blur-md"
           >
             <ImagesIcon className="size-[1.125rem]" aria-hidden /> All {photos.length} photos
           </button>
@@ -102,7 +102,7 @@ export function PropertyGallery({ photos: allPhotos, name }: { photos: Photo[]; 
           <DialogTitle className="px-1 text-base">
             Photo {index + 1} of {photos.length}
           </DialogTitle>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-muted">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
             <AnimatePresence initial={false}>
               <motion.div
                 key={photos[index].id}
@@ -135,7 +135,7 @@ export function PropertyGallery({ photos: allPhotos, name }: { photos: Photo[]; 
                       aria-label={`Show photo ${i + 1}`}
                       aria-current={i === index ? "true" : undefined}
                       className={cn(
-                        "relative block h-14 w-20 overflow-hidden rounded-md ring-offset-2 transition-opacity focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+                        "relative block h-14 w-20 overflow-hidden rounded-xl ring-offset-2 transition-opacity focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
                         i === index ? "ring-2 ring-primary" : "opacity-70 hover:opacity-100",
                       )}
                     >
