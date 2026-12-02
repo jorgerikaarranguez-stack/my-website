@@ -1,6 +1,6 @@
 # Step 4 — Design direction
 
-**Owner decision (2026-12-02): Font option A — Inter only.** Colour approval pending.
+**Owner decisions (2026-12-02): Font option A — Inter only. Palette approved as proposed** (warm near-black text `#1D1B19`, espresso sidebar/footer `#2A211C`).
 
 Visual reference: `step4-style-tile.png` (palette, both font options, type scale, buttons, badges, listing card).
 
