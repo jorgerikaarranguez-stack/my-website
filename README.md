@@ -35,6 +35,8 @@ npm run dev                  # http://localhost:3000
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Generate Next.js route types, then run the TypeScript compiler |
 | `npm run check` | Lint + typecheck |
+| `npm run test:db` | Database tests (RLS, triggers, constraints) in in-memory PostgreSQL |
+| `npm run db:types` | Regenerate `src/types/database.ts` from the migrations |
 
 ## Project structure
 
@@ -51,3 +53,6 @@ src/proxy.ts     Session refresh + redirect for protected routes
 
 - [Project plan](docs/project-plan.md) — requirements, architecture, ERD, RLS matrix, design system, roadmap
 - [Setup guide](docs/setup.md) — creating and connecting the Supabase project
+- [Data dictionary](docs/database/data-dictionary.md) — every table, column, and constraint
+- [Normalization](docs/database/normalization.md) — UNF → 1NF → 2NF → 3NF walkthrough
+- [Database security](docs/database/security.md) — roles, RLS matrix, triggers, admin provisioning

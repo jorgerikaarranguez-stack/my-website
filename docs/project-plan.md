@@ -163,7 +163,7 @@ All tables with mutable rows have `created_at` and `updated_at` (maintained by a
 
 ### 4.5 Normalization summary
 
-A full UNF → 1NF → 2NF → 3NF walkthrough (with an example unnormalized "listing sheet") will be written in `docs/database/normalization.md` in Phase 3. Key points:
+A full UNF → 1NF → 2NF → 3NF walkthrough (with an example unnormalized "listing sheet") is in [`docs/database/normalization.md`](database/normalization.md). Key points:
 
 - **UNF:** one big "listing" record with repeating groups (multiple rooms, photos, amenities, occupants, payments per property).
 - **1NF:** repeating groups split into their own tables (`rooms`, `property_photos`, `property_amenities`, `occupants`, `payment_records`); atomic columns.
