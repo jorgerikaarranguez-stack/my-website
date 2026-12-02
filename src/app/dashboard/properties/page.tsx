@@ -2,13 +2,13 @@ import { ArchiveIcon, BedIcon, BuildingsIcon, MapPinIcon, PlusIcon } from "@phos
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { ViewTabs } from "@/components/dashboard/view-tabs";
 import { PropertyImage } from "@/components/public/property-image";
 import { SampleBadge } from "@/components/public/sample-badge";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import { getMyProperties } from "@/server/queries/landlord";
 
 export const metadata: Metadata = { title: "My properties" };
@@ -32,24 +32,13 @@ export default async function MyPropertiesPage({ searchParams }: PageProps<"/das
         }
       />
 
-      <nav aria-label="Property views" className="mb-6 flex gap-1 border-b">
-        {[
+      <ViewTabs
+        label="Property views"
+        tabs={[
           { label: "Active", href: "/dashboard/properties", active: !archived },
           { label: "Archived", href: "/dashboard/properties?view=archived", active: archived },
-        ].map((tab) => (
-          <Link
-            key={tab.label}
-            href={tab.href}
-            aria-current={tab.active ? "page" : undefined}
-            className={cn(
-              "-mb-px border-b-2 px-4 py-2 text-sm font-medium",
-              tab.active ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {tab.label}
-          </Link>
-        ))}
-      </nav>
+        ]}
+      />
 
       {properties.length === 0 ? (
         archived ? (

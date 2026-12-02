@@ -2,11 +2,26 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 
 import { cn } from "@/lib/utils";
 
-export function PropertyTabs({ propertyId, counts }: { propertyId: string; counts: { photos: number } }) {
-  const pathname = usePathname();
+type Props = { propertyId: string; counts: { photos: number } };
+
+/** Highlighting the active tab needs the URL, so it renders inside <Suspense>. */
+export function PropertyTabs(props: Props) {
+  return (
+    <Suspense fallback={<Tabs {...props} pathname={null} />}>
+      <ActiveTabs {...props} />
+    </Suspense>
+  );
+}
+
+function ActiveTabs(props: Props) {
+  return <Tabs {...props} pathname={usePathname()} />;
+}
+
+function Tabs({ propertyId, counts, pathname }: Props & { pathname: string | null }) {
   const base = `/dashboard/properties/${propertyId}`;
   const tabs = [
     { href: base, label: "Details" },

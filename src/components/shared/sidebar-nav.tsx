@@ -15,6 +15,7 @@ import {
 } from "@phosphor-icons/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -43,13 +44,27 @@ export type NavItem = {
   exact?: boolean;
 };
 
+/**
+ * The current URL is only known per request, so the active-link highlight sits
+ * inside <Suspense>; the fallback renders the same links without a highlight.
+ */
 export function SidebarNav({ items }: { items: NavItem[] }) {
-  const pathname = usePathname();
+  return (
+    <Suspense fallback={<NavList items={items} pathname={null} />}>
+      <ActiveNavList items={items} />
+    </Suspense>
+  );
+}
 
+function ActiveNavList({ items }: { items: NavItem[] }) {
+  return <NavList items={items} pathname={usePathname()} />;
+}
+
+function NavList({ items, pathname }: { items: NavItem[]; pathname: string | null }) {
   return (
     <ul className="flex gap-1 overflow-x-auto lg:flex-col">
       {items.map((item) => {
-        const active = item.exact ? pathname === item.href : pathname.startsWith(item.href);
+        const active = pathname !== null && (item.exact ? pathname === item.href : pathname.startsWith(item.href));
         const IconComponent = icons[item.icon];
         return (
           <li key={item.href}>
