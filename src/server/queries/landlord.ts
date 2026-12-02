@@ -74,8 +74,9 @@ export async function getMyProperty(id: string) {
   if (!data) return null;
   return {
     ...data,
+    // Gallery order as the landlord arranged it (the public page shows the cover first, then this order).
     photos: [...data.property_photos].sort(
-      (a, b) => Number(b.is_cover) - Number(a.is_cover) || a.sort_order - b.sort_order || a.created_at.localeCompare(b.created_at),
+      (a, b) => a.sort_order - b.sort_order || a.created_at.localeCompare(b.created_at),
     ),
     amenityIds: data.property_amenities.map((a) => a.amenity_id),
   };

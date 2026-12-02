@@ -84,6 +84,47 @@ export async function deletePhotoAction(photoId: string): Promise<ActionResult> 
   return { ok: true };
 }
 
+/**
+ * Moves a photo one place earlier or later in the gallery order.
+ * Only the existing sort_order column changes (landlords may already update it
+ * for their own photos — RLS + column grant); no schema or policy change.
+ */
+export async function movePhotoAction(photoId: string, direction: "earlier" | "later"): Promise<ActionResult> {
+  if (!z.uuid().safeParse(photoId).success || !["earlier", "later"].includes(direction)) return fail("Invalid request.");
+  const { user, supabase } = await landlordContext();
+
+  const { data: photo } = await supabase
+    .from("property_photos")
+    .select("property_id, properties!inner ( landlord_id )")
+    .eq("id", photoId)
+    .eq("properties.landlord_id", user.id)
+    .maybeSingle();
+  if (!photo) return fail("Photo not found.");
+
+  const { data: all, error } = await supabase
+    .from("property_photos")
+    .select("id")
+    .eq("property_id", photo.property_id)
+    .order("sort_order")
+    .order("created_at");
+  if (error || !all) return fail("Photos could not be loaded.");
+
+  const ids = all.map((p) => p.id);
+  const from = ids.indexOf(photoId);
+  const to = direction === "earlier" ? from - 1 : from + 1;
+  if (from < 0 || to < 0 || to >= ids.length) return { ok: true }; // already at the edge
+  [ids[from], ids[to]] = [ids[to], ids[from]];
+
+  // Rewrite positions 0..n-1 so the order is always clean.
+  for (const [index, id] of ids.entries()) {
+    const { error: e } = await supabase.from("property_photos").update({ sort_order: index }).eq("id", id);
+    if (e) return fail(dbError(e, "The new order could not be saved."));
+  }
+
+  afterChange({ publicPages: true });
+  return { ok: true };
+}
+
 export async function setCoverPhotoAction(photoId: string): Promise<ActionResult> {
   if (!z.uuid().safeParse(photoId).success) return fail("Invalid photo.");
   const { user, supabase } = await landlordContext();

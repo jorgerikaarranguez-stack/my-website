@@ -1,0 +1,35 @@
+# Abodee — notes for Claude sessions
+
+Boarding house listing and management system for Mati City, Davao Oriental (academic final project).
+Live site: https://abodee-ashy.vercel.app · Development branch: `claude/sharp-pasteur-yipoaw` · Production: `main` (Vercel, functions in `hnd1`, Supabase in `ap-northeast-1`).
+
+Read first: `docs/project-plan.md` (requirements, architecture, design decisions), `docs/database/` (schema, RLS), `docs/testing.md`, `docs/deployment.md`. Skills in `.claude/skills/` (design-taste-frontend, frontend-design, ui-ux-pro-max) guide all design work.
+
+## Working rules (from the project owner)
+
+- **One step at a time.** For each step: explain simply → change → `npm run check` + `npm run build` → commit and push to the development branch → report how to check it on the live site after merging → **stop and wait for "continue"**.
+- **Strict scope.** Do NOT change the database schema, migrations, RLS policies, auth, permissions, routes, form validation, environment variables or deployment config. Exceptions: a Storage policy fix in Step 1 and the sample-data cleanup in Step 9 — show the exact SQL first and wait; the owner runs SQL manually in the Supabase SQL Editor.
+- Stack is fixed: Next.js, Tailwind, shadcn/ui, Phosphor Icons, Motion. No other UI/animation libraries (no GSAP).
+- Never delete existing data except in Step 9 (after approval). Never expose the service-role key.
+- The owner is a beginner: explain in simple words.
+
+## Current task checklist (design and fixes pass)
+
+- [x] **Step 1** — Fix photo upload. Root cause: phone photos (3–10 MB, HEIC) were refused by the 5 MB client check before uploading; fix: in-browser resize to 1600px + WebP/JPEG under ~1 MB (`src/lib/prepare-image.ts`), persistent per-file progress and errors, reorder (`movePhotoAction`, existing `sort_order` column). No policy/SQL change needed.
+- [ ] **Step 2** — Landlord dashboard functional layout (per-property overview cards, occupants and payments grouped by property → room, labelled property cards, remove Recent activity)
+- [ ] **Step 3** — Admin dashboard: remove Recent activity
+- [ ] **Step 4** — Propose design direction (no code; font options A: all Inter, B: Inter + warm serif hero headline) — wait for approval
+- [ ] **Step 5** — Design system and shared components
+- [ ] **Step 6** — Landing page (photo hero, featured, recently added, Why Abodee, FAQ, footer; no illustrations; real data only)
+- [ ] **Step 7** — Dashboards visual restyle (solid, no glass)
+- [ ] **Step 8** — Property cards and detail page (visual only)
+- [ ] **Step 9** — Remove sample/test data (SELECT first → approval → DELETE script in a transaction → approval; owner runs it)
+- [ ] **Step 10** — Final review (files changed, text sizes/contrast, responsive, test checklist)
+
+## Useful commands
+
+```bash
+npm run check     # lint + typecheck
+npm run build     # production build (needs .env.local)
+npm run test:db   # database tests in in-memory PostgreSQL
+```
