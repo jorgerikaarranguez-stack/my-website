@@ -5,6 +5,7 @@
 --   * the demo landlord (demo.landlord@example.com) and its 3 sample listings
 --   * every development test account (abodee.test.*@example.com),
 --     including the test admin, and everything they own
+--   * the landlord account jade@gmail.com (owner asked to remove it)
 --   * test messages and announcements
 -- and, at the bottom, every account that will be KEPT.
 --
@@ -15,7 +16,7 @@ with doomed_accounts as (
   select id, email, full_name, role
   from public.profiles
   where email like 'abodee.test.%@example.com'
-     or email = 'demo.landlord@example.com'
+     or email in ('demo.landlord@example.com', 'jade@gmail.com')
 ),
 doomed_properties as (
   select p.id, p.name, p.status, p.is_sample, p.archived_at
