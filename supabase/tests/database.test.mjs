@@ -537,6 +537,46 @@ test("adding a photo to a published listing sends it back to review", async () =
 });
 
 // ---------------------------------------------------------------------------
+// Sample listings (migration 7)
+// ---------------------------------------------------------------------------
+test("the owner (SQL) can insert a published sample listing for a landlord", async () => {
+  const { rows } = await sys(
+    `insert into public.properties
+       (landlord_id, barangay_id, name, description, street_address, status, published_at, is_sample)
+     values ($1, $2, 'Sample House', 'A fictional listing used to demonstrate the platform.', 'Purok 1', 'published', now(), true)
+     returning id, landlord_id, status, is_sample`,
+    [landlordB, barangayId],
+  );
+  assert.deepEqual(
+    { owner: rows[0].landlord_id, status: rows[0].status, sample: rows[0].is_sample },
+    { owner: landlordB, status: "published", sample: true },
+  );
+  // Adding a photo through SQL keeps it published.
+  await sys("insert into public.property_photos (property_id, storage_path) values ($1, 'sample/test.svg')", [rows[0].id]);
+  const after = await sys("select status from public.properties where id = $1", [rows[0].id]);
+  assert.equal(after.rows[0].status, "published");
+
+  const view = await as(null, "select is_sample from public.public_property_listings where id = $1", [rows[0].id]);
+  assert.equal(view.rows[0].is_sample, true);
+
+  // Landlords can't unmark it, or mark their own listing as a sample.
+  await rejects(
+    as(landlordB, "update public.properties set is_sample = false where id = $1", [rows[0].id]),
+    /sample flag/,
+  );
+  const own = await as(
+    landlordB,
+    `insert into public.properties (landlord_id, barangay_id, name, description, street_address, is_sample)
+     values ($1, $2, 'Sneaky', 'Trying to mark my own listing as a sample.', 'Purok 2', true) returning id, is_sample`,
+    [landlordB, barangayId],
+  );
+  assert.equal(own.rows[0].is_sample, false);
+
+  await sys("delete from public.property_photos where property_id = $1", [rows[0].id]);
+  await sys("delete from public.properties where id in ($1, $2)", [rows[0].id, own.rows[0].id]);
+});
+
+// ---------------------------------------------------------------------------
 // Suspension
 // ---------------------------------------------------------------------------
 test("landlords cannot suspend others; admins can suspend landlords but not admins", async () => {

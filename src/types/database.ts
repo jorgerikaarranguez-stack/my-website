@@ -276,6 +276,7 @@ export type Database = {
           archived_at: string | null
           created_at: string
           updated_at: string
+          is_sample: boolean
         }
         Insert: {
           id?: string
@@ -298,6 +299,7 @@ export type Database = {
           archived_at?: string | null
           created_at?: string
           updated_at?: string
+          is_sample?: boolean
         }
         Update: {
           id?: string
@@ -320,6 +322,7 @@ export type Database = {
           archived_at?: string | null
           created_at?: string
           updated_at?: string
+          is_sample?: boolean
         }
         Relationships: [
           {
@@ -548,6 +551,7 @@ export type Database = {
           barangay_id: number | null
           barangay_name: string | null
           is_featured: boolean | null
+          is_sample: boolean | null
           published_at: string | null
           cover_photo_path: string | null
           starting_price: number | null
