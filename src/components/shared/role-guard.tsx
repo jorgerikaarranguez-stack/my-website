@@ -12,7 +12,7 @@ export async function RoleGuard({ role, children }: { role: UserRole; children: 
 
   if (user.status === "suspended") {
     return (
-      <div className="mx-auto max-w-lg rounded-lg border bg-card p-8 text-center">
+      <div className="mx-auto max-w-lg rounded-xl border bg-card p-8 text-center">
         <ProhibitIcon className="mx-auto size-10 text-destructive" />
         <h1 className="mt-4 font-heading text-2xl font-semibold">Account suspended</h1>
         <p className="mt-2 text-muted-foreground">

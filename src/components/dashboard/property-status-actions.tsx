@@ -61,7 +61,7 @@ export function PropertyStatusActions({ property }: Props) {
           description="Your listing goes back to draft so you can keep editing."
           confirmLabel="Withdraw"
           action={() => changePropertyStatusAction(id, "withdraw")}
-          successMessage="Withdrawn — the listing is a draft again."
+          successMessage="Withdrawn. The listing is a draft again."
         />
       )}
       {status === "published" && (

@@ -78,7 +78,7 @@ export function PropertyForm({ barangays, amenities, property }: PropertyFormPro
         const result = await updatePropertyAction(property.id, values);
         if (!result.ok) return setServerError(result.error);
         form.reset(values as PropertyInput);
-        toast.success(result.data?.sentToReview ? "Saved — your listing was sent back for review." : "Changes saved.");
+        toast.success(result.data?.sentToReview ? "Saved. Your listing was sent back for review." : "Changes saved.");
       } else {
         const result = await createPropertyAction(values);
         if (!result.ok) return setServerError(result.error);
@@ -114,7 +114,7 @@ export function PropertyForm({ barangays, amenities, property }: PropertyFormPro
           <FieldGroup className="gap-5">
             <Field data-invalid={!!errors.name}>
               <FieldLabel htmlFor="p-name">Property name</FieldLabel>
-              <Input id="p-name" className="h-10" aria-invalid={!!errors.name} {...form.register("name")} />
+              <Input id="p-name" aria-invalid={!!errors.name} {...form.register("name")} />
               <FieldError errors={[errors.name]} />
             </Field>
 
@@ -133,7 +133,7 @@ export function PropertyForm({ barangays, amenities, property }: PropertyFormPro
                   name="barangayId"
                   render={({ field }) => (
                     <Select value={field.value ? String(field.value) : ""} onValueChange={field.onChange}>
-                      <SelectTrigger id="p-barangay" className="h-10! w-full" aria-invalid={!!errors.barangayId}>
+                      <SelectTrigger id="p-barangay" className="w-full" aria-invalid={!!errors.barangayId}>
                         <SelectValue placeholder="Choose a barangay" />
                       </SelectTrigger>
                       <SelectContent>
@@ -154,7 +154,7 @@ export function PropertyForm({ barangays, amenities, property }: PropertyFormPro
 
               <Field data-invalid={!!errors.streetAddress}>
                 <FieldLabel htmlFor="p-street">Street, purok, or landmark</FieldLabel>
-                <Input id="p-street" className="h-10" aria-invalid={!!errors.streetAddress} {...form.register("streetAddress")} />
+                <Input id="p-street" aria-invalid={!!errors.streetAddress} {...form.register("streetAddress")} />
                 <FieldError errors={[errors.streetAddress]} />
               </Field>
             </div>
@@ -210,39 +210,39 @@ export function PropertyForm({ barangays, amenities, property }: PropertyFormPro
         <FieldSet>
           <FieldLegend>Public contact details</FieldLegend>
           <FieldDescription className="-mt-1">
-            Shown on the listing. All optional — renters can always use the inquiry form.
+            Shown on the listing. All optional. Renters can always use the inquiry form.
           </FieldDescription>
           <div className="grid gap-5 sm:grid-cols-2">
             <Field data-invalid={!!errors.contactName}>
               <FieldLabel htmlFor="p-cname">Contact name</FieldLabel>
-              <Input id="p-cname" className="h-10" {...form.register("contactName")} />
+              <Input id="p-cname" {...form.register("contactName")} />
               <FieldError errors={[errors.contactName]} />
             </Field>
             <Field data-invalid={!!errors.contactPhone}>
               <FieldLabel htmlFor="p-cphone">Mobile number</FieldLabel>
-              <Input id="p-cphone" type="tel" placeholder="09171234567" className="h-10" aria-invalid={!!errors.contactPhone} {...form.register("contactPhone")} />
+              <Input id="p-cphone" type="tel" placeholder="09171234567" aria-invalid={!!errors.contactPhone} {...form.register("contactPhone")} />
               <FieldError errors={[errors.contactPhone]} />
             </Field>
             <Field data-invalid={!!errors.contactEmail}>
               <FieldLabel htmlFor="p-cemail">Email</FieldLabel>
-              <Input id="p-cemail" type="email" className="h-10" aria-invalid={!!errors.contactEmail} {...form.register("contactEmail")} />
+              <Input id="p-cemail" type="email" aria-invalid={!!errors.contactEmail} {...form.register("contactEmail")} />
               <FieldError errors={[errors.contactEmail]} />
             </Field>
             <Field data-invalid={!!errors.facebookUrl}>
               <FieldLabel htmlFor="p-cfb">Facebook / Messenger link</FieldLabel>
-              <Input id="p-cfb" type="url" placeholder="https://m.me/yourpage" className="h-10" aria-invalid={!!errors.facebookUrl} {...form.register("facebookUrl")} />
+              <Input id="p-cfb" type="url" placeholder="https://m.me/yourpage" aria-invalid={!!errors.facebookUrl} {...form.register("facebookUrl")} />
               <FieldError errors={[errors.facebookUrl]} />
             </Field>
           </div>
         </FieldSet>
 
         <div className="flex gap-2 border-t pt-6">
-          <Button type="submit" className="h-10 px-5" disabled={isPending || (isEdit && !form.formState.isDirty)}>
+          <Button type="submit" className="px-5" disabled={isPending || (isEdit && !form.formState.isDirty)}>
             {isPending && <SpinnerIcon className="animate-spin" />}
             {isEdit ? "Save changes" : "Create property"}
           </Button>
           {!isEdit && (
-            <Button type="button" variant="ghost" className="h-10" onClick={() => router.back()}>
+            <Button type="button" variant="ghost" onClick={() => router.back()}>
               Cancel
             </Button>
           )}

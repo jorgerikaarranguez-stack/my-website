@@ -47,7 +47,6 @@ export function LoginForm() {
             type="email"
             autoComplete="email"
             inputMode="email"
-            className="h-10"
             aria-invalid={!!errors.email}
             {...form.register("email")}
           />
@@ -59,7 +58,6 @@ export function LoginForm() {
           <PasswordInput
             id="password"
             autoComplete="current-password"
-            className="h-10"
             aria-invalid={!!errors.password}
             {...form.register("password")}
           />
@@ -67,7 +65,7 @@ export function LoginForm() {
         </Field>
       </FieldGroup>
 
-      <Button type="submit" className="h-10 w-full" disabled={isPending}>
+      <Button type="submit" className="w-full" disabled={isPending}>
         {isPending && <SpinnerIcon className="animate-spin" />}
         {isPending ? "Logging in…" : "Log in"}
       </Button>

@@ -47,5 +47,10 @@ export function statusLabel(kind: StatusKind, status: string): string {
 
 export function StatusBadge({ kind, status }: { kind: StatusKind; status: string }) {
   const style = STATUS_STYLES[kind]?.[status] ?? { label: status, variant: "secondary" as const };
-  return <Badge variant={style.variant}>{style.label}</Badge>;
+  return (
+    <Badge variant={style.variant}>
+      <span aria-hidden className="size-1.5 rounded-full bg-current" />
+      {style.label}
+    </Badge>
+  );
 }

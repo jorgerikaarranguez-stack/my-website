@@ -45,7 +45,7 @@ export default async function InquiriesPage({ searchParams }: PageProps<"/dashbo
       ) : (
         <ul className="space-y-3">
           {inquiries.map((inq) => (
-            <li key={inq.id} className="rounded-lg border bg-card p-5">
+            <li key={inq.id} className="rounded-xl border bg-card p-5">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
@@ -56,7 +56,7 @@ export default async function InquiriesPage({ searchParams }: PageProps<"/dashbo
                     <Link href={`/properties/${inq.properties.slug}`} target="_blank" className="hover:underline">
                       {inq.properties.name}
                     </Link>
-                    {inq.rooms?.name && ` · ${inq.rooms.name}`} · {formatDate(inq.created_at)}
+                    {inq.rooms?.name && `, ${inq.rooms.name}`}, {formatDate(inq.created_at)}
                   </p>
                 </div>
                 <InquiryStatusSelect id={inq.id} status={inq.status} />

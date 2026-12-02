@@ -18,7 +18,7 @@ export function ShareButton({ path, title }: { path: string; title: string }) {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(url());
-      toast.success("Link copied — paste it anywhere to share.");
+      toast.success("Link copied. Paste it anywhere to share.");
     } catch {
       toast.error("Couldn't copy automatically. Copy the link from your address bar.");
     }
@@ -39,7 +39,7 @@ export function ShareButton({ path, title }: { path: string; title: string }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" className="h-10">
+        <Button variant="outline">
           <ShareNetworkIcon /> Share
         </Button>
       </DropdownMenuTrigger>

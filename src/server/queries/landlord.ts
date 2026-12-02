@@ -29,23 +29,24 @@ export async function getMyProperties({ archived = false } = {}) {
   let query = supabase
     .from("properties")
     .select(
-      `id, name, slug, status, moderation_note, is_featured, is_sample, published_at, archived_at, updated_at,
+      `id, name, slug, status, moderation_note, is_featured, is_sample, published_at, archived_at, updated_at, created_at,
        barangays ( name ),
        rooms ( id, status, archived_at ),
        property_photos ( storage_path, is_cover, sort_order )`,
     )
     .eq("landlord_id", user.id)
-    .order("updated_at", { ascending: false });
+    .order("created_at", { ascending: true }); // oldest first → stable "Property 1, 2, …" numbering
   query = archived ? query.not("archived_at", "is", null) : query.is("archived_at", null);
   const data = list(await query, "properties");
 
-  return data.map((p) => {
+  return data.map((p, index) => {
     const rooms = p.rooms.filter((r) => !r.archived_at);
     const cover = [...p.property_photos].sort(
       (a, b) => Number(b.is_cover) - Number(a.is_cover) || a.sort_order - b.sort_order,
     )[0];
     return {
       ...p,
+      number: index + 1,
       barangayName: p.barangays?.name ?? "",
       roomCount: rooms.length,
       availableRooms: rooms.filter((r) => r.status === "available").length,
@@ -74,8 +75,9 @@ export async function getMyProperty(id: string) {
   if (!data) return null;
   return {
     ...data,
+    // Gallery order as the landlord arranged it (the public page shows the cover first, then this order).
     photos: [...data.property_photos].sort(
-      (a, b) => Number(b.is_cover) - Number(a.is_cover) || a.sort_order - b.sort_order || a.created_at.localeCompare(b.created_at),
+      (a, b) => a.sort_order - b.sort_order || a.created_at.localeCompare(b.created_at),
     ),
     amenityIds: data.property_amenities.map((a) => a.amenity_id),
   };
@@ -149,29 +151,90 @@ export async function getMyOccupants({ showPast = false } = {}) {
 
 export type OccupantRow = Awaited<ReturnType<typeof getMyOccupants>>[number];
 
-export async function getMyPayments({ status }: { status?: string } = {}) {
+export async function getMyPayments({ status, propertyId }: { status?: string; propertyId?: string } = {}) {
   const { user, supabase } = await ctx();
   let query = supabase
     .from("payment_records")
     .select(
       `id, amount, period_start, period_end, status, payment_date, notes, occupant_id, created_at,
-       occupants!inner ( full_name, rooms!inner ( name, properties!inner ( name, landlord_id ) ) )`,
+       occupants!inner ( full_name, rooms!inner ( id, name, properties!inner ( id, name, landlord_id ) ) )`,
     )
     .eq("occupants.rooms.properties.landlord_id", user.id)
     .order("period_start", { ascending: false })
     .order("created_at", { ascending: false })
-    .limit(200);
+    .limit(500);
   if (status) query = query.eq("status", status);
+  if (propertyId) query = query.eq("occupants.rooms.properties.id", propertyId);
   const data = list(await query, "payments");
   return data.map((p) => ({
     ...p,
     occupantName: p.occupants.full_name,
+    roomId: p.occupants.rooms.id,
     roomName: p.occupants.rooms.name,
+    propertyId: p.occupants.rooms.properties.id,
     propertyName: p.occupants.rooms.properties.name,
   }));
 }
 
+/** All my properties (archived ones too, since they can still have payment history), for filters. */
+export async function getMyPropertyOptions() {
+  const { user, supabase } = await ctx();
+  const data = list(
+    await supabase
+      .from("properties")
+      .select("id, name, archived_at")
+      .eq("landlord_id", user.id)
+      .order("created_at", { ascending: true }),
+    "properties",
+  );
+  return data.map((p) => ({ id: p.id, label: p.archived_at ? `${p.name} (archived)` : p.name }));
+}
+
 export type PaymentRow = Awaited<ReturnType<typeof getMyPayments>>[number];
+
+/**
+ * Current occupants grouped by property, then by room (every active room is
+ * listed, including empty ones). Past occupants are not shown here, but they
+ * stay in the database so their payment history remains intact.
+ */
+export async function getOccupancyByProperty() {
+  const { user, supabase } = await ctx();
+  const data = list(
+    await supabase
+      .from("properties")
+      .select(
+        `id, name,
+         rooms ( id, name, capacity, pricing_type, status, archived_at,
+           occupants ( id, full_name, contact_phone, notes, move_in_date, move_out_date ) )`,
+      )
+      .eq("landlord_id", user.id)
+      .is("archived_at", null)
+      .order("created_at", { ascending: true }),
+    "occupancy",
+  );
+
+  return data.map((property, index) => {
+    const rooms = property.rooms
+      .filter((r) => !r.archived_at)
+      .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }))
+      .map((room) => ({
+        ...room,
+        current: room.occupants
+          .filter((o) => !o.move_out_date)
+          .sort((a, b) => a.move_in_date.localeCompare(b.move_in_date)),
+      }));
+    return {
+      id: property.id,
+      name: property.name,
+      number: index + 1,
+      rooms,
+      occupantCount: rooms.reduce((n, r) => n + r.current.length, 0),
+      capacity: rooms.reduce((n, r) => n + r.capacity, 0),
+    };
+  });
+}
+
+export type OccupancyProperty = Awaited<ReturnType<typeof getOccupancyByProperty>>[number];
 
 /** Current and past occupants, for the "who paid" field. */
 export async function getOccupantOptions() {
@@ -200,37 +263,20 @@ export async function getMyInquiries({ status }: { status?: string } = {}) {
 
 export type InquiryRow = Awaited<ReturnType<typeof getMyInquiries>>[number];
 
-/** Numbers and recent activity for the overview page. */
+/**
+ * Overview numbers, kept separate per property (never combined into one
+ * figure), plus an account-wide summary row and published announcements.
+ */
 export async function getLandlordOverview() {
   const { user, supabase } = await ctx();
 
-  const [properties, rooms, newInquiries, recentInquiries, recentPayments, announcements] = await Promise.all([
-    supabase.from("properties").select("id, status").eq("landlord_id", user.id).is("archived_at", null),
+  const [properties, announcements] = await Promise.all([
     supabase
-      .from("rooms")
-      .select("status, properties!inner ( landlord_id, archived_at )")
-      .eq("properties.landlord_id", user.id)
-      .is("properties.archived_at", null)
-      .is("archived_at", null),
-    supabase
-      .from("inquiries")
-      .select("id, properties!inner ( landlord_id )", { count: "exact", head: true })
-      .eq("properties.landlord_id", user.id)
-      .eq("status", "new"),
-    supabase
-      .from("inquiries")
-      .select("id, full_name, created_at, status, properties!inner ( name, landlord_id )")
-      .eq("properties.landlord_id", user.id)
-      .order("created_at", { ascending: false })
-      .limit(5),
-    supabase
-      .from("payment_records")
-      .select(
-        "id, amount, status, created_at, occupants!inner ( full_name, rooms!inner ( properties!inner ( landlord_id ) ) )",
-      )
-      .eq("occupants.rooms.properties.landlord_id", user.id)
-      .order("created_at", { ascending: false })
-      .limit(5),
+      .from("properties")
+      .select("id, name, status, rooms ( status, archived_at ), inquiries ( status )")
+      .eq("landlord_id", user.id)
+      .is("archived_at", null)
+      .order("created_at", { ascending: true }),
     supabase
       .from("announcements")
       .select("id, title, body, published_at")
@@ -239,39 +285,37 @@ export async function getLandlordOverview() {
       .limit(3),
   ]);
 
-  const props = list(properties, "properties");
-  const roomList = list(rooms, "rooms");
-  check(newInquiries, "inquiries");
+  const perProperty = list(properties, "properties").map((p, index) => {
+    const rooms = p.rooms.filter((r) => !r.archived_at);
+    return {
+      id: p.id,
+      name: p.name,
+      status: p.status,
+      number: index + 1,
+      totalRooms: rooms.length,
+      vacantRooms: rooms.filter((r) => r.status === "available").length,
+      occupiedRooms: rooms.filter((r) => r.status === "occupied").length,
+      unavailableRooms: rooms.filter((r) => r.status === "unavailable").length,
+      newInquiries: p.inquiries.filter((i) => i.status === "new").length,
+    };
+  });
 
-  const activity = [
-    ...list(recentInquiries, "inquiries").map((i) => ({
-      id: `inq-${i.id}`,
-      at: i.created_at,
-      text: `${i.full_name} sent an inquiry about ${i.properties.name}`,
-      href: "/dashboard/inquiries",
-    })),
-    ...list(recentPayments, "payments").map((p) => ({
-      id: `pay-${p.id}`,
-      at: p.created_at,
-      text: `Payment of ₱${Number(p.amount).toLocaleString("en-PH")} recorded for ${p.occupants.full_name} (${p.status})`,
-      href: "/dashboard/payments",
-    })),
-  ]
-    .sort((a, b) => b.at.localeCompare(a.at))
-    .slice(0, 6);
+  const sum = (key: "totalRooms" | "vacantRooms" | "occupiedRooms" | "unavailableRooms" | "newInquiries") =>
+    perProperty.reduce((n, p) => n + p[key], 0);
 
   return {
     user,
-    stats: {
-      properties: props.length,
-      published: props.filter((p) => p.status === "published").length,
-      pending: props.filter((p) => p.status === "pending").length,
-      rooms: roomList.length,
-      available: roomList.filter((r) => r.status === "available").length,
-      occupied: roomList.filter((r) => r.status === "occupied").length,
-      newInquiries: newInquiries.count ?? 0,
+    properties: perProperty,
+    summary: {
+      properties: perProperty.length,
+      totalRooms: sum("totalRooms"),
+      vacantRooms: sum("vacantRooms"),
+      occupiedRooms: sum("occupiedRooms"),
+      unavailableRooms: sum("unavailableRooms"),
+      newInquiries: sum("newInquiries"),
     },
-    activity,
     announcements: list(announcements, "announcements"),
   };
 }
+
+export type OverviewProperty = Awaited<ReturnType<typeof getLandlordOverview>>["properties"][number];

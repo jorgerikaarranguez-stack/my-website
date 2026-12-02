@@ -1,22 +1,18 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter } from "next/font/google";
 
+import { MotionProvider } from "@/components/shared/motion-provider";
 import { SkipLink } from "@/components/shared/skip-link";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { siteConfig, siteUrl } from "@/lib/constants";
 import "./globals.css";
 
-// UI and body text
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+// Inter for everything — headings and text (Step 4, font option A).
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-});
-
-// Display headings on the public site
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -37,11 +33,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${inter.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <SkipLink />
-        <TooltipProvider>{children}</TooltipProvider>
+        <MotionProvider>
+          <TooltipProvider>{children}</TooltipProvider>
+        </MotionProvider>
         <Toaster position="top-right" />
       </body>
     </html>

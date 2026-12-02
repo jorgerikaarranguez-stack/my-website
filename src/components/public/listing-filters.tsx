@@ -72,14 +72,13 @@ export function ListingFilters({ lookups, filters, onApplied, idPrefix = "f" }: 
             onChange={(e) => setQ(e.target.value)}
             placeholder="Name, street, or barangay"
             maxLength={80}
-            className="h-10"
           />
         </Field>
 
         <Field>
           <FieldLabel htmlFor={`${idPrefix}-barangay`}>Barangay</FieldLabel>
           <Select value={barangay} onValueChange={setBarangay}>
-            <SelectTrigger id={`${idPrefix}-barangay`} className="h-10! w-full">
+            <SelectTrigger id={`${idPrefix}-barangay`} className="w-full">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -96,7 +95,7 @@ export function ListingFilters({ lookups, filters, onApplied, idPrefix = "f" }: 
         <Field>
           <FieldLabel htmlFor={`${idPrefix}-type`}>Room type</FieldLabel>
           <Select value={type} onValueChange={setType}>
-            <SelectTrigger id={`${idPrefix}-type`} className="h-10! w-full">
+            <SelectTrigger id={`${idPrefix}-type`} className="w-full">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -119,7 +118,6 @@ export function ListingFilters({ lookups, filters, onApplied, idPrefix = "f" }: 
               placeholder="Min"
               value={min}
               onChange={(e) => setMin(e.target.value.replace(/\D/g, "").slice(0, 6))}
-              className="h-10"
               aria-invalid={!!priceError}
             />
             <Input
@@ -128,7 +126,6 @@ export function ListingFilters({ lookups, filters, onApplied, idPrefix = "f" }: 
               placeholder="Max"
               value={max}
               onChange={(e) => setMax(e.target.value.replace(/\D/g, "").slice(0, 6))}
-              className="h-10"
               aria-invalid={!!priceError}
             />
           </div>
@@ -170,10 +167,10 @@ export function ListingFilters({ lookups, filters, onApplied, idPrefix = "f" }: 
       </FieldGroup>
 
       <div className="flex gap-2">
-        <Button type="submit" className="h-10 flex-1">
+        <Button type="submit" className="flex-1">
           Apply filters
         </Button>
-        <Button type="button" variant="ghost" className="h-10" onClick={clear}>
+        <Button type="button" variant="ghost" onClick={clear}>
           Clear
         </Button>
       </div>

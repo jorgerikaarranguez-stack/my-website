@@ -42,7 +42,6 @@ export function RegisterForm() {
           <Input
             id="fullName"
             autoComplete="name"
-            className="h-10"
             aria-invalid={!!errors.fullName}
             {...form.register("fullName")}
           />
@@ -56,7 +55,6 @@ export function RegisterForm() {
             type="email"
             autoComplete="email"
             inputMode="email"
-            className="h-10"
             aria-invalid={!!errors.email}
             {...form.register("email")}
           />
@@ -73,11 +71,10 @@ export function RegisterForm() {
             autoComplete="tel"
             inputMode="tel"
             placeholder="09171234567"
-            className="h-10"
             aria-invalid={!!errors.phone}
             {...form.register("phone")}
           />
-          <FieldDescription>Private — only the administrator can see it.</FieldDescription>
+          <FieldDescription>Private. Only the administrator can see it.</FieldDescription>
           <FieldError errors={[errors.phone]} />
         </Field>
 
@@ -86,7 +83,6 @@ export function RegisterForm() {
           <PasswordInput
             id="password"
             autoComplete="new-password"
-            className="h-10"
             aria-invalid={!!errors.password}
             {...form.register("password")}
           />
@@ -99,7 +95,6 @@ export function RegisterForm() {
           <PasswordInput
             id="confirmPassword"
             autoComplete="new-password"
-            className="h-10"
             aria-invalid={!!errors.confirmPassword}
             {...form.register("confirmPassword")}
           />
@@ -107,7 +102,7 @@ export function RegisterForm() {
         </Field>
       </FieldGroup>
 
-      <Button type="submit" className="h-10 w-full" disabled={isPending}>
+      <Button type="submit" className="w-full" disabled={isPending}>
         {isPending && <SpinnerIcon className="animate-spin" />}
         {isPending ? "Creating account…" : "Create landlord account"}
       </Button>

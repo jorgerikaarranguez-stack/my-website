@@ -14,6 +14,7 @@ import {
   UsersThreeIcon,
   type Icon,
 } from "@phosphor-icons/react";
+import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
@@ -64,7 +65,7 @@ function ActiveNavList({ items }: { items: NavItem[] }) {
 
 function NavList({ items, pathname }: { items: NavItem[]; pathname: string | null }) {
   return (
-    <ul className="flex gap-1 overflow-x-auto lg:flex-col">
+    <ul className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1 lg:mx-0 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:px-0 lg:pb-0">
       {items.map((item) => {
         const active = pathname !== null && (item.exact ? pathname === item.href : pathname.startsWith(item.href));
         const IconComponent = icons[item.icon];
@@ -74,14 +75,23 @@ function NavList({ items, pathname }: { items: NavItem[]; pathname: string | nul
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-3 focus-visible:ring-sidebar-ring/50 focus-visible:outline-none",
+                "relative flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold whitespace-nowrap transition-colors duration-150 focus-visible:ring-3 focus-visible:ring-sidebar-ring/50 focus-visible:outline-none lg:h-11 lg:gap-3 lg:text-[0.9375rem]",
                 active
-                  ? "bg-sidebar-accent text-sidebar-foreground"
-                  : "text-sidebar-foreground/75 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
+                  ? "text-sidebar-primary-foreground"
+                  : "text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground",
               )}
             >
-              <IconComponent weight={active ? "fill" : "regular"} className="size-5" />
-              {item.label}
+              {/* The highlight slides from the old page's link to the new one. */}
+              {active && (
+                <motion.span
+                  layoutId="sidebar-active"
+                  aria-hidden
+                  className="absolute inset-0 rounded-lg bg-sidebar-primary"
+                  transition={{ type: "spring", stiffness: 500, damping: 40 }}
+                />
+              )}
+              <IconComponent weight={active ? "fill" : "regular"} className="relative size-5 shrink-0" aria-hidden />
+              <span className="relative">{item.label}</span>
             </Link>
           </li>
         );

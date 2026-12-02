@@ -5,20 +5,20 @@ import { siteConfig } from "@/lib/constants";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t bg-foreground text-background">
+    <footer className="mt-auto bg-sidebar text-sidebar-foreground">
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[2fr_1fr_1fr]">
         <div className="space-y-3">
           <Logo inverted />
-          <p className="max-w-sm text-sm text-background/75">
-            Boarding houses and rooms for rent in {siteConfig.city}, {siteConfig.province}. Browse freely — no
-            account needed — and message landlords directly.
+          <p className="max-w-sm text-sm text-sidebar-foreground/80">
+            Boarding houses and rooms for rent in {siteConfig.city}, {siteConfig.province}. Browse without an
+            account and message landlords directly.
           </p>
         </div>
         <FooterColumn
           title="Renters"
           links={[
             { href: "/properties", label: "Browse listings" },
-            { href: "/#how-it-works", label: "How it works" },
+            { href: "/#faq", label: "Questions (FAQ)" },
           ]}
         />
         <FooterColumn
@@ -29,9 +29,9 @@ export function SiteFooter() {
           ]}
         />
       </div>
-      <div className="border-t border-background/10">
-        <p className="mx-auto w-full max-w-6xl px-4 py-5 text-xs text-background/60 sm:px-6">
-          © {2026} {siteConfig.name}. Listings marked “Sample listing” are fictional and use illustrations, not photos.
+      <div className="border-t border-sidebar-border">
+        <p className="mx-auto w-full max-w-6xl px-4 py-5 text-xs text-sidebar-foreground/75 sm:px-6">
+          © {2026} {siteConfig.name}. Abodee lists boarding houses only; rent and deposits are arranged directly with landlords.
         </p>
       </div>
     </footer>
@@ -42,10 +42,10 @@ function FooterColumn({ title, links }: { title: string; links: { href: string; 
   return (
     <div>
       <h2 className="text-sm font-semibold text-sidebar-primary">{title}</h2>
-      <ul className="mt-3 space-y-2 text-sm">
+      <ul className="mt-2 text-sm">
         {links.map((link) => (
           <li key={link.href}>
-            <Link href={link.href} className="text-background/80 hover:text-background hover:underline">
+            <Link href={link.href} className="inline-flex min-h-11 items-center rounded-md text-sidebar-foreground/85 underline-offset-4 hover:text-sidebar-foreground hover:underline focus-visible:ring-3 focus-visible:ring-sidebar-ring/50 focus-visible:outline-none">
               {link.label}
             </Link>
           </li>

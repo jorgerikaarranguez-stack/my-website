@@ -20,7 +20,7 @@ export default async function PropertyRoomsPage({ params }: PageProps<"/dashboar
       propertyId={id}
       roomTypes={roomTypes}
       trigger={
-        <Button className="h-10">
+        <Button>
           <PlusIcon /> Add room
         </Button>
       }
@@ -51,7 +51,7 @@ export default async function PropertyRoomsPage({ params }: PageProps<"/dashboar
         {addButton}
       </div>
 
-      <div className="overflow-hidden rounded-lg border bg-card">
+      <div className="overflow-hidden rounded-xl border bg-card">
         <Table>
           <TableHeader>
             <TableRow>

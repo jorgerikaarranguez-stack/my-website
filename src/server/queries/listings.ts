@@ -64,6 +64,20 @@ export async function getRecentListings(limit = 6) {
   return data ?? [];
 }
 
+/** Live numbers for the homepage hero: how many listings are public, and the lowest starting price. */
+export async function getListingStats() {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(LISTINGS_TAG);
+
+  const { data, count, error } = await createPublicClient()
+    .from("public_property_listings")
+    .select("starting_price", { count: "exact" });
+  if (error) throw new Error(`Failed to load listing stats: ${error.message}`);
+  const prices = (data ?? []).map((row) => row.starting_price).filter((p): p is number => typeof p === "number" && p > 0);
+  return { total: count ?? 0, lowestPrice: prices.length ? Math.min(...prices) : null };
+}
+
 export type ListingCard = Awaited<ReturnType<typeof getRecentListings>>[number];
 
 /** Strips characters that have meaning in PostgREST filter syntax. */

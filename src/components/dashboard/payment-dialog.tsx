@@ -79,7 +79,7 @@ export function PaymentDialog({ trigger, occupantOptions, payment }: Props) {
       <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{payment ? "Edit payment record" : "Record a payment"}</DialogTitle>
-          <DialogDescription>For your own bookkeeping — Abodee does not process payments.</DialogDescription>
+          <DialogDescription>For your own bookkeeping. Abodee does not process payments.</DialogDescription>
         </DialogHeader>
         <form id="payment-form" onSubmit={form.handleSubmit(onSubmit)} noValidate className="space-y-4">
           <FormAlert message={serverError} />
@@ -91,7 +91,7 @@ export function PaymentDialog({ trigger, occupantOptions, payment }: Props) {
                 name="occupantId"
                 render={({ field }) => (
                   <Select value={field.value} onValueChange={field.onChange}>
-                    <SelectTrigger id="pay-occupant" className="h-10! w-full" aria-invalid={!!errors.occupantId}>
+                    <SelectTrigger id="pay-occupant" className="w-full" aria-invalid={!!errors.occupantId}>
                       <SelectValue placeholder="Who is this payment for?" />
                     </SelectTrigger>
                     <SelectContent>
@@ -110,7 +110,7 @@ export function PaymentDialog({ trigger, occupantOptions, payment }: Props) {
             <div className="grid gap-4 sm:grid-cols-2">
               <Field data-invalid={!!errors.amount}>
                 <FieldLabel htmlFor="pay-amount">Amount (₱)</FieldLabel>
-                <Input id="pay-amount" type="number" inputMode="decimal" min={1} step="0.01" className="h-10" aria-invalid={!!errors.amount} {...form.register("amount")} />
+                <Input id="pay-amount" type="number" inputMode="decimal" min={1} step="0.01" aria-invalid={!!errors.amount} {...form.register("amount")} />
                 <FieldError errors={[errors.amount]} />
               </Field>
               <Field>
@@ -120,7 +120,7 @@ export function PaymentDialog({ trigger, occupantOptions, payment }: Props) {
                   name="status"
                   render={({ field }) => (
                     <Select value={field.value} onValueChange={field.onChange}>
-                      <SelectTrigger id="pay-status" className="h-10! w-full">
+                      <SelectTrigger id="pay-status" className="w-full">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -137,12 +137,12 @@ export function PaymentDialog({ trigger, occupantOptions, payment }: Props) {
             <div className="grid gap-4 sm:grid-cols-2">
               <Field data-invalid={!!errors.periodStart}>
                 <FieldLabel htmlFor="pay-start">Period from</FieldLabel>
-                <Input id="pay-start" type="date" className="h-10" aria-invalid={!!errors.periodStart} {...form.register("periodStart")} />
+                <Input id="pay-start" type="date" aria-invalid={!!errors.periodStart} {...form.register("periodStart")} />
                 <FieldError errors={[errors.periodStart]} />
               </Field>
               <Field data-invalid={!!errors.periodEnd}>
                 <FieldLabel htmlFor="pay-end">Period to</FieldLabel>
-                <Input id="pay-end" type="date" className="h-10" aria-invalid={!!errors.periodEnd} {...form.register("periodEnd")} />
+                <Input id="pay-end" type="date" aria-invalid={!!errors.periodEnd} {...form.register("periodEnd")} />
                 <FieldError errors={[errors.periodEnd]} />
               </Field>
             </div>
@@ -150,7 +150,7 @@ export function PaymentDialog({ trigger, occupantOptions, payment }: Props) {
             {status === "paid" && (
               <Field data-invalid={!!errors.paymentDate}>
                 <FieldLabel htmlFor="pay-date">Date paid</FieldLabel>
-                <Input id="pay-date" type="date" className="h-10" aria-invalid={!!errors.paymentDate} {...form.register("paymentDate")} />
+                <Input id="pay-date" type="date" aria-invalid={!!errors.paymentDate} {...form.register("paymentDate")} />
                 <FieldError errors={[errors.paymentDate]} />
               </Field>
             )}

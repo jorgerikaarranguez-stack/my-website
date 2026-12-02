@@ -30,13 +30,15 @@ type Props = {
   trigger: React.ReactNode;
   roomOptions: { id: string; label: string; status: string }[];
   occupant?: { id: string; values: OccupantInput };
+  /** Pre-selects a room when adding (e.g. from that room's row). */
+  defaultRoomId?: string;
 };
 
-export function OccupantDialog({ trigger, roomOptions, occupant }: Props) {
+export function OccupantDialog({ trigger, roomOptions, occupant, defaultRoomId }: Props) {
   const [open, setOpen] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
-  const empty: OccupantInput = { roomId: "", fullName: "", contactPhone: "", moveInDate: today(), moveOutDate: "", notes: "" };
+  const empty: OccupantInput = { roomId: defaultRoomId ?? "", fullName: "", contactPhone: "", moveInDate: today(), moveOutDate: "", notes: "" };
 
   const form = useForm<OccupantInput, unknown, z.output<typeof occupantSchema>>({
     resolver: zodResolver(occupantSchema),
@@ -49,7 +51,7 @@ export function OccupantDialog({ trigger, roomOptions, occupant }: Props) {
     startTransition(async () => {
       const result = await saveOccupantAction(occupant?.id ?? null, values);
       if (!result.ok) return setServerError(result.error);
-      toast.success(occupant ? "Occupant updated." : "Occupant added — the room's availability was updated.");
+      toast.success(occupant ? "Occupant updated." : "Occupant added. The room's availability was updated.");
       setOpen(false);
     });
   };
@@ -69,7 +71,7 @@ export function OccupantDialog({ trigger, roomOptions, occupant }: Props) {
       <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{occupant ? "Edit occupant" : "Add an occupant"}</DialogTitle>
-          <DialogDescription>Private record — never shown on your public listing.</DialogDescription>
+          <DialogDescription>Private record, never shown on your public listing.</DialogDescription>
         </DialogHeader>
         <form id="occupant-form" onSubmit={form.handleSubmit(onSubmit)} noValidate className="space-y-4">
           <FormAlert message={serverError} />
@@ -81,7 +83,7 @@ export function OccupantDialog({ trigger, roomOptions, occupant }: Props) {
                 name="roomId"
                 render={({ field }) => (
                   <Select value={field.value} onValueChange={field.onChange}>
-                    <SelectTrigger id="o-room" className="h-10! w-full" aria-invalid={!!errors.roomId}>
+                    <SelectTrigger id="o-room" className="w-full" aria-invalid={!!errors.roomId}>
                       <SelectValue placeholder="Choose a room" />
                     </SelectTrigger>
                     <SelectContent>
@@ -100,21 +102,21 @@ export function OccupantDialog({ trigger, roomOptions, occupant }: Props) {
             <div className="grid gap-4 sm:grid-cols-2">
               <Field data-invalid={!!errors.fullName}>
                 <FieldLabel htmlFor="o-name">Full name</FieldLabel>
-                <Input id="o-name" className="h-10" aria-invalid={!!errors.fullName} {...form.register("fullName")} />
+                <Input id="o-name" aria-invalid={!!errors.fullName} {...form.register("fullName")} />
                 <FieldError errors={[errors.fullName]} />
               </Field>
               <Field data-invalid={!!errors.contactPhone}>
                 <FieldLabel htmlFor="o-phone">
                   Mobile <span className="font-normal text-muted-foreground">(optional)</span>
                 </FieldLabel>
-                <Input id="o-phone" type="tel" placeholder="09171234567" className="h-10" aria-invalid={!!errors.contactPhone} {...form.register("contactPhone")} />
+                <Input id="o-phone" type="tel" placeholder="09171234567" aria-invalid={!!errors.contactPhone} {...form.register("contactPhone")} />
                 <FieldError errors={[errors.contactPhone]} />
               </Field>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field data-invalid={!!errors.moveInDate}>
                 <FieldLabel htmlFor="o-in">Move-in date</FieldLabel>
-                <Input id="o-in" type="date" className="h-10" aria-invalid={!!errors.moveInDate} {...form.register("moveInDate")} />
+                <Input id="o-in" type="date" aria-invalid={!!errors.moveInDate} {...form.register("moveInDate")} />
                 <FieldError errors={[errors.moveInDate]} />
               </Field>
               {occupant && (
@@ -122,7 +124,7 @@ export function OccupantDialog({ trigger, roomOptions, occupant }: Props) {
                   <FieldLabel htmlFor="o-out">
                     Move-out date <span className="font-normal text-muted-foreground">(optional)</span>
                   </FieldLabel>
-                  <Input id="o-out" type="date" className="h-10" aria-invalid={!!errors.moveOutDate} {...form.register("moveOutDate")} />
+                  <Input id="o-out" type="date" aria-invalid={!!errors.moveOutDate} {...form.register("moveOutDate")} />
                   <FieldError errors={[errors.moveOutDate]} />
                 </Field>
               )}

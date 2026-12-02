@@ -7,20 +7,39 @@
  * a `.dark` class) stops shadcn's `dark:` styles from following the OS setting.
  */
 @custom-variant dark (&:is(.dark *));
+/* Header sitting on top of the homepage photo, before the visitor scrolls. */
+@custom-variant over-photo {
+  &:is(
+      body:has([data-photo-hero]) [data-site-header]:not([data-scrolled]),
+      body:has([data-photo-hero]) [data-site-header]:not([data-scrolled]) *
+    ) {
+    @slot;
+  }
+}
 
 /*
- * Abodee design tokens — "Rustic earthy" palette.
- * See docs/project-plan.md §7 for roles and measured contrast ratios.
+ * Abodee design tokens — approved in Step 4 (docs/design/step4-proposal.md).
+ * Font: Inter only. Every text colour below passes WCAG AA on its background.
  *
  * Note: in shadcn/ui, `accent` is the subtle HOVER background used by menus
- * and lists, not a brand colour. The Cabin Logs brand colour is `brand`.
+ * and lists, not a brand colour. Palette: "Limewash and pine" (design refresh, replaces the Step 4 cream palette).
  */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-jakarta);
-  --font-heading: var(--font-fraunces);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-inter);
+
+  /* Readable type scale: body 17px, tables/forms 15px, nothing under 13px. */
+  --text-xs: 0.8125rem; /* 13px — smallest text anywhere (labels, badges) */
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.9375rem; /* 15px — tables, forms, secondary text */
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1.0625rem; /* 17px — body */
+  --text-base--line-height: 1.625rem;
+  --text-lg: 1.1875rem; /* 19px — card titles, leads */
+  --text-lg--line-height: 1.75rem;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -45,6 +64,9 @@
   --color-warning-muted: var(--warning-muted);
   --color-info: var(--info);
   --color-info-muted: var(--info-muted);
+  --color-olive: var(--olive);
+  --color-olive-strong: var(--olive-strong);
+  --color-olive-muted: var(--olive-muted);
   --color-brand: var(--brand);
   --color-brand-muted: var(--brand-muted);
   --color-accent-foreground: var(--accent-foreground);
@@ -59,6 +81,10 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  /* Soft lift for solid dashboard cards (Step 7). */
+  /* Flat surfaces: cards are drawn by their border; only a lifted (hovered) link card casts a shadow. */
+  --shadow-card: 0 0 #0000;
+  --shadow-card-hover: 0 12px 24px -16px rgb(22 33 27 / 0.28);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -69,60 +95,68 @@
 }
 
 :root {
+  /*
+   * "Limewash and pine" (design refresh). Drawn from the homepage photo of a
+   * real Mati boarding house: limewashed walls, dark window trim, the green of
+   * the trees around it. Neutral walls instead of cream, pine instead of brown.
+   */
   /* Surfaces & text */
-  --background: #f6f0e6; /* Birch Tree */
-  --foreground: #371f17; /* Oak Bark */
+  --background: #f3f4f0; /* Limewash */
+  --foreground: #18201b; /* Ink — green-black, 15:1 on limewash */
   --card: #ffffff;
-  --card-foreground: #371f17;
+  --card-foreground: #18201b;
   --popover: #ffffff;
-  --popover-foreground: #371f17;
+  --popover-foreground: #18201b;
 
   /* Actions */
-  --primary: #5e3e2e; /* Rustic Leather */
-  --primary-foreground: #f6f0e6;
-  --secondary: #eae2d3;
-  --secondary-foreground: #371f17;
-  --muted: #efe8dc;
-  --muted-foreground: #56625f; /* deepened River Blue — passes AA on all surfaces */
-  --accent: #efe6d8; /* hover background (shadcn convention) */
-  --accent-foreground: #371f17;
+  --primary: #2e5b44; /* Pine — buttons, links, focus (7.8:1 with white) */
+  --primary-foreground: #ffffff;
+  --secondary: #e6e9e3;
+  --secondary-foreground: #18201b;
+  --muted: #eceee8;
+  --muted-foreground: #535b55; /* Slate — secondary text, 6.3:1 on limewash */
+  --accent: #e7ebe4; /* hover background (shadcn convention) */
+  --accent-foreground: #18201b;
 
-  /* Brand highlight — Cabin Logs: icons, large prices, featured star only */
-  --brand: #936538;
-  --brand-muted: #f3e7d9;
+  /* Brand accents (token names kept so components stay unchanged) */
+  --olive: #3f6b53; /* Leaf — bars and highlights */
+  --olive-strong: #2e5b44; /* Pine for small text and icons */
+  --olive-muted: #e1ebe3;
+  --brand: #b7791f; /* Mango — the featured star only (3.6:1, decorative) */
+  --brand-muted: #fbefd6;
 
-  /* Status (text colour / tinted background) */
-  --success: #5a5838; /* Evergreen, deepened for small text */
-  --success-muted: #eceadb;
-  --warning: #7a5513; /* Ochre (derived) */
-  --warning-muted: #f6ecd4;
-  --destructive: #9a3324; /* Brick (derived) */
-  --destructive-muted: #f7e3de;
-  --info: #4e5b5a; /* River Blue, deepened */
-  --info-muted: #e4eae8;
+  /* Status (text colour / tinted background, every pair 5:1 or more) */
+  --success: #2e6b47;
+  --success-muted: #e1efe5;
+  --warning: #8a5a00;
+  --warning-muted: #fcefd2;
+  --destructive: #a63a2b;
+  --destructive-muted: #fbe6e2;
+  --info: #2f5d73; /* Bay blue */
+  --info-muted: #e2edf2;
 
-  /* Lines & focus */
-  --border: #e2d8c6; /* Sandbox, lightened */
-  --input: #d9cdb8;
-  --ring: #5e3e2e;
-  --radius: 0.5rem;
+  /* Lines, focus, shape */
+  --border: #dde1da;
+  --input: #8f978f; /* field outlines, 3:1 on white */
+  --ring: #2e5b44;
+  --radius: 0.5rem; /* one scale: 8px controls, 11px cards, 14px photos */
 
   /* Charts */
-  --chart-1: #5e3e2e;
-  --chart-2: #936538;
-  --chart-3: #6d6a46;
-  --chart-4: #5f6d6c;
-  --chart-5: #bdae8f;
+  --chart-1: #2e5b44;
+  --chart-2: #3f6b53;
+  --chart-3: #b7791f;
+  --chart-4: #2f5d73;
+  --chart-5: #c9cfc6;
 
-  /* Dashboard sidebar — Forest Floor */
-  --sidebar: #403f34;
-  --sidebar-foreground: #f6f0e6;
-  --sidebar-primary: #bdae8f;
-  --sidebar-primary-foreground: #371f17;
-  --sidebar-accent: #545246;
-  --sidebar-accent-foreground: #f6f0e6;
-  --sidebar-border: #545246;
-  --sidebar-ring: #bdae8f;
+  /* Dashboard sidebar, footer and login panel — Deep pine */
+  --sidebar: #16211b;
+  --sidebar-foreground: #eef1ec;
+  --sidebar-primary: #cfe3d3;
+  --sidebar-primary-foreground: #16211b;
+  --sidebar-accent: #24332a;
+  --sidebar-accent-foreground: #eef1ec;
+  --sidebar-border: #2b3b31;
+  --sidebar-ring: #cfe3d3;
 }
 
 @layer base {
@@ -131,6 +165,17 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-size: var(--text-base);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Headings: semibold to bold with slightly tight letter-spacing (Step 4). */
+  h1,
+  h2 {
+    letter-spacing: -0.02em;
+  }
+  h3 {
+    letter-spacing: -0.01em;
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {

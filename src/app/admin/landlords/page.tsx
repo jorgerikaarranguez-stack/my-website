@@ -38,7 +38,7 @@ export default async function LandlordsPage({ searchParams }: PageProps<"/admin/
       {!landlords.length ? (
         <EmptyState icon={UsersThreeIcon} title="No landlords found" description="Try a different search." />
       ) : (
-        <div className="overflow-hidden rounded-lg border bg-card">
+        <div className="overflow-hidden rounded-xl border bg-card">
           <Table>
             <TableHeader>
               <TableRow>

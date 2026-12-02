@@ -72,19 +72,19 @@ export function InquiryForm({ propertyId, propertyName, rooms }: InquiryFormProp
       <FieldGroup className="gap-4">
         <Field data-invalid={!!errors.fullName}>
           <FieldLabel htmlFor="inq-name">Your name</FieldLabel>
-          <Input id="inq-name" autoComplete="name" className="h-10" aria-invalid={!!errors.fullName} {...form.register("fullName")} />
+          <Input id="inq-name" autoComplete="name" aria-invalid={!!errors.fullName} {...form.register("fullName")} />
           <FieldError errors={[errors.fullName]} />
         </Field>
 
         <Field data-invalid={!!errors.email}>
           <FieldLabel htmlFor="inq-email">Email</FieldLabel>
-          <Input id="inq-email" type="email" autoComplete="email" className="h-10" aria-invalid={!!errors.email} {...form.register("email")} />
+          <Input id="inq-email" type="email" autoComplete="email" aria-invalid={!!errors.email} {...form.register("email")} />
           <FieldError errors={[errors.email]} />
         </Field>
 
         <Field data-invalid={!!errors.phone}>
           <FieldLabel htmlFor="inq-phone">Mobile number</FieldLabel>
-          <Input id="inq-phone" type="tel" inputMode="tel" placeholder="09171234567" autoComplete="tel" className="h-10" aria-invalid={!!errors.phone} {...form.register("phone")} />
+          <Input id="inq-phone" type="tel" inputMode="tel" placeholder="09171234567" autoComplete="tel" aria-invalid={!!errors.phone} {...form.register("phone")} />
           <FieldDescription>Leave an email, a mobile number, or both.</FieldDescription>
           <FieldError errors={[errors.phone]} />
         </Field>
@@ -98,7 +98,7 @@ export function InquiryForm({ propertyId, propertyName, rooms }: InquiryFormProp
               value={roomId || NO_PREFERENCE}
               onValueChange={(v) => form.setValue("roomId", v === NO_PREFERENCE ? "" : v)}
             >
-              <SelectTrigger id="inq-room" className="h-10! w-full">
+              <SelectTrigger id="inq-room" className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

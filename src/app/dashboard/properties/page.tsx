@@ -1,4 +1,4 @@
-import { ArchiveIcon, BedIcon, BuildingsIcon, MapPinIcon, PlusIcon } from "@phosphor-icons/react/ssr";
+import { ArchiveIcon, BedIcon, BuildingsIcon, MapPinIcon, PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -24,7 +24,7 @@ export default async function MyPropertiesPage({ searchParams }: PageProps<"/das
         title="My properties"
         description="Manage your boarding houses, their rooms, and their photos."
         actions={
-          <Button asChild className="h-10">
+          <Button asChild>
             <Link href="/dashboard/properties/new">
               <PlusIcon /> Add property
             </Link>
@@ -61,31 +61,42 @@ export default async function MyPropertiesPage({ searchParams }: PageProps<"/das
         <ul className="grid gap-4">
           {properties.map((p) => (
             <li key={p.id}>
-              <Link
-                href={`/dashboard/properties/${p.id}`}
-                className="flex flex-col gap-4 rounded-lg border bg-card p-4 transition-colors hover:border-primary/30 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:flex-row sm:items-center"
-              >
-                <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-md sm:w-32">
-                  <PropertyImage path={p.coverPath} alt="" sizes="128px" />
+              <article className="flex flex-col gap-4 rounded-xl border bg-card p-4 sm:flex-row sm:items-center">
+                <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-md sm:w-36">
+                  <PropertyImage path={p.coverPath} alt="" sizes="144px" />
                 </div>
                 <div className="min-w-0 flex-1 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="font-semibold">{p.name}</h2>
+                    <h2 className="font-semibold">
+                      <span className="text-muted-foreground">Property {p.number}:</span> {p.name}
+                    </h2>
                     <StatusBadge kind="property" status={p.status} />
                     {p.is_sample && <SampleBadge />}
                   </div>
                   <p className="flex items-center gap-1 text-sm text-muted-foreground">
                     <MapPinIcon aria-hidden /> {p.barangayName}
                   </p>
+                  <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                    <BedIcon aria-hidden />
+                    {p.roomCount} {p.roomCount === 1 ? "room" : "rooms"}, {p.availableRooms} vacant
+                  </p>
                   {p.status === "rejected" || p.status === "suspended" ? (
                     <p className="text-sm text-destructive">Reason: {p.moderation_note}</p>
                   ) : null}
                 </div>
-                <p className="flex shrink-0 items-center gap-1.5 text-sm text-muted-foreground">
-                  <BedIcon aria-hidden />
-                  {p.roomCount} {p.roomCount === 1 ? "room" : "rooms"} · {p.availableRooms} available
-                </p>
-              </Link>
+                <div className="flex shrink-0 flex-wrap gap-2 sm:flex-col">
+                  <Button asChild>
+                    <Link href={`/dashboard/properties/${p.id}`} aria-label={`Edit ${p.name}`}>
+                      <PencilSimpleIcon /> Edit
+                    </Link>
+                  </Button>
+                  <Button asChild variant="outline">
+                    <Link href={`/dashboard/properties/${p.id}/rooms`} aria-label={`Manage rooms of ${p.name}`}>
+                      <BedIcon /> Manage rooms
+                    </Link>
+                  </Button>
+                </div>
+              </article>
             </li>
           ))}
         </ul>
