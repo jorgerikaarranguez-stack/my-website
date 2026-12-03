@@ -34,6 +34,8 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 
 - [x] **Hero option B + glass fix** — centered hero: headline "Find your room in Mati City" (Inter 800, -0.045em, up to 96px), lede keeps "Boarding houses", centered solid-white search pill (no grey glass frame), centered room-type chips with crisp frosted glass, spotlight card removed, radial scrim for legibility; header over the photo is clear (no grey band) with a white "Log in" pill, solid after scroll; gallery "All photos" label crisp glass.
 
+- [x] **Olive theme (owner chose option C)** — tokens in `globals.css`: primary/ring/olive-strong `#4A5A32`, olive (bars) `#5D6E3F`, olive-muted `#E6E9D8`, sidebar `#1E2418`, sidebar-primary `#DDE3C6`, sidebar-accent `#2A3222`, sidebar-border `#333C2A`; favicon `src/app/icon.svg` updated (was still the old brown). Status green (`--success`) kept for "available/paid". Background unchanged (limewash `#F0F1EC`; greige `#EFEBE4` offered, not chosen yet).
+
 ## Useful commands
 
 ```bash
