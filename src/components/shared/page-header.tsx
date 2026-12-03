@@ -47,9 +47,9 @@ export function PageHeader({
 /** The olive glass panel itself, shared by page headers and the overview greeting. */
 export function GlassBanner({ children }: { children: React.ReactNode }) {
   return (
-    <header className="relative mb-8 overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#5d6e3f] via-[#4a5a32] to-[#2a3222] p-6 text-white shadow-[0_20px_50px_-24px_rgb(30_36_24/0.6)] sm:p-8">
+    <header className="relative mb-8 overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#536437] via-[#405029] to-[#263020] p-6 text-white shadow-[0_20px_50px_-24px_rgb(30_36_24/0.6)] sm:p-8">
       {/* Soft glowing shapes behind the glass. Decorative only. */}
-      <span aria-hidden className="pointer-events-none absolute -top-20 -right-16 size-72 rounded-full bg-[#a9bd75]/35 blur-3xl" />
+      <span aria-hidden className="pointer-events-none absolute -top-20 -right-16 size-72 rounded-full bg-[#9fb36a]/30 blur-3xl" />
       <span aria-hidden className="pointer-events-none absolute -bottom-24 left-1/3 size-64 rounded-full bg-[#d4dfae]/20 blur-3xl" />
       <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">{children}</div>
     </header>

@@ -40,6 +40,8 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 
 - [x] **Owner fixes** — admin `FilterBar` status dropdown is a pill (`appearance-none`, caret icon; still a plain GET form); decorative ring circle removed from `GlassBanner`; sidebar/login panel/footer lightened to `#44522E` (accent `#52613A`, border `#56653D`, text `#F1F3EA`) to match the banners; homepage "Places to stay" section sits in a soft olive panel (`bg-olive-muted/70`, `border-olive/20`, `rounded-[2rem]`).
 
+- [x] **Deeper olive (owner asked "a little bit deep dark")** — primary/ring/olive-strong `#405029`, olive `#536437`, sidebar `#3B4828` (accent `#48562F`, border `#4C5A34`), banner gradient `#536437 → #405029 → #263020`, favicon `#405029`. (Owner also floated `#8D9059`; white text on it is only 3.35:1, so it was not used for text-bearing colours.)
+
 ## Useful commands
 
 ```bash

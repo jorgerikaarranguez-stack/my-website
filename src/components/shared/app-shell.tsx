@@ -62,7 +62,7 @@ export function AppShell({ areaLabel, homeHref, nav, children }: AppShellProps) 
         {/* A soft olive glow behind the top of every dashboard page. Decorative only. */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-96 bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgb(93_110_63/0.16),transparent)]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-96 bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgb(83_100_55/0.16),transparent)]"
         />
         <div className="relative mx-auto w-full max-w-6xl">
           {children}

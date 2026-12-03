@@ -110,7 +110,7 @@
   --popover-foreground: #18201b;
 
   /* Actions */
-  --primary: #4a5a32; /* Olive — buttons, links, focus (7.5:1 with white) */
+  --primary: #405029; /* Deep olive — buttons, links, focus (9:1 with white) */
   --primary-foreground: #ffffff;
   --secondary: #e6e1d7;
   --secondary-foreground: #18201b;
@@ -120,8 +120,8 @@
   --accent-foreground: #18201b;
 
   /* Brand accents (token names kept so components stay unchanged) */
-  --olive: #5d6e3f; /* Light olive — bars and highlights */
-  --olive-strong: #4a5a32; /* Olive for small text and icons (6.2:1 on its tint) */
+  --olive: #536437; /* Olive — bars and highlights */
+  --olive-strong: #405029; /* Deep olive for small text and icons */
   --olive-muted: #e6e9d8;
   --brand: #b7791f; /* Mango — the featured star only (3.6:1, decorative) */
   --brand-muted: #fbefd6;
@@ -139,24 +139,24 @@
   /* Lines, focus, shape */
   --border: #e0dbd0;
   --input: #8c877c; /* field outlines, 3.6:1 on white */
-  --ring: #4a5a32;
+  --ring: #405029;
   --radius: 0.75rem; /* app-style scale: pill controls, 21px cards (rounded-2xl), 26px panels (rounded-3xl) */
 
   /* Charts */
-  --chart-1: #4a5a32;
-  --chart-2: #5d6e3f;
+  --chart-1: #405029;
+  --chart-2: #536437;
   --chart-3: #b7791f;
   --chart-4: #2f5d73;
   --chart-5: #c9cfc6;
 
   /* Dashboard sidebar, footer and login panel — Deep pine */
-  --sidebar: #44522e; /* lighter olive, matches the page banners (owner asked) */
+  --sidebar: #3b4828; /* deep olive, matches the page banners (owner asked) */
   --sidebar-foreground: #f1f3ea;
   --sidebar-primary: #dde3c6;
   --sidebar-primary-foreground: #1e2418;
-  --sidebar-accent: #52613a;
+  --sidebar-accent: #48562f;
   --sidebar-accent-foreground: #eef1ec;
-  --sidebar-border: #56653d;
+  --sidebar-border: #4c5a34;
   --sidebar-ring: #dde3c6;
 }
 
