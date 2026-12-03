@@ -18,7 +18,7 @@ export default async function InquiriesPage({ searchParams }: PageProps<"/dashbo
 
   return (
     <div>
-      <PageHeader
+      <PageHeader icon={ChatCircleTextIcon}
         title="Inquiries"
         description="Messages from people interested in your listings. Reply by email or phone, then update the status."
       />

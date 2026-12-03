@@ -21,7 +21,7 @@ export default async function LandlordsPage({ searchParams }: PageProps<"/admin/
 
   return (
     <div>
-      <PageHeader title="Landlords" description="Registered landlord accounts and their listings." />
+      <PageHeader icon={UsersThreeIcon} title="Landlords" description="Registered landlord accounts and their listings." />
       <FilterBar
         action="/admin/landlords"
         q={q}

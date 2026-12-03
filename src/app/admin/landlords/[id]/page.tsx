@@ -1,4 +1,10 @@
-import { ArrowLeftIcon, BuildingsIcon, EnvelopeSimpleIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
+import {
+  ArrowLeftIcon,
+  BuildingsIcon,
+  EnvelopeSimpleIcon,
+  PhoneIcon,
+  UserIcon,
+} from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -24,7 +30,7 @@ export default async function LandlordPage({ params }: PageProps<"/admin/landlor
       <Link href="/admin/landlords" className="mb-4 inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground">
         <ArrowLeftIcon /> All landlords
       </Link>
-      <PageHeader
+      <PageHeader icon={UserIcon}
         title={landlord.full_name}
         eyebrow={<StatusBadge kind="account" status={landlord.status} />}
         description={`Joined ${formatDate(landlord.created_at)}`}

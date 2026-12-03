@@ -1,4 +1,11 @@
-import { BedIcon, CheckCircleIcon, ImagesIcon, MapPinIcon, UserIcon } from "@phosphor-icons/react/ssr";
+import {
+  BedIcon,
+  CheckCircleIcon,
+  ImagesIcon,
+  ListChecksIcon,
+  MapPinIcon,
+  UserIcon,
+} from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -16,7 +23,7 @@ export default async function ApprovalsPage() {
 
   return (
     <div>
-      <PageHeader
+      <PageHeader icon={ListChecksIcon}
         title="Listing approvals"
         description="New and edited listings wait here until you approve or reject them. Oldest first."
       />

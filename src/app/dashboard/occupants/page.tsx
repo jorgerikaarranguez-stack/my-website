@@ -24,7 +24,7 @@ export default async function OccupantsPage() {
 
   return (
     <div>
-      <PageHeader
+      <PageHeader icon={UsersIcon}
         title="Occupants"
         description="Current occupants, grouped by property and room. Room availability updates automatically when people move in or out."
         actions={

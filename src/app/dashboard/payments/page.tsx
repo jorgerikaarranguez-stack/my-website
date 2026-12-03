@@ -84,7 +84,7 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/dashboa
 
   return (
     <div>
-      <PageHeader
+      <PageHeader icon={ReceiptIcon}
         title="Payment records"
         description="Track rent for your own records, grouped by property and room. Abodee does not collect or process payments."
         actions={addButton}

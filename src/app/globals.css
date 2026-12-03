@@ -22,7 +22,7 @@
  * Font: Inter only. Every text colour below passes WCAG AA on its background.
  *
  * Note: in shadcn/ui, `accent` is the subtle HOVER background used by menus
- * and lists, not a brand colour. Palette: "Limewash and olive" (owner's choice, replaces pine and the Step 4 cream palette).
+ * and lists, not a brand colour. Palette: "Greige and olive" (owner's choice; replaces limewash/pine and the Step 4 cream palette).
  */
 
 @theme inline {
@@ -83,7 +83,7 @@
   --color-card: var(--card);
   /* Soft lift for solid dashboard cards (Step 7). */
   /* Flat surfaces: cards are drawn by their border; only a lifted (hovered) link card casts a shadow. */
-  /* Soft elevation for white cards on the limewash ground (app-style, from the owner's references). */
+  /* Soft elevation for white cards on the greige ground (app-style, from the owner's references). */
   --shadow-card: 0 1px 2px rgb(22 33 27 / 0.04), 0 10px 30px -14px rgb(22 33 27 / 0.14);
   --shadow-card-hover: 0 2px 4px rgb(22 33 27 / 0.05), 0 18px 40px -16px rgb(22 33 27 / 0.24);
   --radius-sm: calc(var(--radius) * 0.6);
@@ -97,14 +97,13 @@
 
 :root {
   /*
-   * "Limewash and olive". Drawn from the homepage photo of a real Mati
-   * boarding house (limewashed walls, dark trim, the trees around it); the
-   * olive green was chosen by the owner (option C) to match the warm,
-   * earthy references. Token names stay the same across palette changes.
+   * "Greige and olive", chosen by the owner to match the warm, earthy
+   * reference designs: greige ground, white cards, olive actions and a deep
+   * olive sidebar/footer. Token names stay the same across palette changes.
    */
   /* Surfaces & text */
-  --background: #f0f1ec; /* Limewash */
-  --foreground: #18201b; /* Ink — green-black, 15:1 on limewash */
+  --background: #efebe4; /* Greige (owner's choice, like the reference designs) */
+  --foreground: #18201b; /* Ink — green-black, 14:1 on greige */
   --card: #ffffff;
   --card-foreground: #18201b;
   --popover: #ffffff;
@@ -113,11 +112,11 @@
   /* Actions */
   --primary: #4a5a32; /* Olive — buttons, links, focus (7.5:1 with white) */
   --primary-foreground: #ffffff;
-  --secondary: #e6e9e3;
+  --secondary: #e6e1d7;
   --secondary-foreground: #18201b;
-  --muted: #eceee8;
-  --muted-foreground: #535b55; /* Slate — secondary text, 6.3:1 on limewash */
-  --accent: #e7ebe4; /* hover background (shadcn convention) */
+  --muted: #e8e4da;
+  --muted-foreground: #535b55; /* Slate — secondary text, 5.9:1 on greige */
+  --accent: #e5e0d5; /* hover background (shadcn convention) */
   --accent-foreground: #18201b;
 
   /* Brand accents (token names kept so components stay unchanged) */
@@ -138,8 +137,8 @@
   --info-muted: #e2edf2;
 
   /* Lines, focus, shape */
-  --border: #e2e5df;
-  --input: #8f978f; /* field outlines, 3:1 on white */
+  --border: #e0dbd0;
+  --input: #8c877c; /* field outlines, 3.6:1 on white */
   --ring: #4a5a32;
   --radius: 0.75rem; /* app-style scale: pill controls, 21px cards (rounded-2xl), 26px panels (rounded-3xl) */
 
@@ -162,7 +161,7 @@
 }
 
 /* One card style for the whole app (owner's app-style references): white,
-   26px corners, a hairline edge and a soft shadow on the limewash ground. */
+   26px corners, a hairline edge and a soft shadow on the greige ground. */
 @utility surface {
   border-radius: var(--radius-3xl);
   border: 1px solid color-mix(in oklab, var(--border) 70%, transparent);

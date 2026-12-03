@@ -1,4 +1,9 @@
-import { ArrowLeftIcon, ArrowSquareOutIcon, WarningCircleIcon } from "@phosphor-icons/react/ssr";
+import {
+  ArrowLeftIcon,
+  ArrowSquareOutIcon,
+  HouseLineIcon,
+  WarningCircleIcon,
+} from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -30,7 +35,7 @@ export default async function PropertyLayout({ children, params }: LayoutProps<"
         <ArrowLeftIcon /> My properties
       </Link>
 
-      <PageHeader
+      <PageHeader icon={HouseLineIcon}
         title={property.name}
         eyebrow={
           <div className="flex flex-wrap items-center gap-2">

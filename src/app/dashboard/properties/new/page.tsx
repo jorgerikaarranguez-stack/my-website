@@ -1,3 +1,4 @@
+import { HouseLineIcon } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
 
 import { PropertyForm } from "@/components/dashboard/property-form";
@@ -10,7 +11,7 @@ export default async function NewPropertyPage() {
   const { barangays, amenities } = await getLookups();
   return (
     <div className="max-w-3xl">
-      <PageHeader
+      <PageHeader icon={HouseLineIcon}
         title="Add a property"
         description="Start with the basics. You'll add rooms and photos next, then submit it for review."
       />

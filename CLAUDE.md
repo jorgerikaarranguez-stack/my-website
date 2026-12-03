@@ -36,6 +36,8 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 
 - [x] **Olive theme (owner chose option C)** — tokens in `globals.css`: primary/ring/olive-strong `#4A5A32`, olive (bars) `#5D6E3F`, olive-muted `#E6E9D8`, sidebar `#1E2418`, sidebar-primary `#DDE3C6`, sidebar-accent `#2A3222`, sidebar-border `#333C2A`; favicon `src/app/icon.svg` updated (was still the old brown). Status green (`--success`) kept for "available/paid". Background unchanged (limewash `#F0F1EC`; greige `#EFEBE4` offered, not chosen yet).
 
+- [x] **Greige background + green glass dashboard banners** — background `#EFEBE4` (muted `#E8E4DA`, secondary `#E6E1D7`, accent `#E5E0D5`, border `#E0DBD0`, input `#8C877C`). `PageHeader` is now an olive gradient `GlassBanner` with glowing leaf shapes, a frosted icon tile (`icon` prop, set on all 14 dashboard/admin pages) and `BannerActions` (white main buttons, glass outline buttons); `DashboardGreeting` uses the same banner; `AppShell` main area has a soft olive glow at the top. Visual only.
+
 ## Useful commands
 
 ```bash

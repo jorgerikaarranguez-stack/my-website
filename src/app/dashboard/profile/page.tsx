@@ -1,3 +1,4 @@
+import { UserCircleIcon } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
 
 import { PasswordForm, ProfileForm } from "@/components/dashboard/profile-forms";
@@ -11,7 +12,7 @@ export default async function ProfilePage() {
 
   return (
     <div className="max-w-2xl">
-      <PageHeader title="Profile" description="Your account details." />
+      <PageHeader icon={UserCircleIcon} title="Profile" description="Your account details." />
       <div className="space-y-6">
         <section className="surface p-6">
           <h2 className="mb-5 text-lg font-semibold">Personal information</h2>

@@ -28,7 +28,7 @@ export default async function MyPropertiesPage({ searchParams }: PageProps<"/das
 
   return (
     <div>
-      <PageHeader
+      <PageHeader icon={BuildingsIcon}
         title="My properties"
         description="Manage your boarding houses, their rooms, and their photos."
         actions={

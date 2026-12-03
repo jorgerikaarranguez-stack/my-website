@@ -57,9 +57,14 @@ export function AppShell({ areaLabel, homeHref, nav, children }: AppShellProps) 
       <main
         id="main-content"
         tabIndex={-1}
-        className="flex-1 px-4 pt-6 pb-28 outline-none sm:px-6 lg:px-8 lg:py-8"
+        className="relative flex-1 px-4 pt-6 pb-28 outline-none sm:px-6 lg:px-8 lg:py-8"
       >
-        <div className="mx-auto w-full max-w-6xl">
+        {/* A soft olive glow behind the top of every dashboard page. Decorative only. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-96 bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgb(93_110_63/0.16),transparent)]"
+        />
+        <div className="relative mx-auto w-full max-w-6xl">
           {children}
           {/* Phones: account actions at the bottom of the page */}
           <div className="mt-10 flex flex-wrap gap-2 border-t pt-4 lg:hidden">

@@ -22,7 +22,7 @@ export default async function ReportsPage({ searchParams }: PageProps<"/admin/re
 
   return (
     <div>
-      <PageHeader
+      <PageHeader icon={FlagIcon}
         title="Reports"
         description="Visitors' reports about suspicious or inappropriate listings. Suspend a listing from its review page."
       />
