@@ -271,6 +271,7 @@ function ListingSection({
   return (
     <section aria-labelledby={`${id}-title`}>
       <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+        <div className="rounded-[2rem] border border-olive/20 bg-olive-muted/70 p-5 sm:p-8 lg:p-10">
         <SectionHeading id={`${id}-title`} title={title} description={description} viewAll={listings.length > 0} />
         {listings.length ? (
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -292,6 +293,7 @@ function ListingSection({
             }
           />
         )}
+        </div>
       </div>
     </section>
   );

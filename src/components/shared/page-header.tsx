@@ -51,7 +51,6 @@ export function GlassBanner({ children }: { children: React.ReactNode }) {
       {/* Soft glowing shapes behind the glass. Decorative only. */}
       <span aria-hidden className="pointer-events-none absolute -top-20 -right-16 size-72 rounded-full bg-[#a9bd75]/35 blur-3xl" />
       <span aria-hidden className="pointer-events-none absolute -bottom-24 left-1/3 size-64 rounded-full bg-[#d4dfae]/20 blur-3xl" />
-      <span aria-hidden className="pointer-events-none absolute top-6 right-1/4 hidden size-24 rounded-full border border-white/15 bg-white/5 backdrop-blur-sm lg:block" />
       <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">{children}</div>
     </header>
   );

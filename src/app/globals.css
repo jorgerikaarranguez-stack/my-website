@@ -150,13 +150,13 @@
   --chart-5: #c9cfc6;
 
   /* Dashboard sidebar, footer and login panel — Deep pine */
-  --sidebar: #1e2418;
-  --sidebar-foreground: #eef1ec;
+  --sidebar: #44522e; /* lighter olive, matches the page banners (owner asked) */
+  --sidebar-foreground: #f1f3ea;
   --sidebar-primary: #dde3c6;
   --sidebar-primary-foreground: #1e2418;
-  --sidebar-accent: #2a3222;
+  --sidebar-accent: #52613a;
   --sidebar-accent-foreground: #eef1ec;
-  --sidebar-border: #333c2a;
+  --sidebar-border: #56653d;
   --sidebar-ring: #dde3c6;
 }
 

@@ -38,6 +38,8 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 
 - [x] **Greige background + green glass dashboard banners** — background `#EFEBE4` (muted `#E8E4DA`, secondary `#E6E1D7`, accent `#E5E0D5`, border `#E0DBD0`, input `#8C877C`). `PageHeader` is now an olive gradient `GlassBanner` with glowing leaf shapes, a frosted icon tile (`icon` prop, set on all 14 dashboard/admin pages) and `BannerActions` (white main buttons, glass outline buttons); `DashboardGreeting` uses the same banner; `AppShell` main area has a soft olive glow at the top. Visual only.
 
+- [x] **Owner fixes** — admin `FilterBar` status dropdown is a pill (`appearance-none`, caret icon; still a plain GET form); decorative ring circle removed from `GlassBanner`; sidebar/login panel/footer lightened to `#44522E` (accent `#52613A`, border `#56653D`, text `#F1F3EA`) to match the banners; homepage "Places to stay" section sits in a soft olive panel (`bg-olive-muted/70`, `border-olive/20`, `rounded-[2rem]`).
+
 ## Useful commands
 
 ```bash
