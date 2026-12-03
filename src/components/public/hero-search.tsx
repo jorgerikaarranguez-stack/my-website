@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 type HeroSearchProps = {
   barangays: { id: number; name: string }[];
-  /** "glass": frosted frame for use on top of a photo; the fields stay solid white for easy reading. */
+  /** "glass": for use on top of a photo: a solid white pill with a deeper shadow (fields stay easy to read). */
   variant?: "solid" | "glass";
 };
 
@@ -37,12 +37,11 @@ export function HeroSearch({ barangays, variant = "solid" }: HeroSearchProps) {
       role="search"
       className={cn(
         "flex flex-col gap-2 rounded-[1.75rem] border border-border/70 bg-card p-2 shadow-card sm:flex-row sm:rounded-full sm:items-center",
-        variant === "glass" &&
-          "rounded-[1.75rem] border-white/30 bg-sidebar/70 p-2.5 sm:rounded-full text-foreground shadow-[0_24px_48px_-24px_rgb(0_0_0/0.6)] supports-[backdrop-filter]:bg-white/20 supports-[backdrop-filter]:backdrop-blur-lg",
+        variant === "glass" && "border-white/70 p-2.5 text-foreground shadow-[0_24px_60px_-20px_rgb(0_0_0/0.55)]",
       )}
     >
       <div className="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:gap-0 sm:rounded-full sm:bg-card">
-        <label className={cn("relative flex-1 rounded-full has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50", variant === "glass" && "bg-card sm:bg-transparent")}>
+        <label className={cn("relative flex-1 rounded-full has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50", variant === "glass" && "bg-muted sm:bg-transparent")}>
           <span className="sr-only">Search by name or place</span>
           <MagnifyingGlassIcon className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted-foreground" />
           <Input
@@ -58,7 +57,7 @@ export function HeroSearch({ barangays, variant = "solid" }: HeroSearchProps) {
           <SelectTrigger
             className={cn(
               "h-12! w-full border-0 bg-transparent text-base shadow-none sm:w-56 *:data-[slot=select-value]:flex-1 *:data-[slot=select-value]:text-left",
-              variant === "glass" && "bg-card! sm:bg-transparent!",
+              variant === "glass" && "bg-muted! sm:bg-transparent!",
             )}
             aria-label="Barangay">
             <MapPinIcon className="size-5 text-muted-foreground" />

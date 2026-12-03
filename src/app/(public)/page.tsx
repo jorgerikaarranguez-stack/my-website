@@ -1,4 +1,4 @@
-import { CameraIcon, HouseLineIcon, MapPinIcon, StarIcon } from "@phosphor-icons/react/ssr";
+import { CameraIcon, HouseLineIcon } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -11,7 +11,7 @@ import { FadeIn } from "@/components/shared/fade-in";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/constants";
-import { formatPeso, pricingSuffix, slotsLabel } from "@/lib/format";
+import { formatPeso } from "@/lib/format";
 import {
   getFeaturedListings,
   getListingStats,
@@ -80,7 +80,6 @@ export default async function HomePage() {
     getRecentListings(6),
     getListingStats(),
   ]);
-  const spotlight = featured[0] ?? recent[0];
   const listings = [...featured, ...recent.filter((r) => !featured.some((f) => f.id === r.id))].slice(0, 6);
 
   return (
@@ -89,35 +88,35 @@ export default async function HomePage() {
       <section
         data-photo-hero
         aria-labelledby="hero-title"
-        className="relative -mt-16 flex min-h-[640px] items-end overflow-hidden bg-sidebar text-white sm:min-h-[700px] lg:min-h-[min(92svh,860px)]"
+        className="relative -mt-16 flex min-h-[640px] items-center overflow-hidden bg-sidebar text-white sm:min-h-[700px] lg:min-h-[min(92svh,860px)]"
       >
         <HeroPhoto src="/images/hero-boarding-house.jpg" alt="A two-storey boarding house with a front gate and trees" />
         {/* Scrims keep white text readable on any part of the photo. */}
         <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/55 to-transparent" />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/5" />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/40 to-black/25" />
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(0_0_0/0.38),transparent_70%)]" />
 
-        <div className="relative mx-auto grid w-full max-w-6xl items-end gap-10 px-4 pt-36 pb-12 sm:px-6 sm:pb-16 lg:grid-cols-[1fr_20rem] lg:pb-20">
-          <FadeIn className="max-w-3xl space-y-6">
+        <div className="relative mx-auto w-full max-w-6xl px-4 pt-32 pb-16 sm:px-6 lg:pb-20">
+          <FadeIn className="mx-auto flex max-w-4xl flex-col items-center space-y-6 text-center">
             <h1
               id="hero-title"
-              className="text-[2.5rem] leading-[1.05] font-bold tracking-[-0.02em] text-balance sm:text-6xl lg:text-[4.5rem]"
+              className="max-w-[14ch] text-[2.75rem] leading-[0.98] font-extrabold tracking-[-0.045em] text-balance sm:text-7xl lg:text-[6rem]"
             >
-              Boarding houses and rooms for rent in Mati City
+              Find your room in Mati City
             </h1>
             <p className="max-w-xl text-lg text-white/90">
-              Compare prices and open slots, then message the landlord directly. No account needed.
+              Boarding houses and bedspaces around Mati City. Compare prices and open slots, then message the landlord directly. No account needed.
             </p>
-            <div className="max-w-2xl space-y-4">
+            <div className="w-full max-w-3xl space-y-4">
               <HeroSearch barangays={barangays} variant="glass" />
               {roomTypes.length > 0 && (
                 <nav aria-label="Browse by room type">
-                  <ul className="flex flex-wrap gap-2">
+                  <ul className="flex flex-wrap justify-center gap-2">
                     {roomTypes.map((type) => (
                       <li key={type.id}>
                         <Link
                           href={`/properties?type=${type.id}`}
-                          className="flex h-10 items-center rounded-full border border-white/35 bg-sidebar/55 px-4 text-sm font-semibold text-white transition-colors hover:bg-sidebar/75 focus-visible:ring-3 focus-visible:ring-white/70 focus-visible:outline-none supports-[backdrop-filter]:bg-white/15 supports-[backdrop-filter]:backdrop-blur-md supports-[backdrop-filter]:hover:bg-white/25"
+                          className="flex h-10 items-center rounded-full border border-white/40 bg-black/45 px-4 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25)] transition-colors hover:bg-black/55 focus-visible:ring-3 focus-visible:ring-white/70 focus-visible:outline-none supports-[backdrop-filter]:bg-white/15 supports-[backdrop-filter]:backdrop-blur-xl supports-[backdrop-filter]:backdrop-saturate-150 supports-[backdrop-filter]:hover:bg-white/25"
                         >
                           {type.label}
                         </Link>
@@ -141,11 +140,6 @@ export default async function HomePage() {
             )}
           </FadeIn>
 
-          {spotlight && (
-            <FadeIn delay={0.15} className="hidden lg:block">
-              <SpotlightCard listing={spotlight} featured={!!spotlight.is_featured} />
-            </FadeIn>
-          )}
         </div>
       </section>
 
@@ -300,45 +294,6 @@ function ListingSection({
         )}
       </div>
     </section>
-  );
-}
-
-/** Floating glass card on the hero photo, pointing to one real listing. */
-function SpotlightCard({ listing, featured }: { listing: ListingCard; featured: boolean }) {
-  return (
-    <article className="relative rounded-3xl border border-white/25 bg-sidebar/80 p-5 text-white shadow-[0_24px_48px_-24px_rgb(0_0_0/0.6)] supports-[backdrop-filter]:bg-white/15 supports-[backdrop-filter]:backdrop-blur-lg">
-      <p className="flex items-center gap-1.5 text-sm font-semibold text-white/90">
-        {featured ? (
-          <>
-            <StarIcon weight="fill" aria-hidden /> Featured
-          </>
-        ) : (
-          "Newest listing"
-        )}
-      </p>
-      <h2 className="mt-2 text-lg leading-snug font-semibold">
-        <Link
-          href={`/properties/${listing.slug}`}
-          className="after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none after:focus-visible:ring-3 after:focus-visible:ring-white/70"
-        >
-          {listing.name}
-        </Link>
-      </h2>
-      <p className="mt-1 flex items-center gap-1 text-sm text-white/90">
-        <MapPinIcon aria-hidden /> {listing.barangay_name}
-      </p>
-      <div className="mt-4 flex items-end justify-between gap-3 border-t border-white/25 pt-4">
-        {listing.starting_price ? (
-          <p>
-            <span className="text-xl font-semibold">{formatPeso(listing.starting_price)}</span>
-            <span className="text-sm text-white/90"> {pricingSuffix(listing.starting_pricing_type)}</span>
-          </p>
-        ) : (
-          <p className="text-sm text-white/90">Prices on request</p>
-        )}
-        <p className="text-sm text-white/90">{slotsLabel(listing.available_slots)}</p>
-      </div>
-    </article>
   );
 }
 

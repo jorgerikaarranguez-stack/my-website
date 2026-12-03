@@ -32,6 +32,8 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 - [x] **Step 11, part 1** — shared look + dashboards: pill buttons/fields/selects, `surface` utility (white, `rounded-3xl`, soft shadow) for every card, radius 0.75rem, chip tabs (dark active chip), coloured `StatusSelect` chip dropdown (inquiry status), `InitialsAvatar`, `DashboardGreeting` ("Hi, name"), `QuickActions` tiles, `StatCard` fact tiles with icon circles, photo-led `PropertySummaryCard` and property/approval cards, `InquiryCard` message cards, floating sidebar on desktop and floating `MobileTabBar` on phones (`short` labels in nav items). Read-only: overview query adds cover photo + barangay.
 - [x] **Step 11, part 2** — public pages in the same app style: listing card with the photo inset and a price pill on it plus fact chips (slots open, rooms free); homepage room-type chips under the search (link to `/properties?type=`), rounder spotlight/Why/landlord boxes, FAQ questions as cards, empty state with an icon circle; listing page fact tiles (starting price, open slots, rooms, barangay), landlord card with initials and a Message button, amenities as chips, room rows with icon circles, rounder gallery. axe 0 / no sideways scroll on 35 public page×width runs incl. a real listing.
 
+- [x] **Hero option B + glass fix** — centered hero: headline "Find your room in Mati City" (Inter 800, -0.045em, up to 96px), lede keeps "Boarding houses", centered solid-white search pill (no grey glass frame), centered room-type chips with crisp frosted glass, spotlight card removed, radial scrim for legibility; header over the photo is clear (no grey band) with a white "Log in" pill, solid after scroll; gallery "All photos" label crisp glass.
+
 ## Useful commands
 
 ```bash
