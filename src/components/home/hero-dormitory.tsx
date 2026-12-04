@@ -13,8 +13,10 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
  * Homepage cover: the 3D dormitory render (Blender), served as 1x and 2x WebP.
- * The picture is shifted left by 2.609% so the roof's peak sits under the
- * centred headline (the roof reaches further right over the outside stairs).
+ * Computers: wider than the column and shifted left by 2.609% so the roof's
+ * peak sits under the centred headline (the roof reaches further right over
+ * the outside stairs). Phones and tablets (under 1280px): the whole model at 96% width,
+ * centred by the building, so both corners of the base show equally.
  *
  * Motion: it rises into place once on load. As the page scrolls ("day to
  * dusk", owner's choice) the house stays put, a warm evening glow fades in
@@ -46,7 +48,7 @@ export function HeroDormitory() {
   }, [reduce, px, py]);
 
   return (
-    <div className="relative left-1/2 w-[min(112%,90rem)] -translate-x-1/2">
+    <div className="relative left-1/2 w-[96%] -translate-x-1/2 xl:w-[min(112%,90rem)]">
       {/* Light glow behind the building and its shadow on the page (gradients only). */}
       <div
         aria-hidden
@@ -73,12 +75,12 @@ export function HeroDormitory() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1.1, delay: 0.25, ease: EASE }}
         >
-          <div className="relative -translate-x-[2.609%]">
+          <div className="relative xl:-translate-x-[2.609%]">
             {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized 1x/2x WebP, sharper than re-encoding */}
             <img
               src="/images/hero-dormitory-1x.webp"
               srcSet="/images/hero-dormitory-1x.webp 1972w, /images/hero-dormitory-2x.webp 3944w"
-              sizes="(min-width: 1290px) 1440px, 112vw"
+              sizes="(min-width: 1290px) 1440px, (min-width: 1280px) 112vw, 96vw"
               width={1972}
               height={742}
               alt="A two-storey boarding house with balconies, a front fence and a gate"
