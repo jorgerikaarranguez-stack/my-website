@@ -24,7 +24,7 @@ type AppShellProps = {
  */
 export function AppShell({ areaLabel, homeHref, nav, children }: AppShellProps) {
   return (
-    <div className="flex min-h-svh flex-col lg:flex-row lg:gap-2 lg:p-3">
+    <div className="flex min-h-svh flex-col bg-background [--background:#f5f0e6] lg:flex-row lg:gap-2 lg:p-3">
       <aside className="flex shrink-0 flex-col bg-sidebar text-sidebar-foreground lg:sticky lg:top-3 lg:h-[calc(100svh-1.5rem)] lg:w-72 lg:rounded-[1.75rem]">
         <div className="flex items-center justify-between gap-4 px-4 py-3 lg:px-6 lg:pt-7 lg:pb-6">
           <Logo inverted href={homeHref} className="text-xl" />
