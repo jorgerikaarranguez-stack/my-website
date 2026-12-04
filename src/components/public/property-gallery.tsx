@@ -1,11 +1,9 @@
 "use client";
 
 import { CaretLeftIcon, CaretRightIcon, ImagesIcon } from "@phosphor-icons/react";
-import { AnimatePresence, motion } from "motion/react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { PropertyImage } from "@/components/public/property-image";
-import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { isIllustration } from "@/lib/photos";
 import { cn } from "@/lib/utils";
@@ -14,7 +12,8 @@ type Photo = { id: string; storage_path: string };
 
 /**
  * Photo-first gallery: one large photo with up to four beside it, and a
- * full-screen viewer (arrow keys, thumbnails, a short crossfade).
+ * viewer: a swipe carousel (arrows on the photo, arrow keys, dots below with
+ * the current one filled). Every photo fills the same frame.
  */
 export function PropertyGallery({ photos: allPhotos, name }: { photos: Photo[]; name: string }) {
   const [open, setOpen] = useState(false);
@@ -39,7 +38,6 @@ export function PropertyGallery({ photos: allPhotos, name }: { photos: Photo[]; 
     setIndex(i);
     setOpen(true);
   };
-  const step = (delta: number) => setIndex((i) => (i + delta + photos.length) % photos.length);
   const side = photos.slice(1, 5);
 
   return (
@@ -93,62 +91,12 @@ export function PropertyGallery({ photos: allPhotos, name }: { photos: Photo[]; 
             e.preventDefault();
             opener.current?.focus();
           }}
-          onKeyDown={(e) => {
-            if (e.key === "ArrowRight") step(1);
-            if (e.key === "ArrowLeft") step(-1);
-          }}
           className="max-w-[min(64rem,calc(100vw-2rem))] gap-3 p-3 sm:max-w-[min(64rem,calc(100vw-2rem))]"
         >
           <DialogTitle className="px-1 text-base">
             Photo {index + 1} of {photos.length}
           </DialogTitle>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
-            <AnimatePresence initial={false}>
-              <motion.div
-                key={photos[index].id}
-                className="absolute inset-0"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
-              >
-                <PropertyImage
-                  path={photos[index].storage_path}
-                  alt={`${name}, photo ${index + 1}`}
-                  sizes="100vw"
-                  className="object-contain"
-                />
-              </motion.div>
-            </AnimatePresence>
-          </div>
-          {photos.length > 1 && (
-            <div className="flex items-center gap-2">
-              <Button variant="outline" size="icon" onClick={() => step(-1)} aria-label="Previous photo">
-                <CaretLeftIcon />
-              </Button>
-              <ul className="flex flex-1 gap-2 overflow-x-auto py-1">
-                {photos.map((photo, i) => (
-                  <li key={photo.id} className="shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => setIndex(i)}
-                      aria-label={`Show photo ${i + 1}`}
-                      aria-current={i === index ? "true" : undefined}
-                      className={cn(
-                        "relative block h-14 w-20 overflow-hidden rounded-xl ring-offset-2 transition-opacity focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
-                        i === index ? "ring-2 ring-primary" : "opacity-70 hover:opacity-100",
-                      )}
-                    >
-                      <PropertyImage path={photo.storage_path} alt="" sizes="80px" />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              <Button variant="outline" size="icon" onClick={() => step(1)} aria-label="Next photo">
-                <CaretRightIcon />
-              </Button>
-            </div>
-          )}
+          <PhotoCarousel photos={photos} name={name} index={index} onIndexChange={setIndex} />
         </DialogContent>
       </Dialog>
     </>
@@ -189,6 +137,123 @@ function PhotoButton({
         priority={priority}
         className="transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none"
       />
+    </button>
+  );
+}
+
+/**
+ * Swipeable photo strip (native scroll snapping, so phones swipe naturally).
+ * Each photo fills the same frame; arrows sit on the photo's sides and the
+ * dot of the photo on screen is filled.
+ */
+function PhotoCarousel({
+  photos,
+  name,
+  index,
+  onIndexChange,
+}: {
+  photos: Photo[];
+  name: string;
+  index: number;
+  onIndexChange: (i: number) => void;
+}) {
+  const track = useRef<HTMLDivElement>(null);
+  const many = photos.length > 1;
+
+  // Jump (without animation) to the photo that was clicked when the viewer opens.
+  useEffect(() => {
+    const el = track.current;
+    if (el) el.scrollTo({ left: index * el.clientWidth, behavior: "instant" });
+    // Only on open; later changes come from scrolling or goTo().
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const goTo = (i: number) => {
+    const el = track.current;
+    if (!el) return;
+    const next = (i + photos.length) % photos.length;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({ left: next * el.clientWidth, behavior: reduce ? "instant" : "smooth" });
+    onIndexChange(next);
+  };
+
+  return (
+    <div
+      className="space-y-3"
+      onKeyDown={(e) => {
+        if (e.key === "ArrowRight") goTo(index + 1);
+        if (e.key === "ArrowLeft") goTo(index - 1);
+      }}
+    >
+      <div className="relative">
+        <div
+          ref={track}
+          role="region"
+          aria-label="Photos, swipe or use the arrow keys"
+          tabIndex={0}
+          onScroll={(e) => {
+            const el = e.currentTarget;
+            const i = Math.round(el.scrollLeft / el.clientWidth);
+            if (i !== index && i >= 0 && i < photos.length) onIndexChange(i);
+          }}
+          className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-2xl focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {photos.map((photo, i) => (
+            <div
+              key={photo.id}
+              className="relative aspect-[4/3] max-h-[68svh] w-full shrink-0 snap-center snap-always bg-muted"
+              aria-hidden={i !== index}
+            >
+              <PropertyImage path={photo.storage_path} alt={`${name}, photo ${i + 1}`} sizes="(min-width: 1024px) 64rem, 100vw" />
+            </div>
+          ))}
+        </div>
+        {many && (
+          <>
+            <CarouselArrow side="left" onClick={() => goTo(index - 1)} />
+            <CarouselArrow side="right" onClick={() => goTo(index + 1)} />
+          </>
+        )}
+      </div>
+      {many && (
+        <ul className="flex flex-wrap justify-center gap-0.5" aria-label="Choose a photo">
+          {photos.map((photo, i) => (
+            <li key={photo.id}>
+              <button
+                type="button"
+                onClick={() => goTo(i)}
+                aria-label={`Show photo ${i + 1}`}
+                aria-current={i === index ? "true" : undefined}
+                className="group flex size-7 items-center justify-center rounded-full focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+              >
+                <span
+                  className={cn(
+                    "block size-2.5 rounded-full border-[1.5px] border-primary transition-colors",
+                    i === index ? "bg-primary" : "bg-transparent group-hover:bg-primary/30",
+                  )}
+                />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function CarouselArrow({ side, onClick }: { side: "left" | "right"; onClick: () => void }) {
+  const Icon = side === "left" ? CaretLeftIcon : CaretRightIcon;
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={side === "left" ? "Previous photo" : "Next photo"}
+      className={cn(
+        "absolute top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-foreground shadow-[0_2px_10px_rgb(0_0_0/0.18)] transition-colors hover:bg-white focus-visible:ring-3 focus-visible:ring-white/80 focus-visible:outline-none",
+        side === "left" ? "left-3" : "right-3",
+      )}
+    >
+      <Icon className="size-5" weight="bold" aria-hidden />
     </button>
   );
 }

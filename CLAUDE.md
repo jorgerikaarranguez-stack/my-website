@@ -56,6 +56,8 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 
 - [x] **Resting glow (owner)** — a soft warm glow is behind the dormitory from the start (`glow` 0.45 → 1 over 0–420px scroll) and a deeper amber layer fades in on scroll (`dusk`), so the glow darkens as you scroll; reduced motion shows the resting glow only. Headline wrapper and `HeroRise` content are `relative z-10` so the glow never fades the text.
 
+- [x] **Card chips + photo carousel (owner)** — `PropertyCard` fact chips sit at the bottom of every card as two even chips side by side, or stacked when the card is narrower than 14.5rem (container query `@container` / `@[14.5rem]:grid-cols-2`), so all cards in a grid match; no wrapping mid-row. Photo viewer (`PropertyGallery` → `PhotoCarousel`) is a native scroll-snap swipe strip: every photo fills the same 4:3 frame (max 68svh, `object-cover`), round arrows on the photo's sides, arrow keys, dots below (filled = current), opens on the clicked photo; thumbnails removed. Checked on 8 devices (320 phone to 1440 desktop); axe 0 in the viewer.
+
 ## Useful commands
 
 ```bash
