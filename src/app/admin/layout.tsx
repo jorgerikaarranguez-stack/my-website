@@ -12,6 +12,7 @@ const nav: NavItem[] = [
   { href: "/admin/landlords", label: "Landlords", icon: "landlords" },
   { href: "/admin/reports", label: "Reports", icon: "flag" },
   { href: "/admin/announcements", label: "Announcements", icon: "megaphone", short: "Notices" },
+  { href: "/admin/profile", label: "Profile", icon: "user" },
 ];
 
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {

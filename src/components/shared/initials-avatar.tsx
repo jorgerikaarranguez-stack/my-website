@@ -7,8 +7,23 @@ const TONES = [
   "bg-sidebar-primary text-sidebar-primary-foreground",
 ] as const;
 
-/** Round avatar with a person's initials; the colour is picked from the name so it stays the same everywhere. */
-export function InitialsAvatar({ name, className }: { name: string; className?: string }) {
+/**
+ * Round avatar: the person's profile picture when they have one, otherwise
+ * their initials (the colour is picked from the name so it stays the same).
+ */
+export function InitialsAvatar({ name, src, className }: { name: string; src?: string | null; className?: string }) {
+  if (src) {
+    return (
+      // A plain <img>: avatars are small, already resized on upload, and come from our own storage.
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={src}
+        alt=""
+        loading="lazy"
+        className={cn("size-11 shrink-0 rounded-full bg-muted object-cover", className)}
+      />
+    );
+  }
   const initials =
     name
       .split(/\s+/)

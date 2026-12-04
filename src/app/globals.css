@@ -22,7 +22,7 @@
  * Font: Inter only. Every text colour below passes WCAG AA on its background.
  *
  * Note: in shadcn/ui, `accent` is the subtle HOVER background used by menus
- * and lists, not a brand colour. Palette: "Limewash and pine" (design refresh, replaces the Step 4 cream palette).
+ * and lists, not a brand colour. Palette: "Greige and olive" (owner's choice; replaces limewash/pine and the Step 4 cream palette).
  */
 
 @theme inline {
@@ -83,7 +83,7 @@
   --color-card: var(--card);
   /* Soft lift for solid dashboard cards (Step 7). */
   /* Flat surfaces: cards are drawn by their border; only a lifted (hovered) link card casts a shadow. */
-  /* Soft elevation for white cards on the limewash ground (app-style, from the owner's references). */
+  /* Soft elevation for white cards on the greige ground (app-style, from the owner's references). */
   --shadow-card: 0 1px 2px rgb(22 33 27 / 0.04), 0 10px 30px -14px rgb(22 33 27 / 0.14);
   --shadow-card-hover: 0 2px 4px rgb(22 33 27 / 0.05), 0 18px 40px -16px rgb(22 33 27 / 0.24);
   --radius-sm: calc(var(--radius) * 0.6);
@@ -97,32 +97,32 @@
 
 :root {
   /*
-   * "Limewash and pine" (design refresh). Drawn from the homepage photo of a
-   * real Mati boarding house: limewashed walls, dark window trim, the green of
-   * the trees around it. Neutral walls instead of cream, pine instead of brown.
+   * "Greige and olive", chosen by the owner to match the warm, earthy
+   * reference designs: greige ground, white cards, olive actions and a deep
+   * olive sidebar/footer. Token names stay the same across palette changes.
    */
   /* Surfaces & text */
-  --background: #f0f1ec; /* Limewash */
-  --foreground: #18201b; /* Ink — green-black, 15:1 on limewash */
+  --background: #efebe4; /* Greige (owner's choice, like the reference designs) */
+  --foreground: #18201b; /* Ink — green-black, 14:1 on greige */
   --card: #ffffff;
   --card-foreground: #18201b;
   --popover: #ffffff;
   --popover-foreground: #18201b;
 
   /* Actions */
-  --primary: #2e5b44; /* Pine — buttons, links, focus (7.8:1 with white) */
+  --primary: #405029; /* Deep olive — buttons, links, focus (9:1 with white) */
   --primary-foreground: #ffffff;
-  --secondary: #e6e9e3;
+  --secondary: #e6e1d7;
   --secondary-foreground: #18201b;
-  --muted: #eceee8;
-  --muted-foreground: #535b55; /* Slate — secondary text, 6.3:1 on limewash */
-  --accent: #e7ebe4; /* hover background (shadcn convention) */
+  --muted: #e8e4da;
+  --muted-foreground: #535b55; /* Slate — secondary text, 5.9:1 on greige */
+  --accent: #e5e0d5; /* hover background (shadcn convention) */
   --accent-foreground: #18201b;
 
   /* Brand accents (token names kept so components stay unchanged) */
-  --olive: #3f6b53; /* Leaf — bars and highlights */
-  --olive-strong: #2e5b44; /* Pine for small text and icons */
-  --olive-muted: #e1ebe3;
+  --olive: #536437; /* Olive — bars and highlights */
+  --olive-strong: #405029; /* Deep olive for small text and icons */
+  --olive-muted: #e6e9d8;
   --brand: #b7791f; /* Mango — the featured star only (3.6:1, decorative) */
   --brand-muted: #fbefd6;
 
@@ -137,31 +137,31 @@
   --info-muted: #e2edf2;
 
   /* Lines, focus, shape */
-  --border: #e2e5df;
-  --input: #8f978f; /* field outlines, 3:1 on white */
-  --ring: #2e5b44;
+  --border: #e0dbd0;
+  --input: #8c877c; /* field outlines, 3.6:1 on white */
+  --ring: #405029;
   --radius: 0.75rem; /* app-style scale: pill controls, 21px cards (rounded-2xl), 26px panels (rounded-3xl) */
 
   /* Charts */
-  --chart-1: #2e5b44;
-  --chart-2: #3f6b53;
+  --chart-1: #405029;
+  --chart-2: #536437;
   --chart-3: #b7791f;
   --chart-4: #2f5d73;
   --chart-5: #c9cfc6;
 
   /* Dashboard sidebar, footer and login panel — Deep pine */
-  --sidebar: #16211b;
-  --sidebar-foreground: #eef1ec;
-  --sidebar-primary: #cfe3d3;
-  --sidebar-primary-foreground: #16211b;
-  --sidebar-accent: #24332a;
+  --sidebar: #3b4828; /* deep olive, matches the page banners (owner asked) */
+  --sidebar-foreground: #f1f3ea;
+  --sidebar-primary: #dde3c6;
+  --sidebar-primary-foreground: #1e2418;
+  --sidebar-accent: #48562f;
   --sidebar-accent-foreground: #eef1ec;
-  --sidebar-border: #2b3b31;
-  --sidebar-ring: #cfe3d3;
+  --sidebar-border: #4c5a34;
+  --sidebar-ring: #dde3c6;
 }
 
 /* One card style for the whole app (owner's app-style references): white,
-   26px corners, a hairline edge and a soft shadow on the limewash ground. */
+   26px corners, a hairline edge and a soft shadow on the greige ground. */
 @utility surface {
   border-radius: var(--radius-3xl);
   border: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
@@ -196,11 +196,3 @@
   }
 }
 
-/* Visitors who ask their device for less motion: entrances show their final,
-   fully visible state immediately (see components/shared/fade-in.tsx). */
-@media (prefers-reduced-motion: reduce) {
-  [data-fade-in] {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-}

@@ -27,7 +27,13 @@ function toBlob(canvas: HTMLCanvasElement, type: string, quality: number): Promi
   return new Promise((resolve) => canvas.toBlob(resolve, type, quality));
 }
 
-export async function prepareImage(file: File): Promise<PreparedImage> {
+/** Options for smaller images (profile pictures use 512px and ~200 KB). */
+export type PrepareImageOptions = { maxEdge?: number; targetBytes?: number };
+
+export async function prepareImage(
+  file: File,
+  { maxEdge = MAX_EDGE, targetBytes = TARGET_BYTES }: PrepareImageOptions = {},
+): Promise<PreparedImage> {
   if (!file.type.startsWith("image/") && !isHeic(file)) {
     throw new PrepareImageError("This file isn't a photo. Choose a JPG, PNG, WebP, or iPhone photo.");
   }
@@ -46,7 +52,7 @@ export async function prepareImage(file: File): Promise<PreparedImage> {
     );
   }
 
-  const scale = Math.min(1, MAX_EDGE / Math.max(bitmap.width, bitmap.height));
+  const scale = Math.min(1, maxEdge / Math.max(bitmap.width, bitmap.height));
   const width = Math.round(bitmap.width * scale);
   const height = Math.round(bitmap.height * scale);
 
@@ -73,7 +79,7 @@ export async function prepareImage(file: File): Promise<PreparedImage> {
     const blob = best && quality === QUALITIES[0] ? best : await toBlob(canvas, type, quality);
     if (!blob) continue;
     best = blob;
-    if (blob.size <= TARGET_BYTES) break;
+    if (blob.size <= targetBytes) break;
   }
   if (!best) throw new PrepareImageError("Your browser couldn't compress this photo.");
 

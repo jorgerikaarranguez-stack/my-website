@@ -1,28 +1,36 @@
 import { InitialsAvatar } from "@/components/shared/initials-avatar";
+import { BannerActions, GlassBanner } from "@/components/shared/page-header";
 
-/** Friendly page top for the overview pages: avatar, "Hi, name", a short line and actions. */
+/** Overview pages: the olive glass banner with the person's initials, "Hi, name", a title and actions. */
 export function DashboardGreeting({
   name,
+  avatarUrl,
   title,
   description,
   actions,
 }: {
   name: string;
+  /** Profile picture URL; initials are shown when missing. */
+  avatarUrl?: string | null;
   title: string;
   description?: string;
   actions?: React.ReactNode;
 }) {
   return (
-    <header className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex items-center gap-4">
-        <InitialsAvatar name={name} className="size-12 text-base sm:size-14" />
+    <GlassBanner>
+      <div className="flex min-w-0 items-center gap-4">
+        <span className="rounded-full border border-white/30 bg-white/15 p-1 backdrop-blur-md">
+          <InitialsAvatar name={name} src={avatarUrl} className="size-12 bg-white text-base text-[#1e2418] sm:size-14" />
+        </span>
         <div className="min-w-0">
-          <p className="text-muted-foreground">Hi, {name.split(" ")[0]}</p>
-          <h1 className="text-[1.75rem] leading-tight font-bold tracking-[-0.02em] text-balance sm:text-[2rem]">{title}</h1>
-          {description && <p className="mt-0.5 text-sm text-muted-foreground">{description}</p>}
+          <p className="text-white/85">Hi, {name.split(" ")[0]}</p>
+          <h1 className="text-[1.75rem] leading-tight font-bold tracking-[-0.02em] text-balance text-white sm:text-[2.25rem]">
+            {title}
+          </h1>
+          {description && <p className="mt-0.5 text-sm text-white/85">{description}</p>}
         </div>
       </div>
-      {actions && <div className="flex shrink-0 flex-wrap gap-2">{actions}</div>}
-    </header>
+      {actions && <BannerActions>{actions}</BannerActions>}
+    </GlassBanner>
   );
 }

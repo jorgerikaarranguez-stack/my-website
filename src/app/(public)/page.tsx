@@ -1,17 +1,15 @@
-import { CameraIcon, HouseLineIcon, MapPinIcon, StarIcon } from "@phosphor-icons/react/ssr";
-import Image from "next/image";
+import { BedIcon, ChatCircleTextIcon, HouseLineIcon, MapPinIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 
-import { HeroPhoto } from "@/components/home/hero-photo";
+import { HeroDormitory } from "@/components/home/hero-dormitory";
 import { WordHighlight } from "@/components/home/word-highlight";
 import { HeroSearch } from "@/components/public/hero-search";
 import { PropertyCard } from "@/components/public/property-card";
 import { EmptyState } from "@/components/shared/empty-state";
-import { FadeIn } from "@/components/shared/fade-in";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/constants";
-import { formatPeso, pricingSuffix, slotsLabel } from "@/lib/format";
+import { formatPeso } from "@/lib/format";
 import {
   getFeaturedListings,
   getListingStats,
@@ -20,29 +18,22 @@ import {
   type ListingCard,
 } from "@/server/queries/listings";
 
-/**
- * "Why Abodee" points. Each has a photo slot: put the photo in public/images
- * and set `photo` to its file name. Until then a clearly marked placeholder
- * shows what kind of photo belongs there.
- */
-const reasons: { title: string; text: string; photo: string | null; photoSubject: string }[] = [
+/** "Why Abodee" points, each with an icon. */
+const reasons: { title: string; text: string; icon: typeof BedIcon }[] = [
   {
     title: "Real prices, open slots",
     text: "Every listing shows its rooms, the monthly price per head or per room, and how many slots are still open.",
-    photo: null,
-    photoSubject: "A simple, clean bedspace or shared room",
+    icon: BedIcon,
   },
   {
     title: "Talk to the landlord directly",
     text: "Send a message from the listing without making an account. The landlord replies using the contact you leave.",
-    photo: null,
-    photoSubject: "A landlord at the front gate or common area",
+    icon: ChatCircleTextIcon,
   },
   {
     title: "Close to school and work",
     text: "Search by barangay or street to find a place near your campus, office, or the town center of Mati.",
-    photo: null,
-    photoSubject: "A street or neighborhood in Mati City",
+    icon: MapPinIcon,
   },
 ];
 
@@ -80,44 +71,41 @@ export default async function HomePage() {
     getRecentListings(6),
     getListingStats(),
   ]);
-  const spotlight = featured[0] ?? recent[0];
   const listings = [...featured, ...recent.filter((r) => !featured.some((f) => f.id === r.id))].slice(0, 6);
 
   return (
     <main>
-      {/* Hero: full-width photo. The header floats on top of it as glass (see SiteHeader). */}
+      {/* Hero: headline, the 3D dormitory render, then search (see HeroDormitory). */}
       <section
-        data-photo-hero
         aria-labelledby="hero-title"
-        className="relative -mt-16 flex min-h-[640px] items-end overflow-hidden bg-sidebar text-white sm:min-h-[700px] lg:min-h-[min(92svh,860px)]"
+        className="relative overflow-hidden bg-[radial-gradient(ellipse_75%_55%_at_50%_58%,#faf8f3_0%,transparent_72%)]"
       >
-        <HeroPhoto src="/images/hero-boarding-house.jpg" alt="A two-storey boarding house with a front gate and trees" />
-        {/* Scrims keep white text readable on any part of the photo. */}
-        <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/55 to-transparent" />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/5" />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />
-
-        <div className="relative mx-auto grid w-full max-w-6xl items-end gap-10 px-4 pt-36 pb-12 sm:px-6 sm:pb-16 lg:grid-cols-[1fr_20rem] lg:pb-20">
-          <FadeIn className="max-w-3xl space-y-6">
+        <div className="relative mx-auto w-full max-w-[82rem] px-4 pt-7 pb-16 sm:px-6 lg:pb-20">
+          <div className="flex flex-col items-center text-center">
             <h1
               id="hero-title"
-              className="text-[2.5rem] leading-[1.05] font-bold tracking-[-0.02em] text-balance sm:text-6xl lg:text-[4.5rem]"
+              className="text-[11vw] leading-[0.98] font-extrabold tracking-[-0.05em] whitespace-nowrap text-[#2f3b1f] sm:text-[clamp(2.5rem,7.6vw,7.25rem)] sm:leading-[0.95]"
             >
-              Boarding houses and rooms for rent in Mati City
+              Find your room in
+              <br />
+              Mati City
             </h1>
-            <p className="max-w-xl text-lg text-white/90">
-              Compare prices and open slots, then message the landlord directly. No account needed.
+            <div className="mt-[clamp(0.75rem,1.6vw,1.75rem)] w-full max-w-[82.5rem]">
+              <HeroDormitory />
+            </div>
+            <p className="mt-2 max-w-xl text-lg text-muted-foreground">
+              Boarding houses and bedspaces around Mati City. Compare prices and open slots, then message the landlord directly. No account needed.
             </p>
-            <div className="max-w-2xl space-y-4">
-              <HeroSearch barangays={barangays} variant="glass" />
+            <div className="mt-6 w-full max-w-3xl space-y-4">
+              <HeroSearch barangays={barangays} />
               {roomTypes.length > 0 && (
                 <nav aria-label="Browse by room type">
-                  <ul className="flex flex-wrap gap-2">
+                  <ul className="flex flex-wrap justify-center gap-2">
                     {roomTypes.map((type) => (
                       <li key={type.id}>
                         <Link
                           href={`/properties?type=${type.id}`}
-                          className="flex h-10 items-center rounded-full border border-white/35 bg-sidebar/55 px-4 text-sm font-semibold text-white transition-colors hover:bg-sidebar/75 focus-visible:ring-3 focus-visible:ring-white/70 focus-visible:outline-none supports-[backdrop-filter]:bg-white/15 supports-[backdrop-filter]:backdrop-blur-md supports-[backdrop-filter]:hover:bg-white/25"
+                          className="flex h-10 items-center rounded-full border border-border bg-card px-4 text-sm font-semibold shadow-[0_1px_2px_rgb(0_0_0/0.05)] transition-colors hover:border-foreground/30 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
                         >
                           {type.label}
                         </Link>
@@ -128,24 +116,18 @@ export default async function HomePage() {
               )}
             </div>
             {stats.total > 0 && (
-              <p className="text-white/90">
+              <p className="mt-6 text-muted-foreground">
                 {stats.total} {stats.total === 1 ? "place is" : "places are"} listed right now
                 {stats.lowestPrice ? `, with rooms from ${formatPeso(stats.lowestPrice)} a month.` : "."}{" "}
                 <Link
                   href="/properties"
-                  className="font-semibold whitespace-nowrap text-white underline decoration-white/50 underline-offset-4 transition-[text-decoration-color] hover:decoration-white"
+                  className="font-semibold whitespace-nowrap text-primary underline decoration-primary/40 underline-offset-4 transition-[text-decoration-color] hover:decoration-primary"
                 >
                   See every listing
                 </Link>
               </p>
             )}
-          </FadeIn>
-
-          {spotlight && (
-            <FadeIn delay={0.15} className="hidden lg:block">
-              <SpotlightCard listing={spotlight} featured={!!spotlight.is_featured} />
-            </FadeIn>
-          )}
+          </div>
         </div>
       </section>
 
@@ -167,26 +149,14 @@ export default async function HomePage() {
           className="mt-4 max-w-4xl text-[1.75rem] leading-[1.25] font-semibold tracking-[-0.02em] text-balance sm:text-[2.5rem]"
           text={`Every boarding house here shows its rooms, its monthly price and its open slots, so you can compare places around ${siteConfig.city} and message the landlord yourself.`}
         />
-        <ul className="mt-14 grid gap-8 md:grid-cols-3">
+        <ul className="mt-12 grid gap-5 md:grid-cols-3">
           {reasons.map((reason) => (
-            <li key={reason.title} className="space-y-4">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-muted">
-                {reason.photo ? (
-                  <Image
-                    src={`/images/${reason.photo}`}
-                    alt=""
-                    fill
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                    className="object-cover"
-                  />
-                ) : (
-                  <PhotoPlaceholder subject={reason.photoSubject} />
-                )}
-              </div>
-              <div className="space-y-1.5">
-                <h3 className="text-lg font-semibold">{reason.title}</h3>
-                <p className="text-muted-foreground">{reason.text}</p>
-              </div>
+            <li key={reason.title} className="surface p-6">
+              <span className="flex size-12 items-center justify-center rounded-full bg-olive-muted text-olive-strong">
+                <reason.icon className="size-6" aria-hidden />
+              </span>
+              <h3 className="mt-5 text-lg font-semibold">{reason.title}</h3>
+              <p className="mt-1.5 text-muted-foreground">{reason.text}</p>
             </li>
           ))}
         </ul>
@@ -277,6 +247,7 @@ function ListingSection({
   return (
     <section aria-labelledby={`${id}-title`}>
       <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+        <div className="rounded-[2rem] border border-olive/20 bg-olive-muted/70 p-5 sm:p-8 lg:p-10">
         <SectionHeading id={`${id}-title`} title={title} description={description} viewAll={listings.length > 0} />
         {listings.length ? (
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -298,57 +269,8 @@ function ListingSection({
             }
           />
         )}
+        </div>
       </div>
     </section>
-  );
-}
-
-/** Floating glass card on the hero photo, pointing to one real listing. */
-function SpotlightCard({ listing, featured }: { listing: ListingCard; featured: boolean }) {
-  return (
-    <article className="relative rounded-3xl border border-white/25 bg-sidebar/80 p-5 text-white shadow-[0_24px_48px_-24px_rgb(0_0_0/0.6)] supports-[backdrop-filter]:bg-white/15 supports-[backdrop-filter]:backdrop-blur-lg">
-      <p className="flex items-center gap-1.5 text-sm font-semibold text-white/90">
-        {featured ? (
-          <>
-            <StarIcon weight="fill" aria-hidden /> Featured
-          </>
-        ) : (
-          "Newest listing"
-        )}
-      </p>
-      <h2 className="mt-2 text-lg leading-snug font-semibold">
-        <Link
-          href={`/properties/${listing.slug}`}
-          className="after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none after:focus-visible:ring-3 after:focus-visible:ring-white/70"
-        >
-          {listing.name}
-        </Link>
-      </h2>
-      <p className="mt-1 flex items-center gap-1 text-sm text-white/90">
-        <MapPinIcon aria-hidden /> {listing.barangay_name}
-      </p>
-      <div className="mt-4 flex items-end justify-between gap-3 border-t border-white/25 pt-4">
-        {listing.starting_price ? (
-          <p>
-            <span className="text-xl font-semibold">{formatPeso(listing.starting_price)}</span>
-            <span className="text-sm text-white/90"> {pricingSuffix(listing.starting_pricing_type)}</span>
-          </p>
-        ) : (
-          <p className="text-sm text-white/90">Prices on request</p>
-        )}
-        <p className="text-sm text-white/90">{slotsLabel(listing.available_slots)}</p>
-      </div>
-    </article>
-  );
-}
-
-/** Marked stand-in until a real photo is added to public/images. */
-function PhotoPlaceholder({ subject }: { subject: string }) {
-  return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-3xl border border-dashed border-input/60 bg-background p-6 text-center text-muted-foreground">
-      <CameraIcon className="size-8 text-primary" aria-hidden />
-      <p className="text-sm font-semibold">Photo placeholder</p>
-      <p className="text-xs">{subject}</p>
-    </div>
   );
 }

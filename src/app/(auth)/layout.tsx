@@ -12,7 +12,7 @@ const points = [
 /** Split layout for login and registration: brand panel + form. */
 export default function AuthLayout({ children }: LayoutProps<"/">) {
   return (
-    <div className="grid min-h-svh lg:grid-cols-[1fr_1.1fr]">
+    <div className="grid min-h-svh bg-background [--background:#f5f0e6] lg:grid-cols-[1fr_1.1fr]">
       <aside className="relative hidden flex-col justify-between overflow-hidden bg-sidebar p-10 text-sidebar-foreground lg:flex">
         <Logo inverted />
         <div className="max-w-md space-y-8">

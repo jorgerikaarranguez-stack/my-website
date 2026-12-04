@@ -124,6 +124,7 @@ function ActiveTabList({ items }: { items: NavItem[] }) {
 }
 
 function TabList({ items, pathname }: { items: NavItem[]; pathname: string | null }) {
+  const compact = items.length > 6;
   return (
     <ul className="flex items-center justify-between gap-0.5">
       {items.map((item) => {
@@ -137,7 +138,13 @@ function TabList({ items, pathname }: { items: NavItem[]; pathname: string | nul
               aria-label={item.label}
               className={cn(
                 "relative flex h-12 items-center justify-center gap-2 rounded-full text-sm font-semibold transition-colors focus-visible:ring-3 focus-visible:ring-sidebar-ring/60 focus-visible:outline-none",
-                active ? "px-3.5 text-sidebar-primary-foreground" : "w-11 text-sidebar-foreground/80 hover:text-sidebar-foreground",
+                active
+                  ? cn(
+                      "text-sidebar-primary-foreground",
+                      // The page name only shows when it fits: never with 7+ items, and not on very small phones.
+                      compact ? "w-11 max-[379px]:w-10" : "px-3.5 max-[379px]:w-11 max-[379px]:px-0",
+                    )
+                  : cn("w-11 text-sidebar-foreground/80 hover:text-sidebar-foreground", compact && "max-[379px]:w-10"),
               )}
             >
               {active && (
@@ -149,7 +156,11 @@ function TabList({ items, pathname }: { items: NavItem[]; pathname: string | nul
                 />
               )}
               <IconComponent weight={active ? "fill" : "regular"} className="relative size-[1.375rem] shrink-0" aria-hidden />
-              {active && <span className="relative truncate text-[0.8125rem]">{item.short ?? item.label}</span>}
+              {active && (
+                <span className={cn("relative truncate text-[0.8125rem]", compact ? "sr-only" : "max-[379px]:sr-only")}>
+                  {item.short ?? item.label}
+                </span>
+              )}
             </Link>
           </li>
         );

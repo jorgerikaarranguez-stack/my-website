@@ -14,6 +14,7 @@ import { DashboardGreeting } from "@/components/shared/dashboard-greeting";
 import { QuickActions } from "@/components/shared/quick-actions";
 import { StatCard, StatGroup } from "@/components/shared/stat-card";
 import { getCurrentUser } from "@/lib/auth";
+import { avatarUrl } from "@/lib/photos";
 import { getAdminOverview } from "@/server/queries/admin";
 
 export const metadata: Metadata = { title: "Admin" };
@@ -25,6 +26,7 @@ export default async function AdminOverviewPage() {
     <div className="space-y-8">
       <DashboardGreeting
         name={user?.fullName ?? "Admin"}
+        avatarUrl={avatarUrl(user?.avatarPath)}
         title="Platform overview"
         description="Everything happening on Abodee at a glance."
       />

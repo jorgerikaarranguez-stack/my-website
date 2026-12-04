@@ -32,7 +32,7 @@ export default async function AdminPropertiesPage({ searchParams }: PageProps<"/
 
   return (
     <div>
-      <PageHeader title="Properties" description="Every property on the platform, from every landlord." />
+      <PageHeader icon={BuildingsIcon} title="Properties" description="Every property on the platform, from every landlord." />
       <FilterBar
         action="/admin/properties"
         q={q}

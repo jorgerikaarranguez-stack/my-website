@@ -108,7 +108,9 @@ export async function getLandlords(filters: { q?: string; status?: string } = {}
   const { supabase } = await ctx();
   let query = supabase
     .from("profiles")
-    .select("id, full_name, email, phone, status, created_at, properties!properties_landlord_id_fkey ( id, status, archived_at )")
+    .select(
+      "id, full_name, email, phone, avatar_path, status, created_at, properties!properties_landlord_id_fkey ( id, status, archived_at )",
+    )
     .eq("role", "landlord")
     .order("created_at", { ascending: false });
   if (filters.status) query = query.eq("status", filters.status);

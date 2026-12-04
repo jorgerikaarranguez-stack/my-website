@@ -3,6 +3,7 @@ import {
   ArrowSquareOutIcon,
   EnvelopeSimpleIcon,
   FlagIcon,
+  HouseLineIcon,
   PhoneIcon,
   UserIcon,
   WarningCircleIcon,
@@ -37,7 +38,7 @@ export default async function AdminPropertyPage({ params }: PageProps<"/admin/pr
         <Link href="/admin/properties" className="mb-4 inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground">
           <ArrowLeftIcon /> All properties
         </Link>
-        <PageHeader
+        <PageHeader icon={HouseLineIcon}
           title={p.name}
           eyebrow={
             <div className="flex flex-wrap items-center gap-2">

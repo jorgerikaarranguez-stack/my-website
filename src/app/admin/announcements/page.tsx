@@ -27,7 +27,7 @@ export default async function AnnouncementsPage() {
 
   return (
     <div>
-      <PageHeader title="Announcements" description="Notices shown on landlords' dashboards." actions={newButton} />
+      <PageHeader icon={MegaphoneIcon} title="Announcements" description="Notices shown on landlords' dashboards." actions={newButton} />
       {!announcements.length ? (
         <EmptyState icon={MegaphoneIcon} title="No announcements yet" description="Share platform news, guidelines, or maintenance notices with landlords." action={newButton} />
       ) : (

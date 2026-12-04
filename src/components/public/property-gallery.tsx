@@ -80,7 +80,7 @@ export function PropertyGallery({ photos: allPhotos, name }: { photos: Photo[]; 
           <button
             type="button"
             onClick={(e) => show(0, e)}
-            className="absolute right-3 bottom-3 flex h-10 items-center gap-2 rounded-full border border-white/40 bg-sidebar/75 px-3.5 text-sm font-semibold text-white transition-colors hover:bg-sidebar/90 focus-visible:ring-3 focus-visible:ring-white/70 focus-visible:outline-none supports-[backdrop-filter]:bg-sidebar/55 supports-[backdrop-filter]:backdrop-blur-md"
+            className="absolute right-3 bottom-3 flex h-10 items-center gap-2 rounded-full border border-white/35 bg-black/55 px-3.5 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.2)] transition-colors hover:bg-black/65 focus-visible:ring-3 focus-visible:ring-white/70 focus-visible:outline-none supports-[backdrop-filter]:bg-black/35 supports-[backdrop-filter]:backdrop-blur-xl supports-[backdrop-filter]:backdrop-saturate-150"
           >
             <ImagesIcon className="size-[1.125rem]" aria-hidden /> All {photos.length} photos
           </button>

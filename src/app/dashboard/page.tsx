@@ -19,6 +19,7 @@ import { StatCard, StatGroup } from "@/components/shared/stat-card";
 import { PropertySummaryCard } from "@/components/dashboard/property-summary-card";
 import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/format";
+import { avatarUrl } from "@/lib/photos";
 import { getLandlordOverview } from "@/server/queries/landlord";
 
 export const metadata: Metadata = { title: "Dashboard" };
@@ -30,6 +31,7 @@ export default async function LandlordDashboardPage() {
     <div className="space-y-10">
       <DashboardGreeting
         name={user.fullName}
+        avatarUrl={avatarUrl(user.avatarPath)}
         title="Your boarding houses"
         description="Rooms, vacancies and new inquiries for each property."
         actions={

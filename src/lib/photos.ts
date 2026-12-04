@@ -17,3 +17,10 @@ export function photoUrl(path: string): string {
 export function isIllustration(path: string): boolean {
   return path.endsWith(".svg");
 }
+
+export const AVATAR_BUCKET = "avatars";
+
+/** Public URL of a profile picture ({userId}/{uuid}.ext in the avatars bucket), or null. */
+export function avatarUrl(path: string | null | undefined): string | null {
+  return path ? `${env.supabaseUrl}/storage/v1/object/public/${AVATAR_BUCKET}/${path}` : null;
+}

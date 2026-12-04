@@ -227,6 +227,7 @@ export type Database = {
           email: string
           full_name: string
           phone: string | null
+          avatar_path: string | null
           role: string
           status: string
           created_at: string
@@ -237,6 +238,7 @@ export type Database = {
           email: string
           full_name: string
           phone?: string | null
+          avatar_path?: string | null
           role?: string
           status?: string
           created_at?: string
@@ -247,6 +249,7 @@ export type Database = {
           email?: string
           full_name?: string
           phone?: string | null
+          avatar_path?: string | null
           role?: string
           status?: string
           created_at?: string
