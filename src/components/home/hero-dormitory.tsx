@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { ChatCircleTextIcon, HouseLineIcon, MoneyIcon, type Icon } from "@phosphor-icons/react";
 import { useEffect } from "react";
 
 /** Wall-lamp positions in the render, as % of the image (4 per floor). */
@@ -20,16 +21,29 @@ const EASE = [0.22, 1, 0.36, 1] as const;
  * Motion (all one-time or pointer/scroll driven, nothing loops; off for
  * reduced motion): it rises into place while its shadow spreads, the wall
  * lamps switch on one by one, it follows a mouse pointer slightly, and drifts
- * up a little as the page scrolls. No CSS blur filters (Safari draws them as
+ * up a little as the page scrolls. A warm sun rises behind it, two clouds
+ * drift once, and up to three fact cards (real numbers) pop in around it. No CSS blur filters (Safari draws them as
  * pale boxes); the shadow and glow are plain gradients.
  */
-export function HeroDormitory() {
+type HeroFact = { icon: "price" | "count" | "chat"; title: string; text: string };
+
+const FACT_ICONS: Record<HeroFact["icon"], Icon> = { price: MoneyIcon, count: HouseLineIcon, chat: ChatCircleTextIcon };
+
+/** Where each floating card sits around the building (computers only). */
+const FACT_SPOTS = ["left-[9%] top-[30%]", "right-[9%] top-[10%]", "right-[11%] bottom-[24%]"] as const;
+
+export function HeroDormitory({ facts = [] }: { facts?: HeroFact[] }) {
   const reduce = useReducedMotion();
   const px = useMotionValue(0);
   const py = useMotionValue(0);
   const sx = useSpring(px, { stiffness: 60, damping: 18 });
   const sy = useSpring(py, { stiffness: 60, damping: 18 });
   const shadowX = useTransform(sx, (v) => v * -0.5);
+  // Floating cards sit "in front", so they move more than the building (depth).
+  const cardX = useTransform(sx, (v) => v * 1.8);
+  const cardY = useTransform(sy, (v) => v * 1.8);
+  // The sun and clouds sit "behind", so they move less.
+  const backX = useTransform(sx, (v) => v * 0.4);
   const { scrollY } = useScroll();
   const drift = useTransform(scrollY, [0, 700], [0, -36]);
 
@@ -50,6 +64,27 @@ export function HeroDormitory() {
         aria-hidden
         className="absolute inset-x-[-10%] inset-y-[8%] rounded-[50%] bg-[radial-gradient(closest-side,rgb(230_233_216/0.9),transparent)]"
       />
+      {/* Sky behind the house: a warm sun that rises as the building lands, and two clouds that drift once. */}
+      <motion.div aria-hidden className="absolute inset-0" style={reduce ? undefined : { x: backX }}>
+        <motion.div
+          className="absolute top-[-30%] left-1/2 aspect-square w-[44%] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(255_214_140/0.9),rgb(255_222_170/0.55)_45%,rgb(255_236_205/0.2)_70%,transparent)]"
+          initial={{ opacity: 0, y: "30%" }}
+          animate={{ opacity: 1, y: "0%" }}
+          transition={{ duration: 1.6, delay: 0.35, ease: EASE }}
+        />
+        <motion.div
+          className="absolute top-[4%] left-[8%] h-[13%] w-[22%] rounded-full bg-[radial-gradient(closest-side,rgb(255_255_255/0.95),rgb(255_255_255/0.5)_60%,transparent)]"
+          initial={{ opacity: 0, x: "-40%" }}
+          animate={{ opacity: 1, x: "25%" }}
+          transition={{ opacity: { duration: 1, delay: 0.6 }, x: { duration: 9, delay: 0.6, ease: "easeOut" } }}
+        />
+        <motion.div
+          className="absolute top-[14%] right-[10%] h-[10%] w-[17%] rounded-full bg-[radial-gradient(closest-side,rgb(255_255_255/0.9),rgb(255_255_255/0.45)_60%,transparent)]"
+          initial={{ opacity: 0, x: "40%" }}
+          animate={{ opacity: 1, x: "-20%" }}
+          transition={{ opacity: { duration: 1, delay: 0.8 }, x: { duration: 9, delay: 0.8, ease: "easeOut" } }}
+        />
+      </motion.div>
       <motion.div
         aria-hidden
         className="absolute inset-x-[4%] -bottom-[7%] h-[22%] rounded-[50%] bg-[radial-gradient(closest-side,rgb(64_80_41/0.26),transparent)]"
@@ -95,6 +130,35 @@ export function HeroDormitory() {
           </div>
         </motion.div>
       </motion.div>
+
+      {/* Floating fact cards (real numbers from the database), in front of the building. */}
+      {facts.length > 0 && (
+        <motion.ul
+          className="pointer-events-none absolute inset-0 hidden lg:block"
+          style={reduce ? undefined : { x: cardX, y: cardY }}
+        >
+          {facts.slice(0, 3).map((fact, i) => {
+            const FactIcon = FACT_ICONS[fact.icon];
+            return (
+              <motion.li
+                key={fact.title}
+                className={`absolute ${FACT_SPOTS[i]} flex items-center gap-3 rounded-2xl border border-border/70 bg-card/95 py-2.5 pr-4 pl-2.5 text-left shadow-[0_18px_40px_-18px_rgb(30_36_24/0.45)]`}
+                initial={{ opacity: 0, y: 18, scale: 0.85 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.55, delay: 1.9 + i * 0.18, ease: EASE }}
+              >
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-olive-muted text-olive-strong">
+                  <FactIcon className="size-5" aria-hidden />
+                </span>
+                <span>
+                  <span className="block text-sm leading-tight font-bold whitespace-nowrap text-foreground">{fact.title}</span>
+                  <span className="block text-xs whitespace-nowrap text-muted-foreground">{fact.text}</span>
+                </span>
+              </motion.li>
+            );
+          })}
+        </motion.ul>
+      )}
     </div>
   );
 }

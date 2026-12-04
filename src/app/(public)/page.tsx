@@ -88,7 +88,17 @@ export default async function HomePage() {
               className="text-[11vw] leading-[0.98] font-extrabold tracking-[-0.05em] whitespace-nowrap text-[#2f3b1f] sm:text-[clamp(2.5rem,7.6vw,7.25rem)] sm:leading-[0.95]"
             />
             <div className="mt-[clamp(0.75rem,1.6vw,1.75rem)] w-full max-w-[82.5rem]">
-              <HeroDormitory />
+              <HeroDormitory
+                facts={[
+                  ...(stats.lowestPrice
+                    ? [{ icon: "price" as const, title: `From ${formatPeso(stats.lowestPrice)}`, text: "a month" }]
+                    : []),
+                  ...(stats.total > 0
+                    ? [{ icon: "count" as const, title: `${stats.total} ${stats.total === 1 ? "place" : "places"} listed`, text: `in ${siteConfig.city}` }]
+                    : []),
+                  { icon: "chat" as const, title: "Message landlords", text: "No account needed" },
+                ]}
+              />
             </div>
             <HeroRise delay={0.75} className="flex w-full flex-col items-center">
             <p className="mt-2 max-w-xl text-lg text-muted-foreground">
