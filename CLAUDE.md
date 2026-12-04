@@ -42,6 +42,8 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 
 - [x] **Deeper olive (owner asked "a little bit deep dark")** — primary/ring/olive-strong `#405029`, olive `#536437`, sidebar `#3B4828` (accent `#48562F`, border `#4C5A34`), banner gradient `#536437 → #405029 → #263020`, favicon `#405029`. (Owner also floated `#8D9059`; white text on it is only 3.35:1, so it was not used for text-bearing colours.)
 
+- [x] **3D dormitory hero (owner approved)** — homepage cover is now `public/images/hero-dormitory.webp` (1974×744, 95 KB, transparent), a 2-storey Philippine boarding house built and rendered in Blender/Cycles (scratchpad scripts, not in repo). `HeroDormitory` (`src/components/home/hero-dormitory.tsx`): image shifted `-translate-x-[2.609%]` so the roof peak sits under the centred headline (the roof reaches further right over the stairs) — do NOT re-render to fix alignment; soft olive ground shadow + glow; one-time 1.2s rise on load (no loop). Layout: headline "Find your room in / Mati City" (two lines, `text-[11vw]` on phones), building, description, solid search, white room-type chips, stats line. Old photo hero, `HeroPhoto`, `FadeIn` and the `[data-fade-in]` CSS removed; header is no longer over a photo (the `over-photo:` styles stay but are unused). axe 0 / no sideways scroll on 35 page×width runs.
+
 ## Useful commands
 
 ```bash

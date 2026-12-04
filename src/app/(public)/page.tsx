@@ -2,12 +2,11 @@ import { CameraIcon, HouseLineIcon } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
 import Link from "next/link";
 
-import { HeroPhoto } from "@/components/home/hero-photo";
+import { HeroDormitory } from "@/components/home/hero-dormitory";
 import { WordHighlight } from "@/components/home/word-highlight";
 import { HeroSearch } from "@/components/public/hero-search";
 import { PropertyCard } from "@/components/public/property-card";
 import { EmptyState } from "@/components/shared/empty-state";
-import { FadeIn } from "@/components/shared/fade-in";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/constants";
@@ -86,29 +85,27 @@ export default async function HomePage() {
     <main>
       {/* Hero: full-width photo. The header floats on top of it as glass (see SiteHeader). */}
       <section
-        data-photo-hero
         aria-labelledby="hero-title"
-        className="relative -mt-16 flex min-h-[640px] items-center overflow-hidden bg-sidebar text-white sm:min-h-[700px] lg:min-h-[min(92svh,860px)]"
+        className="relative overflow-hidden bg-[radial-gradient(ellipse_75%_55%_at_50%_58%,#faf8f3_0%,transparent_72%)]"
       >
-        <HeroPhoto src="/images/hero-boarding-house.jpg" alt="A two-storey boarding house with a front gate and trees" />
-        {/* Scrims keep white text readable on any part of the photo. */}
-        <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/55 to-transparent" />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/40 to-black/25" />
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(0_0_0/0.38),transparent_70%)]" />
-
-        <div className="relative mx-auto w-full max-w-6xl px-4 pt-32 pb-16 sm:px-6 lg:pb-20">
-          <FadeIn className="mx-auto flex max-w-4xl flex-col items-center space-y-6 text-center">
+        <div className="relative mx-auto w-full max-w-[82rem] px-4 pt-7 pb-16 sm:px-6 lg:pb-20">
+          <div className="flex flex-col items-center text-center">
             <h1
               id="hero-title"
-              className="max-w-[14ch] text-[2.75rem] leading-[0.98] font-extrabold tracking-[-0.045em] text-balance sm:text-7xl lg:text-[6rem]"
+              className="text-[11vw] leading-[0.98] font-extrabold tracking-[-0.05em] whitespace-nowrap text-[#2f3b1f] sm:text-[clamp(2.5rem,7.6vw,7.25rem)] sm:leading-[0.95]"
             >
-              Find your room in Mati City
+              Find your room in
+              <br />
+              Mati City
             </h1>
-            <p className="max-w-xl text-lg text-white/90">
+            <div className="mt-[clamp(0.75rem,1.6vw,1.75rem)] w-full max-w-[82.5rem]">
+              <HeroDormitory />
+            </div>
+            <p className="mt-2 max-w-xl text-lg text-muted-foreground">
               Boarding houses and bedspaces around Mati City. Compare prices and open slots, then message the landlord directly. No account needed.
             </p>
-            <div className="w-full max-w-3xl space-y-4">
-              <HeroSearch barangays={barangays} variant="glass" />
+            <div className="mt-6 w-full max-w-3xl space-y-4">
+              <HeroSearch barangays={barangays} />
               {roomTypes.length > 0 && (
                 <nav aria-label="Browse by room type">
                   <ul className="flex flex-wrap justify-center gap-2">
@@ -116,7 +113,7 @@ export default async function HomePage() {
                       <li key={type.id}>
                         <Link
                           href={`/properties?type=${type.id}`}
-                          className="flex h-10 items-center rounded-full border border-white/40 bg-black/45 px-4 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25)] transition-colors hover:bg-black/55 focus-visible:ring-3 focus-visible:ring-white/70 focus-visible:outline-none supports-[backdrop-filter]:bg-white/15 supports-[backdrop-filter]:backdrop-blur-xl supports-[backdrop-filter]:backdrop-saturate-150 supports-[backdrop-filter]:hover:bg-white/25"
+                          className="flex h-10 items-center rounded-full border border-border bg-card px-4 text-sm font-semibold shadow-[0_1px_2px_rgb(0_0_0/0.05)] transition-colors hover:border-foreground/30 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
                         >
                           {type.label}
                         </Link>
@@ -127,19 +124,18 @@ export default async function HomePage() {
               )}
             </div>
             {stats.total > 0 && (
-              <p className="text-white/90">
+              <p className="mt-6 text-muted-foreground">
                 {stats.total} {stats.total === 1 ? "place is" : "places are"} listed right now
                 {stats.lowestPrice ? `, with rooms from ${formatPeso(stats.lowestPrice)} a month.` : "."}{" "}
                 <Link
                   href="/properties"
-                  className="font-semibold whitespace-nowrap text-white underline decoration-white/50 underline-offset-4 transition-[text-decoration-color] hover:decoration-white"
+                  className="font-semibold whitespace-nowrap text-primary underline decoration-primary/40 underline-offset-4 transition-[text-decoration-color] hover:decoration-primary"
                 >
                   See every listing
                 </Link>
               </p>
             )}
-          </FadeIn>
-
+          </div>
         </div>
       </section>
 
