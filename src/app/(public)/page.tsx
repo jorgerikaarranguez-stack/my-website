@@ -1,5 +1,4 @@
-import { CameraIcon, HouseLineIcon } from "@phosphor-icons/react/ssr";
-import Image from "next/image";
+import { BedIcon, ChatCircleTextIcon, HouseLineIcon, MapPinIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 
 import { HeroDormitory } from "@/components/home/hero-dormitory";
@@ -19,29 +18,22 @@ import {
   type ListingCard,
 } from "@/server/queries/listings";
 
-/**
- * "Why Abodee" points. Each has a photo slot: put the photo in public/images
- * and set `photo` to its file name. Until then a clearly marked placeholder
- * shows what kind of photo belongs there.
- */
-const reasons: { title: string; text: string; photo: string | null; photoSubject: string }[] = [
+/** "Why Abodee" points, each with an icon. */
+const reasons: { title: string; text: string; icon: typeof BedIcon }[] = [
   {
     title: "Real prices, open slots",
     text: "Every listing shows its rooms, the monthly price per head or per room, and how many slots are still open.",
-    photo: null,
-    photoSubject: "A simple, clean bedspace or shared room",
+    icon: BedIcon,
   },
   {
     title: "Talk to the landlord directly",
     text: "Send a message from the listing without making an account. The landlord replies using the contact you leave.",
-    photo: null,
-    photoSubject: "A landlord at the front gate or common area",
+    icon: ChatCircleTextIcon,
   },
   {
     title: "Close to school and work",
     text: "Search by barangay or street to find a place near your campus, office, or the town center of Mati.",
-    photo: null,
-    photoSubject: "A street or neighborhood in Mati City",
+    icon: MapPinIcon,
   },
 ];
 
@@ -83,7 +75,7 @@ export default async function HomePage() {
 
   return (
     <main>
-      {/* Hero: full-width photo. The header floats on top of it as glass (see SiteHeader). */}
+      {/* Hero: headline, the 3D dormitory render, then search (see HeroDormitory). */}
       <section
         aria-labelledby="hero-title"
         className="relative overflow-hidden bg-[radial-gradient(ellipse_75%_55%_at_50%_58%,#faf8f3_0%,transparent_72%)]"
@@ -157,26 +149,14 @@ export default async function HomePage() {
           className="mt-4 max-w-4xl text-[1.75rem] leading-[1.25] font-semibold tracking-[-0.02em] text-balance sm:text-[2.5rem]"
           text={`Every boarding house here shows its rooms, its monthly price and its open slots, so you can compare places around ${siteConfig.city} and message the landlord yourself.`}
         />
-        <ul className="mt-14 grid gap-8 md:grid-cols-3">
+        <ul className="mt-12 grid gap-5 md:grid-cols-3">
           {reasons.map((reason) => (
-            <li key={reason.title} className="space-y-4">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-muted">
-                {reason.photo ? (
-                  <Image
-                    src={`/images/${reason.photo}`}
-                    alt=""
-                    fill
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                    className="object-cover"
-                  />
-                ) : (
-                  <PhotoPlaceholder subject={reason.photoSubject} />
-                )}
-              </div>
-              <div className="space-y-1.5">
-                <h3 className="text-lg font-semibold">{reason.title}</h3>
-                <p className="text-muted-foreground">{reason.text}</p>
-              </div>
+            <li key={reason.title} className="surface p-6">
+              <span className="flex size-12 items-center justify-center rounded-full bg-olive-muted text-olive-strong">
+                <reason.icon className="size-6" aria-hidden />
+              </span>
+              <h3 className="mt-5 text-lg font-semibold">{reason.title}</h3>
+              <p className="mt-1.5 text-muted-foreground">{reason.text}</p>
             </li>
           ))}
         </ul>
@@ -292,16 +272,5 @@ function ListingSection({
         </div>
       </div>
     </section>
-  );
-}
-
-/** Marked stand-in until a real photo is added to public/images. */
-function PhotoPlaceholder({ subject }: { subject: string }) {
-  return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-3xl border border-dashed border-input/60 bg-background p-6 text-center text-muted-foreground">
-      <CameraIcon className="size-8 text-primary" aria-hidden />
-      <p className="text-sm font-semibold">Photo placeholder</p>
-      <p className="text-xs">{subject}</p>
-    </div>
   );
 }
