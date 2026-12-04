@@ -1,6 +1,6 @@
 "use client";
 
-import { CaretLeftIcon, CaretRightIcon, ImagesIcon } from "@phosphor-icons/react";
+import { ImagesIcon } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 
 import { PropertyImage } from "@/components/public/property-image";
@@ -12,8 +12,8 @@ type Photo = { id: string; storage_path: string };
 
 /**
  * Photo-first gallery: one large photo with up to four beside it, and a
- * viewer: a swipe carousel (arrows on the photo, arrow keys, dots below with
- * the current one filled). Every photo fills the same frame.
+ * viewer: a swipe carousel (swipe, arrow keys, dots below with the current
+ * one filled; no arrow buttons, at the owner's request). Every photo fills the same frame.
  */
 export function PropertyGallery({ photos: allPhotos, name }: { photos: Photo[]; name: string }) {
   const [open, setOpen] = useState(false);
@@ -143,8 +143,7 @@ function PhotoButton({
 
 /**
  * Swipeable photo strip (native scroll snapping, so phones swipe naturally).
- * Each photo fills the same frame; arrows sit on the photo's sides and the
- * dot of the photo on screen is filled.
+ * Each photo fills the same frame and the dot of the photo on screen is filled.
  */
 function PhotoCarousel({
   photos,
@@ -208,12 +207,6 @@ function PhotoCarousel({
             </div>
           ))}
         </div>
-        {many && (
-          <>
-            <CarouselArrow side="left" onClick={() => goTo(index - 1)} />
-            <CarouselArrow side="right" onClick={() => goTo(index + 1)} />
-          </>
-        )}
       </div>
       {many && (
         <ul className="flex flex-wrap justify-center gap-0.5" aria-label="Choose a photo">
@@ -238,22 +231,5 @@ function PhotoCarousel({
         </ul>
       )}
     </div>
-  );
-}
-
-function CarouselArrow({ side, onClick }: { side: "left" | "right"; onClick: () => void }) {
-  const Icon = side === "left" ? CaretLeftIcon : CaretRightIcon;
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={side === "left" ? "Previous photo" : "Next photo"}
-      className={cn(
-        "absolute top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-foreground shadow-[0_2px_10px_rgb(0_0_0/0.18)] transition-colors hover:bg-white focus-visible:ring-3 focus-visible:ring-white/80 focus-visible:outline-none",
-        side === "left" ? "left-3" : "right-3",
-      )}
-    >
-      <Icon className="size-5" weight="bold" aria-hidden />
-    </button>
   );
 }
