@@ -50,6 +50,8 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 
 - [x] **Review pass** — phone `MobileTabBar` fixed for 7 admin items and <380px phones (page name only when it fits, else highlighted icon; `w-10` buttons under 380px when compact). "Why Abodee" photo placeholders removed (owner): three `surface` cards with olive icon circles (bed, chat, map pin).
 
+- [x] **Hero motion (owner: "too plain", then disliked sun/clouds/fact cards → removed)** — `HeroHeadline` lines slide up on load; building rises once (`HeroDormitory`); on scroll (page `scrollY`, springed) "day to dusk" (owner chose option B after the zoom felt awkward): the house stays put, a warm golden glow behind it fades in over 0–420px and the 8 wall-lamp glows (`LAMPS` % positions) switch on one by one (off when scrolling back); mouse follow on fine pointers. Content under the house fades up (`HeroRise`); listings panel + cards, Why cards and FAQ use `ScrollReveal` (once, `whileInView`). No CSS blur filters (fixed Safari pale box under the base). Images: `hero-dormitory-1x.webp` (1972×742, 127 KB) and `-2x.webp` (3944×1484, 284 KB) via `srcSet`, a double-resolution re-render of the same approved scene (roof offset 2.61%, unchanged).
+
 ## Useful commands
 
 ```bash
