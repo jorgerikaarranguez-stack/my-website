@@ -83,14 +83,21 @@ export default async function HomePage() {
       >
         <div className="relative mx-auto w-full max-w-[82rem] px-4 pt-7 pb-16 sm:px-6 lg:pb-20">
           <div className="flex flex-col items-center text-center">
-            <HeroHeadline
-              lines={["Find your room in", "Mati City"]}
-              className="text-[11vw] leading-[0.98] font-extrabold tracking-[-0.05em] whitespace-nowrap text-[#2f3b1f] sm:text-[clamp(2.5rem,7.6vw,7.25rem)] sm:leading-[0.95]"
-            />
+            {/* Headline centred on the screen (owner's choice); z-10 keeps it above the dormitory's glow. */}
+            <div className="w-full max-w-[82.5rem]">
+              <div className="relative z-10 left-1/2 w-[96%] -translate-x-1/2 xl:w-[min(112%,90rem)]">
+                <div className="flex justify-center">
+                  <HeroHeadline
+                    lines={["Find your room in", "Mati City"]}
+                    className="text-[11vw] leading-[0.98] font-extrabold tracking-[-0.05em] whitespace-nowrap text-[#2f3b1f] sm:text-[clamp(2.5rem,7.6vw,7.25rem)] sm:leading-[0.95]"
+                  />
+                </div>
+              </div>
+            </div>
             <div className="mt-[clamp(0.75rem,1.6vw,1.75rem)] w-full max-w-[82.5rem]">
               <HeroDormitory />
             </div>
-            <HeroRise delay={0.75} className="flex w-full flex-col items-center">
+            <HeroRise delay={0.75} className="relative z-10 flex w-full flex-col items-center">
             <p className="mt-2 max-w-xl text-lg text-muted-foreground">
               Boarding houses and bedspaces around Mati City. Compare prices and open slots, then message the landlord directly. No account needed.
             </p>

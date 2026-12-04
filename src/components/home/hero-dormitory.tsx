@@ -13,15 +13,15 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
  * Homepage cover: the 3D dormitory render (Blender), served as 1x and 2x WebP.
- * Computers: wider than the column and shifted left by 2.609% so the roof's
- * peak sits under the centred headline (the roof reaches further right over
- * the outside stairs). Phones and tablets (under 1280px): the whole model at 96% width,
- * centred by the building, so both corners of the base show equally.
+ * Centred by the building on every screen (owner's choice), so both corners
+ * of the platform show equally; the roof's peak sits slightly right of centre
+ * because the roof reaches further right over the outside stairs. Phones and
+ * tablets (under 1280px): 96% wide; computers: up to 112% of the column.
  *
  * Motion: it rises into place once on load. As the page scrolls ("day to
- * dusk", owner's choice) the house stays put, a warm evening glow fades in
- * behind it and its wall lamps switch on one by one (both reverse when
- * scrolling back up); with a mouse it follows the pointer a little. Nothing loops; all of it is off for reduced motion. No CSS blur
+ * dusk", owner's choice) the house stays put, the soft warm glow behind it
+ * (already there on load) deepens to amber and its wall lamps switch on one by one (both reverse when
+ * scrolling back up); with a mouse it follows the pointer a little. Nothing loops; for reduced motion only the resting glow shows. No CSS blur
  * filters (Safari draws them as pale boxes): shadow and glow are gradients.
  */
 export function HeroDormitory() {
@@ -34,7 +34,9 @@ export function HeroDormitory() {
 
   const { scrollY } = useScroll();
   const smooth = useSpring(scrollY, { stiffness: 120, damping: 24 });
-  // Day to dusk: a warm evening glow fades in behind the house as the page scrolls.
+  // Day to dusk: a soft warm glow is already behind the house on load; as the page
+  // scrolls it grows stronger and a deeper amber layer fades in, so the glow darkens.
+  const glow = useTransform(smooth, [0, 420], [0.45, 1]);
   const dusk = useTransform(smooth, [0, 420], [0, 1]);
 
   useEffect(() => {
@@ -57,6 +59,11 @@ export function HeroDormitory() {
       <motion.div
         aria-hidden
         className="absolute inset-x-[-30%] -inset-y-[55%] rounded-[50%] bg-[radial-gradient(closest-side,rgb(250_178_100/0.75),rgb(252_200_140/0.5)_40%,rgb(255_225_185/0.22)_70%,transparent)]"
+        style={{ opacity: reduce ? 0.45 : glow }}
+      />
+      <motion.div
+        aria-hidden
+        className="absolute inset-x-[-20%] -inset-y-[35%] rounded-[50%] bg-[radial-gradient(closest-side,rgb(214_118_44/0.55),rgb(226_146_70/0.32)_45%,rgb(236_170_100/0.12)_72%,transparent)]"
         style={{ opacity: reduce ? 0 : dusk }}
       />
       <motion.div
@@ -75,7 +82,7 @@ export function HeroDormitory() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1.1, delay: 0.25, ease: EASE }}
         >
-          <div className="relative xl:-translate-x-[2.609%]">
+          <div className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized 1x/2x WebP, sharper than re-encoding */}
             <img
               src="/images/hero-dormitory-1x.webp"
