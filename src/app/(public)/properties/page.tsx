@@ -62,7 +62,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/properties"
         <ListingsToolbar total={result.total} lookups={lookups} filters={filters} activeFilterCount={active} />
 
         {result.listings.length ? (
-          <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {result.listings.map((listing, i) => (
               <li key={listing.id}>
                 <PropertyCard listing={listing} priority={i < 3} />
@@ -96,7 +96,7 @@ function ResultsSkeleton() {
       <Skeleton className="hidden h-[32rem] lg:block" />
       <div className="space-y-6">
         <Skeleton className="h-11 w-full" />
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: 6 }, (_, i) => (
             <Skeleton key={i} className="aspect-[4/5]" />
           ))}

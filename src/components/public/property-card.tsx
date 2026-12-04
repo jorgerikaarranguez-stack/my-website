@@ -48,7 +48,7 @@ export function PropertyCard({ listing, priority }: { listing: ListingCard; prio
         </p>
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 px-3 pt-4 pb-3">
+      <div className="@container flex flex-1 flex-col gap-3 px-3 pt-4 pb-3">
         <div className="space-y-1">
           <h3 className="text-lg leading-snug font-semibold">
             {/* The link covers the whole card for an easy tap target. */}
@@ -65,19 +65,21 @@ export function PropertyCard({ listing, priority }: { listing: ListingCard; prio
           </p>
         </div>
 
-        <ul className="mt-auto flex flex-wrap gap-2 text-sm">
+        {/* At the bottom of every card: two even chips side by side when the card is wide
+            enough, otherwise stacked. Cards in one grid share a width, so they always match. */}
+        <ul className="mt-auto grid grid-cols-1 justify-items-start gap-2 text-[0.875rem] @[14.5rem]:grid-cols-2 @[14.5rem]:justify-items-stretch">
           <li
             className={cn(
-              "flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium",
+              "flex min-w-0 items-center justify-center gap-1.5 rounded-full px-2 py-1.5 font-medium whitespace-nowrap",
               full ? "bg-muted text-muted-foreground" : "bg-success-muted text-success",
             )}
           >
-            <BedIcon className="size-[1.125rem]" aria-hidden />
+            <BedIcon className="size-[1.125rem] shrink-0" aria-hidden />
             {slotsLabel(listing.available_slots)}
           </li>
           {!!listing.available_rooms && (
-            <li className="flex items-center gap-1.5 rounded-full bg-muted px-3 py-1.5 font-medium">
-              <DoorOpenIcon className="size-[1.125rem] text-olive-strong" aria-hidden />
+            <li className="flex min-w-0 items-center justify-center gap-1.5 rounded-full bg-muted px-2 py-1.5 font-medium whitespace-nowrap">
+              <DoorOpenIcon className="size-[1.125rem] shrink-0 text-olive-strong" aria-hidden />
               {listing.available_rooms} {listing.available_rooms === 1 ? "room" : "rooms"} free
             </li>
           )}
