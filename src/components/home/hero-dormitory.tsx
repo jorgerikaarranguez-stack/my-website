@@ -13,10 +13,10 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
  * Homepage cover: the 3D dormitory render (Blender), served as 1x and 2x WebP.
- * Computers: wider than the column and shifted left by 2.609% so the roof's
- * peak sits under the centred headline (the roof reaches further right over
- * the outside stairs). Phones and tablets (under 1280px): the whole model at 96% width,
- * centred by the building, so both corners of the base show equally.
+ * Centred by the building on every screen (owner's choice), so both corners
+ * of the platform show equally; the roof's peak sits slightly right of centre
+ * because the roof reaches further right over the outside stairs. Phones and
+ * tablets (under 1280px): 96% wide; computers: up to 112% of the column.
  *
  * Motion: it rises into place once on load. As the page scrolls ("day to
  * dusk", owner's choice) the house stays put, a warm evening glow fades in
@@ -75,7 +75,7 @@ export function HeroDormitory() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1.1, delay: 0.25, ease: EASE }}
         >
-          <div className="relative xl:-translate-x-[2.609%]">
+          <div className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized 1x/2x WebP, sharper than re-encoding */}
             <img
               src="/images/hero-dormitory-1x.webp"

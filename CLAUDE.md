@@ -52,6 +52,8 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 
 - [x] **Hero motion (owner: "too plain", then disliked sun/clouds/fact cards → removed)** — `HeroHeadline` lines slide up on load; building rises once (`HeroDormitory`); on scroll (page `scrollY`, springed) "day to dusk" (owner chose option B after the zoom felt awkward): the house stays put, a warm golden glow behind it fades in over 0–420px and the 8 wall-lamp glows (`LAMPS` % positions) switch on one by one (off when scrolling back); mouse follow on fine pointers. Content under the house fades up (`HeroRise`); listings panel + cards, Why cards and FAQ use `ScrollReveal` (once, `whileInView`). No CSS blur filters (fixed Safari pale box under the base). Images: `hero-dormitory-1x.webp` (1972×742, 127 KB) and `-2x.webp` (3944×1484, 284 KB) via `srcSet`, a double-resolution re-render of the same approved scene (roof offset 2.61%, unchanged).
 
+- [x] **Hero centring (owner)** — the dormitory is centred by the building on every screen (platform margins equal; image `w-[96%]`, `xl:w-[min(112%,90rem)]`); the old `-translate-x-[2.609%]` image shift was removed. Instead the **headline** moves: it sits in a box the same width as the image and is shifted `left-[2.612%]` so its centre is over the roof's peak (the roof runs on over the stairs) on phones, tablets and desktops. Measured on 13 sizes (320–1440): text centre = roof peak (0px), image margins equal, no sideways scroll.
+
 ## Useful commands
 
 ```bash
