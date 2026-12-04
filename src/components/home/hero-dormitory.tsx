@@ -72,10 +72,10 @@ export function HeroDormitory() {
             {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized 1x/2x WebP, sharper than re-encoding */}
             <img
               src="/images/hero-dormitory-1x.webp"
-              srcSet="/images/hero-dormitory-1x.webp 1987w, /images/hero-dormitory-2x.webp 3974w"
+              srcSet="/images/hero-dormitory-1x.webp 1972w, /images/hero-dormitory-2x.webp 3944w"
               sizes="(min-width: 1290px) 1440px, 112vw"
-              width={1987}
-              height={752}
+              width={1972}
+              height={742}
               alt="A two-storey boarding house with balconies, a front fence and a gate"
               fetchPriority="high"
               decoding="async"
