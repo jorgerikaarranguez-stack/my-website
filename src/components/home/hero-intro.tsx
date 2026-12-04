@@ -37,3 +37,32 @@ export function HeroRise({ children, delay = 0, className }: { children: React.R
     </motion.div>
   );
 }
+
+/**
+ * Fades and slides a block up the first time it scrolls into view (once).
+ * Reduced motion: shown in place (MotionProvider turns transforms off).
+ */
+export function ScrollReveal({
+  children,
+  delay = 0,
+  className,
+  as = "div",
+}: {
+  children: React.ReactNode;
+  delay?: number;
+  className?: string;
+  as?: "div" | "li";
+}) {
+  const Component = as === "li" ? motion.li : motion.div;
+  return (
+    <Component
+      className={className}
+      initial={{ opacity: 0, y: 36 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.7, delay, ease: EASE }}
+    >
+      {children}
+    </Component>
+  );
+}

@@ -2,7 +2,7 @@ import { BedIcon, ChatCircleTextIcon, HouseLineIcon, MapPinIcon } from "@phospho
 import Link from "next/link";
 
 import { HeroDormitory } from "@/components/home/hero-dormitory";
-import { HeroHeadline, HeroRise } from "@/components/home/hero-intro";
+import { HeroHeadline, HeroRise, ScrollReveal } from "@/components/home/hero-intro";
 import { WordHighlight } from "@/components/home/word-highlight";
 import { HeroSearch } from "@/components/public/hero-search";
 import { PropertyCard } from "@/components/public/property-card";
@@ -88,17 +88,7 @@ export default async function HomePage() {
               className="text-[11vw] leading-[0.98] font-extrabold tracking-[-0.05em] whitespace-nowrap text-[#2f3b1f] sm:text-[clamp(2.5rem,7.6vw,7.25rem)] sm:leading-[0.95]"
             />
             <div className="mt-[clamp(0.75rem,1.6vw,1.75rem)] w-full max-w-[82.5rem]">
-              <HeroDormitory
-                facts={[
-                  ...(stats.lowestPrice
-                    ? [{ icon: "price" as const, title: `From ${formatPeso(stats.lowestPrice)}`, text: "a month" }]
-                    : []),
-                  ...(stats.total > 0
-                    ? [{ icon: "count" as const, title: `${stats.total} ${stats.total === 1 ? "place" : "places"} listed`, text: `in ${siteConfig.city}` }]
-                    : []),
-                  { icon: "chat" as const, title: "Message landlords", text: "No account needed" },
-                ]}
-              />
+              <HeroDormitory />
             </div>
             <HeroRise delay={0.75} className="flex w-full flex-col items-center">
             <p className="mt-2 max-w-xl text-lg text-muted-foreground">
@@ -159,14 +149,14 @@ export default async function HomePage() {
           text={`Every boarding house here shows its rooms, its monthly price and its open slots, so you can compare places around ${siteConfig.city} and message the landlord yourself.`}
         />
         <ul className="mt-12 grid gap-5 md:grid-cols-3">
-          {reasons.map((reason) => (
-            <li key={reason.title} className="surface p-6">
+          {reasons.map((reason, i) => (
+            <ScrollReveal as="li" key={reason.title} delay={i * 0.12} className="surface p-6">
               <span className="flex size-12 items-center justify-center rounded-full bg-olive-muted text-olive-strong">
                 <reason.icon className="size-6" aria-hidden />
               </span>
               <h3 className="mt-5 text-lg font-semibold">{reason.title}</h3>
               <p className="mt-1.5 text-muted-foreground">{reason.text}</p>
-            </li>
+            </ScrollReveal>
           ))}
         </ul>
         </div>
@@ -175,7 +165,7 @@ export default async function HomePage() {
       {/* FAQ + landlord call to action */}
       <section id="faq" aria-labelledby="faq-title" className="scroll-mt-20">
         <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.5fr] lg:gap-16 lg:py-24">
-          <div className="space-y-8">
+          <ScrollReveal className="space-y-8">
             <div>
               <h2 id="faq-title" className="text-3xl font-semibold tracking-[-0.02em] sm:text-[2.5rem] sm:leading-tight">
                 Questions, answered
@@ -191,9 +181,10 @@ export default async function HomePage() {
                 <Link href="/register">List your property</Link>
               </Button>
             </div>
-          </div>
+          </ScrollReveal>
 
-          <Accordion type="single" collapsible className="gap-3 self-start">
+          <ScrollReveal delay={0.12} className="self-start">
+          <Accordion type="single" collapsible className="gap-3">
             {faqs.map((faq, i) => (
               <AccordionItem key={faq.q} value={`faq-${i}`} className="surface border-b-0! px-5 not-last:border-b-0">
                 <AccordionTrigger className="py-5 text-base font-semibold hover:no-underline **:data-[slot=accordion-trigger-icon]:size-5">
@@ -205,6 +196,7 @@ export default async function HomePage() {
               </AccordionItem>
             ))}
           </Accordion>
+          </ScrollReveal>
         </div>
       </section>
     </main>
@@ -256,14 +248,14 @@ function ListingSection({
   return (
     <section aria-labelledby={`${id}-title`}>
       <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
-        <div className="rounded-[2rem] border border-olive/20 bg-olive-muted/70 p-5 sm:p-8 lg:p-10">
+        <ScrollReveal className="rounded-[2rem] border border-olive/20 bg-olive-muted/70 p-5 sm:p-8 lg:p-10">
         <SectionHeading id={`${id}-title`} title={title} description={description} viewAll={listings.length > 0} />
         {listings.length ? (
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {listings.map((listing) => (
-              <li key={listing.id}>
+            {listings.map((listing, i) => (
+              <ScrollReveal as="li" key={listing.id} delay={0.15 + Math.min(i, 5) * 0.08}>
                 <PropertyCard listing={listing} />
-              </li>
+              </ScrollReveal>
             ))}
           </ul>
         ) : (
@@ -278,7 +270,7 @@ function ListingSection({
             }
           />
         )}
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );
