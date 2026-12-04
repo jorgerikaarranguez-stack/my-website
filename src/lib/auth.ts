@@ -19,6 +19,8 @@ export type CurrentUser = {
   email: string;
   fullName: string;
   phone: string | null;
+  /** Profile picture path in the avatars bucket, or null (initials are shown). */
+  avatarPath: string | null;
   role: UserRole;
   status: "active" | "suspended";
 };
@@ -43,7 +45,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("id, email, full_name, phone, role, status")
+    .select("id, email, full_name, phone, avatar_path, role, status")
     .eq("id", userId)
     .maybeSingle();
 
@@ -54,6 +56,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
     email: profile.email,
     fullName: profile.full_name,
     phone: profile.phone,
+    avatarPath: profile.avatar_path,
     role: profile.role as UserRole,
     status: profile.status as CurrentUser["status"],
   };

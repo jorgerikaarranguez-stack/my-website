@@ -8,6 +8,7 @@ import { LogoutButton } from "@/components/shared/logout-button";
 import { MobileTabBar, SidebarNav, type NavItem } from "@/components/shared/sidebar-nav";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getCurrentUser } from "@/lib/auth";
+import { avatarUrl } from "@/lib/photos";
 
 type AppShellProps = {
   areaLabel: string;
@@ -87,7 +88,7 @@ async function SidebarUser() {
   if (!user) return null;
   return (
     <div className="mb-2 flex items-center gap-3 rounded-3xl bg-sidebar-accent/70 p-2.5 pr-3">
-      <InitialsAvatar name={user.fullName} className="size-11" />
+      <InitialsAvatar name={user.fullName} src={avatarUrl(user.avatarPath)} className="size-11" />
       <div className="min-w-0">
         <p className="truncate text-sm font-semibold">{user.fullName}</p>
         <p className="truncate text-xs text-sidebar-foreground/75">{user.email}</p>

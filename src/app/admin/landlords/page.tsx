@@ -9,6 +9,7 @@ import { StatusBadge } from "@/components/shared/status-badge";
 import { InitialsAvatar } from "@/components/shared/initials-avatar";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatDate } from "@/lib/format";
+import { avatarUrl } from "@/lib/photos";
 import { getLandlords } from "@/server/queries/admin";
 
 export const metadata: Metadata = { title: "Landlords" };
@@ -54,7 +55,7 @@ export default async function LandlordsPage({ searchParams }: PageProps<"/admin/
                 <TableRow key={l.id}>
                   <TableCell className="whitespace-normal">
                     <div className="flex items-center gap-3">
-                      <InitialsAvatar name={l.full_name} className="size-10" />
+                      <InitialsAvatar name={l.full_name} src={avatarUrl(l.avatar_path)} className="size-10" />
                       <div className="min-w-0">
                         <Link href={`/admin/landlords/${l.id}`} className="font-semibold hover:underline">
                           {l.full_name}

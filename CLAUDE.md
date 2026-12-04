@@ -46,6 +46,8 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 
 - [x] **Cream dashboards + more solid banner** — dashboards (`AppShell`) and login/register (`(auth)/layout.tsx`) override `--background` to warm cream `#F5F0E6` locally (public pages stay greige `#EFEBE4`); `GlassBanner` gradient `#4B5C31 → #405029 → #33401F` with glows cut to /12 and /8 (owner: "less transparency"). Status dropdowns already done earlier (admin `FilterBar` pill, inquiry `StatusSelect` chip).
 
+- [x] **Profile pictures (admin + landlord)** — migration 8 (`20261204000008_profile_avatars.sql`, owner ran it 2026-12-04): `profiles.avatar_path` (must be `{own id}/{uuid}.jpg|png|webp`), `avatars` public bucket (2 MB, jpeg/png/webp), own-folder insert/select/delete policies; 6 tests in `supabase/tests/avatars.test.mjs` (52 total). App: `AvatarUploader` (shrinks to 512px/~200 KB in the browser, uploads to `avatars/{userId}/…`, `setAvatarAction` / `removeAvatarAction` in `src/server/actions/avatar.ts` delete the old file), `avatarUrl()` in `lib/photos.ts`, `CurrentUser.avatarPath`; picture shown in the sidebar, the greeting banners and the admin landlords list (`InitialsAvatar src`, plain `<img>` so `next.config` stays unchanged). New page `/admin/profile` (owner asked for admin profile) + "Profile" in the admin nav. End-to-end upload not run here (no test accounts after Step 9).
+
 ## Useful commands
 
 ```bash

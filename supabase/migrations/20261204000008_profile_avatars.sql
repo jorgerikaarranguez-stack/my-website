@@ -1,6 +1,6 @@
 -- =============================================================================
 -- Abodee · Migration 8 · Profile pictures (owner request)
--- STATUS: proposed, waiting for the owner's approval; NOT yet run in Supabase.
+-- STATUS: approved and run by the owner in the Supabase SQL Editor (2026-12-04).
 --
 -- Lets every logged-in user (admin or landlord) upload, change and remove
 -- their OWN profile picture. Nothing else about profiles, roles or listings
