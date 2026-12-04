@@ -86,7 +86,7 @@ export default async function HomePage() {
             {/* Same box as the dormitory image, so the headline can be centred over the roof's peak,
                 which sits 2.612% of the image width right of the image centre (the roof runs on over the stairs). */}
             <div className="w-full max-w-[82.5rem]">
-              <div className="relative left-1/2 w-[96%] -translate-x-1/2 xl:w-[min(112%,90rem)]">
+              <div className="relative z-10 left-1/2 w-[96%] -translate-x-1/2 xl:w-[min(112%,90rem)]">
                 <div className="relative left-[2.612%] flex justify-center">
                   <HeroHeadline
                     lines={["Find your room in", "Mati City"]}
@@ -98,7 +98,7 @@ export default async function HomePage() {
             <div className="mt-[clamp(0.75rem,1.6vw,1.75rem)] w-full max-w-[82.5rem]">
               <HeroDormitory />
             </div>
-            <HeroRise delay={0.75} className="flex w-full flex-col items-center">
+            <HeroRise delay={0.75} className="relative z-10 flex w-full flex-col items-center">
             <p className="mt-2 max-w-xl text-lg text-muted-foreground">
               Boarding houses and bedspaces around Mati City. Compare prices and open slots, then message the landlord directly. No account needed.
             </p>

@@ -54,6 +54,8 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 
 - [x] **Hero centring (owner)** — the dormitory is centred by the building on every screen (platform margins equal; image `w-[96%]`, `xl:w-[min(112%,90rem)]`); the old `-translate-x-[2.609%]` image shift was removed. Instead the **headline** moves: it sits in a box the same width as the image and is shifted `left-[2.612%]` so its centre is over the roof's peak (the roof runs on over the stairs) on phones, tablets and desktops. Measured on 13 sizes (320–1440): text centre = roof peak (0px), image margins equal, no sideways scroll.
 
+- [x] **Resting glow (owner)** — a soft warm glow is behind the dormitory from the start (`glow` 0.45 → 1 over 0–420px scroll) and a deeper amber layer fades in on scroll (`dusk`), so the glow darkens as you scroll; reduced motion shows the resting glow only. Headline wrapper and `HeroRise` content are `relative z-10` so the glow never fades the text.
+
 ## Useful commands
 
 ```bash
