@@ -16,10 +16,10 @@ const EASE = [0.22, 1, 0.36, 1] as const;
  * The picture is shifted left by 2.609% so the roof's peak sits under the
  * centred headline (the roof reaches further right over the outside stairs).
  *
- * Motion: it rises into place once on load; as the page scrolls, the house
- * comes slightly closer (grows and lifts) and its wall lamps switch on one by
- * one (off again when scrolling back up); with a mouse it follows the pointer
- * a little. Nothing loops; all of it is off for reduced motion. No CSS blur
+ * Motion: it rises into place once on load. As the page scrolls ("day to
+ * dusk", owner's choice) the house stays put, a warm evening glow fades in
+ * behind it and its wall lamps switch on one by one (both reverse when
+ * scrolling back up); with a mouse it follows the pointer a little. Nothing loops; all of it is off for reduced motion. No CSS blur
  * filters (Safari draws them as pale boxes): shadow and glow are gradients.
  */
 export function HeroDormitory() {
@@ -32,8 +32,8 @@ export function HeroDormitory() {
 
   const { scrollY } = useScroll();
   const smooth = useSpring(scrollY, { stiffness: 120, damping: 24 });
-  const scale = useTransform(smooth, [0, 500], [1, 1.1]);
-  const lift = useTransform(smooth, [0, 500], [0, -50]);
+  // Day to dusk: a warm evening glow fades in behind the house as the page scrolls.
+  const dusk = useTransform(smooth, [0, 420], [0, 1]);
 
   useEffect(() => {
     if (reduce || !window.matchMedia("(pointer: fine)").matches) return;
@@ -54,13 +54,18 @@ export function HeroDormitory() {
       />
       <motion.div
         aria-hidden
+        className="absolute inset-x-[-30%] -inset-y-[55%] rounded-[50%] bg-[radial-gradient(closest-side,rgb(250_178_100/0.75),rgb(252_200_140/0.5)_40%,rgb(255_225_185/0.22)_70%,transparent)]"
+        style={{ opacity: reduce ? 0 : dusk }}
+      />
+      <motion.div
+        aria-hidden
         className="absolute inset-x-[4%] -bottom-[7%] h-[22%] rounded-[50%] bg-[radial-gradient(closest-side,rgb(64_80_41/0.26),transparent)]"
         style={reduce ? undefined : { x: shadowX }}
         initial={{ opacity: 0, scaleX: 0.6 }}
         animate={{ opacity: 1, scaleX: 1 }}
         transition={{ duration: 1.1, delay: 0.25, ease: EASE }}
       />
-      <motion.div className="origin-bottom" style={reduce ? undefined : { scale, y: lift }}>
+      <div>
         <motion.div
           className="relative"
           style={reduce ? undefined : { x: sx, y: sy }}
@@ -87,7 +92,7 @@ export function HeroDormitory() {
             ))}
           </div>
         </motion.div>
-      </motion.div>
+      </div>
     </div>
   );
 }
