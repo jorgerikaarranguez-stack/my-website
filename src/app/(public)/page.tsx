@@ -83,11 +83,10 @@ export default async function HomePage() {
       >
         <div className="relative mx-auto w-full max-w-[82rem] px-4 pt-7 pb-16 sm:px-6 lg:pb-20">
           <div className="flex flex-col items-center text-center">
-            {/* Same box as the dormitory image, so the headline can be centred over the roof's peak,
-                which sits 2.612% of the image width right of the image centre (the roof runs on over the stairs). */}
+            {/* Headline centred on the screen (owner's choice); z-10 keeps it above the dormitory's glow. */}
             <div className="w-full max-w-[82.5rem]">
               <div className="relative z-10 left-1/2 w-[96%] -translate-x-1/2 xl:w-[min(112%,90rem)]">
-                <div className="relative left-[2.612%] flex justify-center">
+                <div className="flex justify-center">
                   <HeroHeadline
                     lines={["Find your room in", "Mati City"]}
                     className="text-[11vw] leading-[0.98] font-extrabold tracking-[-0.05em] whitespace-nowrap text-[#2f3b1f] sm:text-[clamp(2.5rem,7.6vw,7.25rem)] sm:leading-[0.95]"
