@@ -70,6 +70,8 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 
 - [x] **Room shortcuts on the landlord overview (owner)** — summary tiles "Total rooms" and "Vacant rooms" now link (arrow) to the rooms page when there is one property, else to `/dashboard/properties`; each property card's four tiles link too (Total/Vacant → that property's rooms, Occupied → occupants, New inquiries → inquiries) via `Metric` `href` (stretched link, arrow in the corner). Visual/navigation only.
 
+- [x] **H. Add occupant on every room with space (owner)** — Occupants page: rooms that already have people and are still Open (`status = 'available'`, fewer people than capacity) end with a dashed row "N spaces left" + **Add occupant** (room preselected via `defaultRoomId`); empty rooms keep their existing button. Whole-room rentals that are taken show as Full, so the button is not offered there (top Add occupant still works).
+
 ## Useful commands
 
 ```bash
