@@ -1,5 +1,6 @@
 import "server-only";
 
+import { compareRoomNames } from "@/lib/format";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 
@@ -103,11 +104,13 @@ export async function getRoomsForProperty(propertyId: string) {
       .order("name"),
     "rooms",
   );
-  return data.map(({ occupants, ...room }) => ({
-    ...room,
-    activeOccupants: occupants.filter((o) => !o.move_out_date).length,
-    hasHistory: occupants.length > 0,
-  }));
+  return data
+    .map(({ occupants, ...room }) => ({
+      ...room,
+      activeOccupants: occupants.filter((o) => !o.move_out_date).length,
+      hasHistory: occupants.length > 0,
+    }))
+    .sort((a, b) => Number(!!a.archived_at) - Number(!!b.archived_at) || compareRoomNames(a.name, b.name));
 }
 
 export type RoomRow = Awaited<ReturnType<typeof getRoomsForProperty>>[number];
@@ -127,7 +130,7 @@ export async function getMyRoomOptions() {
   );
   return data
     .map((r) => ({ id: r.id, label: `${r.properties.name} — ${r.name}`, status: r.status }))
-    .sort((a, b) => a.label.localeCompare(b.label));
+    .sort((a, b) => compareRoomNames(a.label, b.label));
 }
 
 export async function getMyOccupants({ showPast = false } = {}) {
@@ -216,7 +219,7 @@ export async function getOccupancyByProperty() {
   return data.map((property, index) => {
     const rooms = property.rooms
       .filter((r) => !r.archived_at)
-      .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }))
+      .sort((a, b) => compareRoomNames(a.name, b.name))
       .map((room) => ({
         ...room,
         current: room.occupants

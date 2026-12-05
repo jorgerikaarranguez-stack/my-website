@@ -60,6 +60,8 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 
 - [x] **Room status can't be set to full by hand (owner, item J)** — room form offers only "Open for occupants" / "Not available (e.g. repairs)"; `createRoomAction`/`updateRoomAction` work out open vs full from current occupants with the database's own rule (`roomStatus`: whole-room rental full at 1, bedspace full when every bed is taken). Form shows "Living here now: X of Y"; rooms page shows "X of Y filled" on phones; room badges read Open / Full / Not available; occupant room picker says (full) / (not available). Schema, validation and DB triggers unchanged. Rooms wrongly marked full before this fix correct themselves when edited and saved. Not tested logged in (no test accounts).
 
+- [x] **A. Room numbers in order (owner)** — `compareRoomNames` (`lib/format.ts`, `Intl.Collator` numeric) sorts Room 1, 2 … 10, 11 on the landlord rooms page (archived last), room pickers, occupants, payments, and as the tie-break after price on the public listing and admin review. Owner's backlog after this: all items B–Z from the lettered list except O; C = keep full houses visible with a "Fully occupied" label; plus room-type hint with price type following the room type.
+
 ## Useful commands
 
 ```bash

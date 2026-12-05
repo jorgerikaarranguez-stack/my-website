@@ -2,6 +2,7 @@ import "server-only";
 
 import { cacheLife, cacheTag } from "next/cache";
 
+import { compareRoomNames } from "@/lib/format";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { ListingFilters } from "@/lib/validations/listings";
 
@@ -157,7 +158,7 @@ export async function getPropertyBySlug(slug: string) {
   return {
     ...property,
     barangayName: property.barangays?.name ?? "",
-    rooms: [...property.rooms].sort((a, b) => a.monthly_price - b.monthly_price),
+    rooms: [...property.rooms].sort((a, b) => a.monthly_price - b.monthly_price || compareRoomNames(a.name, b.name)),
     photos: [...property.property_photos].sort(
       (a, b) => Number(b.is_cover) - Number(a.is_cover) || a.sort_order - b.sort_order,
     ),

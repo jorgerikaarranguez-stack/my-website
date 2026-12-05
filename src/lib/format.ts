@@ -27,3 +27,10 @@ const dateFormatter = new Intl.DateTimeFormat(siteConfig.locale, { month: "short
 export function formatDate(value: string | Date): string {
   return dateFormatter.format(new Date(value));
 }
+
+const roomNameCollator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
+
+/** Sorts room names the way people count: Room 1, Room 2 … Room 10, Room 11 (not Room 1, Room 11, Room 2). */
+export function compareRoomNames(a: string, b: string): number {
+  return roomNameCollator.compare(a, b);
+}
