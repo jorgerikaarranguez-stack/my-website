@@ -34,3 +34,9 @@ const roomNameCollator = new Intl.Collator(undefined, { numeric: true, sensitivi
 export function compareRoomNames(a: string, b: string): number {
   return roomNameCollator.compare(a, b);
 }
+
+/** Usual monthly rent for one person: bed price, or an even share of a whole-room rent. */
+export function suggestedRent(monthlyPrice: number, pricingType: string, peopleInRoom: number): number {
+  const price = Number(monthlyPrice);
+  return pricingType === "per_bed" ? price : Math.round(price / Math.max(1, peopleInRoom));
+}
