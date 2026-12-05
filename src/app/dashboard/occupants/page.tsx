@@ -208,6 +208,23 @@ function PropertyGroup({
                     </div>
                   </li>
                 ))}
+                {/* Space left in this room: add the next person here directly. */}
+                {room.status === "available" && room.current.length < room.capacity && (
+                  <li className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-dashed px-3 py-2 text-sm text-muted-foreground">
+                    <span>
+                      {room.capacity - room.current.length} {room.capacity - room.current.length === 1 ? "space" : "spaces"} left
+                    </span>
+                    <OccupantDialog
+                      roomOptions={roomOptions}
+                      defaultRoomId={room.id}
+                      trigger={
+                        <Button variant="outline" size="sm" aria-label={`Add an occupant to ${room.name}`}>
+                          <PlusIcon /> Add occupant
+                        </Button>
+                      }
+                    />
+                  </li>
+                )}
               </ul>
             )}
           </li>
