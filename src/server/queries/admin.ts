@@ -1,5 +1,6 @@
 import "server-only";
 
+import { compareRoomNames } from "@/lib/format";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 
@@ -93,7 +94,7 @@ export async function getAdminProperty(id: string) {
   if (!data) return null;
   return {
     ...data,
-    rooms: data.rooms.filter((r) => !r.archived_at).sort((a, b) => a.monthly_price - b.monthly_price),
+    rooms: data.rooms.filter((r) => !r.archived_at).sort((a, b) => a.monthly_price - b.monthly_price || compareRoomNames(a.name, b.name)),
     photos: [...data.property_photos].sort(
       (a, b) => Number(b.is_cover) - Number(a.is_cover) || a.sort_order - b.sort_order,
     ),

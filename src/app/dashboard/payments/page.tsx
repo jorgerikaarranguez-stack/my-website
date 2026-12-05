@@ -12,7 +12,7 @@ import { InitialsAvatar } from "@/components/shared/initials-avatar";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
-import { formatDate, formatPeso } from "@/lib/format";
+import { compareRoomNames, formatDate, formatPeso } from "@/lib/format";
 import { deletePaymentAction, markPaymentPaidAction } from "@/server/actions/records";
 import { getMyPayments, getMyPropertyOptions, getOccupantOptions, type PaymentRow } from "@/server/queries/landlord";
 
@@ -35,7 +35,7 @@ function groupPayments(payments: PaymentRow[], order: string[]): PropertyGroup[]
     prop.count += 1;
   }
   for (const prop of byProperty.values()) {
-    prop.rooms.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+    prop.rooms.sort((a, b) => compareRoomNames(a.name, b.name));
   }
   return [...byProperty.values()].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 }
