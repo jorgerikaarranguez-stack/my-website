@@ -29,7 +29,7 @@ type RoomDialogProps = {
   trigger: React.ReactNode;
   propertyId: string;
   roomTypes: { id: number; label: string }[];
-  room?: { id: string; values: RoomInput };
+  room?: { id: string; values: RoomInput; activeOccupants?: number };
 };
 
 const EMPTY: RoomInput = {
@@ -48,9 +48,13 @@ export function RoomDialog({ trigger, propertyId, roomTypes, room }: RoomDialogP
   const [serverError, setServerError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
+  // "Full" is automatic, so an edit form only shows Open or Not available.
+  const initial: RoomInput = room
+    ? { ...room.values, status: room.values.status === "unavailable" ? "unavailable" : "available" }
+    : EMPTY;
   const form = useForm<RoomInput, unknown, z.output<typeof roomSchema>>({
     resolver: zodResolver(roomSchema),
-    defaultValues: room?.values ?? EMPTY,
+    defaultValues: initial,
   });
   const { errors } = form.formState;
 
@@ -71,7 +75,7 @@ export function RoomDialog({ trigger, propertyId, roomTypes, room }: RoomDialogP
       onOpenChange={(v) => {
         setOpen(v);
         if (v) {
-          form.reset(room?.values ?? EMPTY);
+          form.reset(initial);
           setServerError(null);
         }
       }}
@@ -159,9 +163,8 @@ export function RoomDialog({ trigger, propertyId, roomTypes, room }: RoomDialogP
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="available">Available</SelectItem>
-                        <SelectItem value="occupied">Occupied</SelectItem>
-                        <SelectItem value="unavailable">Unavailable (e.g. repairs)</SelectItem>
+                        <SelectItem value="available">Open for occupants</SelectItem>
+                        <SelectItem value="unavailable">Not available (e.g. repairs)</SelectItem>
                       </SelectContent>
                     </Select>
                   )}
@@ -169,7 +172,14 @@ export function RoomDialog({ trigger, propertyId, roomTypes, room }: RoomDialogP
               </Field>
             </div>
             <FieldDescription className="-mt-1">
-              Availability also updates automatically when you record occupants moving in or out.
+              You don&apos;t need to mark a room as full. It shows as full automatically when every bed is taken
+              (or, for a whole-room rental, once someone lives there), and opens again when someone moves out.
+              {room?.activeOccupants !== undefined && (
+                <span className="mt-1 block font-medium text-foreground">
+                  Living here now: {room.activeOccupants} of {String(room.values.capacity)}{" "}
+                  {room.values.pricingType === "per_bed" ? "beds filled" : "people max"}.
+                </span>
+              )}
             </FieldDescription>
 
             <Field data-invalid={!!errors.description}>

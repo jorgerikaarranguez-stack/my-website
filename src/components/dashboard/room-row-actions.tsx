@@ -33,7 +33,7 @@ export function RoomRowActions({ propertyId, roomTypes, room }: Props) {
       <RoomDialog
         propertyId={propertyId}
         roomTypes={roomTypes}
-        room={{ id: room.id, values: room.values }}
+        room={{ id: room.id, values: room.values, activeOccupants: room.activeOccupants }}
         trigger={<Button variant="ghost" size="sm" aria-label={`Edit ${room.name}`}><PencilSimpleIcon /> Edit</Button>}
       />
       {room.hasHistory ? (

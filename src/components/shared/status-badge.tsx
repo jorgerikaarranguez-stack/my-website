@@ -12,9 +12,9 @@ const STATUS_STYLES: Record<string, Record<string, { label: string; variant: Var
     suspended: { label: "Suspended", variant: "destructive" },
   },
   room: {
-    available: { label: "Available", variant: "success" },
-    occupied: { label: "Occupied", variant: "info" },
-    unavailable: { label: "Unavailable", variant: "secondary" },
+    available: { label: "Open", variant: "success" },
+    occupied: { label: "Full", variant: "info" },
+    unavailable: { label: "Not available", variant: "secondary" },
   },
   inquiry: {
     new: { label: "New", variant: "warning" },

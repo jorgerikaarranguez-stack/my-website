@@ -80,6 +80,9 @@ export default async function PropertyRoomsPage({ params }: PageProps<"/dashboar
                 </TableCell>
                 <TableCell>
                   {room.archived_at ? <Badge variant="secondary">Archived</Badge> : <StatusBadge kind="room" status={room.status} />}
+                  <p className="mt-1 text-xs text-muted-foreground sm:hidden">
+                    {room.activeOccupants} of {room.capacity} filled
+                  </p>
                 </TableCell>
                 <TableCell className="text-right">
                   <RoomRowActions
