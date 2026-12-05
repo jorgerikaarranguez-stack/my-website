@@ -31,11 +31,12 @@ export const listingFiltersSchema = z.object({
         .slice(0, 20),
     )
     .catch([]),
+  // On by default: only places with open slots. ?available=0 shows full places too.
   available: z
-    .enum(["1"])
+    .enum(["0", "1"])
     .optional()
-    .transform((v) => v === "1")
-    .catch(false),
+    .transform((v) => v !== "0")
+    .catch(true),
   sort: z.enum(Object.keys(SORT_OPTIONS) as [SortOption, ...SortOption[]]).optional().catch(undefined),
   page: optionalInt,
 });

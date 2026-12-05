@@ -34,8 +34,16 @@ export default function PropertiesPage({ searchParams }: PageProps<"/properties"
   );
 }
 
+/** The current search with the "only open slots" filter switched off. */
+function showFull(raw: Record<string, string | string[] | undefined>): string {
+  const params = new URLSearchParams();
+  for (const [k, v] of Object.entries(raw)) if (typeof v === "string" && k !== "page") params.set(k, v);
+  params.set("available", "0");
+  return params.toString();
+}
+
 function countActive(f: Filters): number {
-  return [f.q, f.barangay, f.type, f.min, f.max, f.available || undefined].filter(Boolean).length + f.amenities.length;
+  return [f.q, f.barangay, f.type, f.min, f.max].filter(Boolean).length + f.amenities.length;
 }
 
 async function Results({ searchParams }: { searchParams: PageProps<"/properties">["searchParams"] }) {
@@ -58,7 +66,8 @@ async function Results({ searchParams }: { searchParams: PageProps<"/properties"
         </div>
       </aside>
 
-      <section aria-label="Results" className="space-y-6">
+      <section aria-labelledby="results-title" className="space-y-6">
+        <h2 id="results-title" className="sr-only">Results</h2>
         <ListingsToolbar total={result.total} lookups={lookups} filters={filters} activeFilterCount={active} />
 
         {result.listings.length ? (
@@ -72,13 +81,26 @@ async function Results({ searchParams }: { searchParams: PageProps<"/properties"
         ) : (
           <EmptyState
             icon={MagnifyingGlassIcon}
-            title="No places match your filters"
-            description="Try a wider price range, another barangay, or fewer amenities."
+            title={filters.available && active === 0 ? "No places with open slots right now" : "No places match your filters"}
+            description={
+              filters.available && active === 0
+                ? "Every place is full at the moment. You can still look at them and ask the landlord about the next opening."
+                : "Try a wider price range, another barangay, or fewer amenities."
+            }
             action={
-              active > 0 ? (
-                <Button asChild variant="outline">
-                  <Link href="/properties">Clear all filters</Link>
-                </Button>
+              filters.available || active > 0 ? (
+                <div className="flex flex-wrap justify-center gap-2">
+                  {filters.available && (
+                    <Button asChild variant="outline">
+                      <Link href={`/properties?${showFull(raw)}`}>Show fully occupied places too</Link>
+                    </Button>
+                  )}
+                  {active > 0 && (
+                    <Button asChild variant="outline">
+                      <Link href="/properties">Clear all filters</Link>
+                    </Button>
+                  )}
+                </div>
               ) : undefined
             }
           />

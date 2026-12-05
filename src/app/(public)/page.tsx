@@ -72,7 +72,10 @@ export default async function HomePage() {
     getRecentListings(6),
     getListingStats(),
   ]);
-  const listings = [...featured, ...recent.filter((r) => !featured.some((f) => f.id === r.id))].slice(0, 6);
+  // Places with open slots first; fully occupied ones stay visible (with a label) after them.
+  const listings = [...featured, ...recent.filter((r) => !featured.some((f) => f.id === r.id))]
+    .slice(0, 6)
+    .sort((a, b) => Number(!a.available_slots) - Number(!b.available_slots));
 
   return (
     <main>

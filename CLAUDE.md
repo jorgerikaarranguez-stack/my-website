@@ -62,6 +62,8 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 
 - [x] **A. Room numbers in order (owner)** — `compareRoomNames` (`lib/format.ts`, `Intl.Collator` numeric) sorts Room 1, 2 … 10, 11 on the landlord rooms page (archived last), room pickers, occupants, payments, and as the tie-break after price on the public listing and admin review. Owner's backlog after this: all items B–Z from the lettered list except O; C = keep full houses visible with a "Fully occupied" label; plus room-type hint with price type following the room type.
 
+- [x] **B, C, D. What visitors see (owner)** — B: listing page shows only open rooms (`status = 'available'`), "N more rooms are full or not available" note, "All rooms are full right now" when none, fact tile "Open rooms", inquiry room picker only open rooms; public room badges Open / Full / Not available. C: fully occupied places stay visible: "Fully occupied" label on the card photo, homepage lists open places first. D: Browse "Only show places with open slots" is on by default (`available` parses missing as true, `?available=0` turns it off; not counted as an active filter); empty state offers "Show fully occupied places too". Browse results get a hidden `h2` (axe heading-order fixed). axe 0 on home, browse and a listing at 375/1280.
+
 ## Useful commands
 
 ```bash
