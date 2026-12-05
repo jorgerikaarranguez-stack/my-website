@@ -90,7 +90,7 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 
 - [x] **T, U. Rent due day + payment types** — owner ran the SQL 2026-12-05; recorded as migration 9 (`20261205000009_rent_due_day_payment_kind.sql`): `occupants.rent_due_day` (1–28, optional) and `payment_records.kind` (rent/deposit/advance/electricity/water/other, default rent). Occupant form "Rent due every month on day" (empty = move-in day, `rentDueDay()` in `lib/dates.ts`); This month shows "Due in N days" / "Overdue by N days" (only `kind = rent` counts there); payment form "What is this for?" (`PAYMENT_KINDS`/`PAYMENT_KIND_LABELS`), type chip on records, on receipts and in the CSV. `src/types/database.ts` updated by hand. Not tested logged in.
 
-- [ ] **P (waiting for owner)** — inquiry email to the landlord; plan: reuse the Gmail SMTP sender (needs the App password + a webhook secret in Vercel env), `docs/proposals-p-t-u.md`.
+- [ ] **P (code built, waiting for owner setup)** — inquiry email to the landlord: `POST /api/inquiry-email` (shared secret `x-webhook-secret`, timing-safe; 503 if not set up) → `sendInquiryEmail` (`src/server/email/inquiry-email.ts`, nodemailer 10.6.1 via Gmail SMTP 465, plain text, reply-to = visitor). Owner must add Vercel env `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `INQUIRY_WEBHOOK_SECRET`, redeploy, then run `supabase/proposals/P-inquiry-email.sql` (pg_net + Vault secret + `after insert` trigger `inquiries_notify_landlord`, never blocks the inquiry). Steps: `docs/proposals-p-t-u.md`. Route tested locally (401/400/send attempt); real email not tested.
 
 ## Useful commands
 

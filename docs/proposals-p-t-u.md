@@ -1,6 +1,6 @@
 # P, T, U
 
-**T and U are done** (owner ran the SQL on 2026-12-05; now migration 9). Only P is still waiting.
+**T and U are done** (owner ran the SQL on 2026-12-05; now migration 9). Only P is still waiting (code built; needs Vercel keys + SQL).
 
 These three need a database change or an outside service, so they are **not switched on yet**.
 The app does not use any of the new columns until you say yes and run the SQL.
@@ -27,21 +27,21 @@ Old records automatically become "Rent".
 
 ## P. Email the landlord when an inquiry arrives
 
-No SQL is needed, but it needs an email service and two secret keys.
+Built: `src/app/api/inquiry-email/route.ts` (needs the secret header) and
+`src/server/email/inquiry-email.ts` (plain-text email through the same Gmail as the
+password emails). The database part is `supabase/proposals/P-inquiry-email.sql`.
 
-1. Make a free account at resend.com, add and verify a sending domain
-   (or use their test sender while testing), and create an **API key**.
-2. Vercel → your project → Settings → Environment Variables, add:
-   - `RESEND_API_KEY` = the key from Resend (never paste it into chat)
-   - `INQUIRY_WEBHOOK_SECRET` = any long random text you make up
-3. Tell Claude "P keys are added". Claude then adds a small server route
-   (`/api/inquiry-email`) that sends "New inquiry for {your property}" to the landlord.
-4. Last, in Supabase → Database → Webhooks → Create: table `inquiries`, event `Insert`,
-   type HTTP request, URL `https://abodee-ashy.vercel.app/api/inquiry-email`,
-   header `x-webhook-secret` = the same random text as in step 2.
-
-The same Resend account can also send the **Forgot password** emails (see below), so it is worth
-doing once for both.
+Order matters:
+1. Merge (so `/api/inquiry-email` is live).
+2. Vercel → project → Settings → Environment Variables (Production), add:
+   - `GMAIL_USER` = `abodee.mati@gmail.com`
+   - `GMAIL_APP_PASSWORD` = the 16-letter App password, no spaces
+   - `INQUIRY_WEBHOOK_SECRET` = a long random text you make (e.g. 40 letters and numbers)
+   Then Deployments → latest → Redeploy.
+3. Supabase SQL Editor: paste `supabase/proposals/P-inquiry-email.sql`, replace
+   `PASTE-THE-SAME-SECRET-AS-IN-VERCEL` with the same secret, Run.
+4. Test: send an inquiry on your own published listing; the email goes to the
+   landlord account's email. Delivery problems show in Vercel → Logs (search "inquiry-email").
 
 ## Forgot password (already built): settings to check
 
