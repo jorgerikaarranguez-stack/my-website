@@ -46,7 +46,7 @@ export function ListingFilters({ lookups, filters, onApplied, idPrefix = "f" }: 
     if (type !== ANY) params.set("type", type);
     if (min) params.set("min", min);
     if (max) params.set("max", max);
-    if (available) params.set("available", "1");
+    if (!available) params.set("available", "0");
     if (amenities.length) params.set("amenities", amenities.join(","));
     if (filters.sort) params.set("sort", filters.sort);
     router.push(`/properties${params.size ? `?${params}` : ""}`, { scroll: false });

@@ -33,6 +33,11 @@ export function PropertyCard({ listing, priority }: { listing: ListingCard; prio
             </span>
           )}
           {listing.is_sample && <SampleBadge className="bg-card" />}
+          {full && (
+            <span className="flex h-7 items-center rounded-full bg-card px-3 text-xs font-semibold text-muted-foreground">
+              Fully occupied
+            </span>
+          )}
         </div>
         {/* Price on the photo, like the references' "₱18,000 / month" label. */}
         <p className="absolute bottom-3 left-3 rounded-full bg-sidebar/90 px-3.5 py-1.5 text-white supports-[backdrop-filter]:bg-sidebar/80 supports-[backdrop-filter]:backdrop-blur-md">

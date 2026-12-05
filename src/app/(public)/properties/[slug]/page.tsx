@@ -93,6 +93,10 @@ async function PropertyContent({ params }: { params: PageProps<"/properties/[slu
     <p className="text-muted-foreground">Prices on request</p>
   );
 
+  // Visitors only see rooms with space; full or not-available rooms stay in the landlord's dashboard.
+  const openRooms = property.rooms.filter((r) => r.status === "available");
+  const closedRooms = property.rooms.length - openRooms.length;
+
   return (
     <article className="space-y-8 pb-24 lg:pb-0">
       <header className="flex flex-col items-start gap-5 md:flex-row md:items-end md:justify-between">
@@ -132,8 +136,8 @@ async function PropertyContent({ params }: { params: PageProps<"/properties/[slu
         <FactTile icon={BedIcon} label="Open slots" highlight={!!s?.available_slots}>
           {s?.available_slots ?? 0}
         </FactTile>
-        <FactTile icon={DoorOpenIcon} label={property.rooms.length === 1 ? "Room" : "Rooms"}>
-          {property.rooms.length}
+        <FactTile icon={DoorOpenIcon} label={openRooms.length === 1 ? "Open room" : "Open rooms"}>
+          {openRooms.length}
         </FactTile>
         <FactTile icon={MapPinIcon} label="Barangay">
           <span className="text-lg">{property.barangayName}</span>
@@ -147,7 +151,18 @@ async function PropertyContent({ params }: { params: PageProps<"/properties/[slu
           </Section>
 
           <Section title="Rooms and rates">
-            <RoomList rooms={property.rooms} />
+            {property.rooms.length > 0 && openRooms.length === 0 ? (
+              <p className="text-muted-foreground">
+                All rooms are full right now. Send an inquiry to ask when a slot opens up.
+              </p>
+            ) : (
+              <RoomList rooms={openRooms} />
+            )}
+            {closedRooms > 0 && openRooms.length > 0 && (
+              <p className="mt-3 text-sm text-muted-foreground">
+                {closedRooms} more {closedRooms === 1 ? "room is" : "rooms are"} full or not available right now.
+              </p>
+            )}
           </Section>
 
           {property.amenities.length > 0 && (
@@ -203,7 +218,7 @@ async function PropertyContent({ params }: { params: PageProps<"/properties/[slu
               <InquiryForm
                 propertyId={property.id}
                 propertyName={property.name}
-                rooms={property.rooms.map((r) => ({ id: r.id, name: r.name }))}
+                rooms={openRooms.map((r) => ({ id: r.id, name: r.name }))}
               />
             </div>
           </div>

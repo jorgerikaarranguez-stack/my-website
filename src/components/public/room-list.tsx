@@ -16,9 +16,9 @@ export type RoomListItem = {
 
 /** Rooms with prices, capacity, and availability (public listing + admin review). */
 const STATUS_BADGE = {
-  available: { label: "Available", variant: "success" },
+  available: { label: "Open", variant: "success" },
   occupied: { label: "Full", variant: "secondary" },
-  unavailable: { label: "Unavailable", variant: "secondary" },
+  unavailable: { label: "Not available", variant: "secondary" },
 } as const;
 
 export function RoomList({ rooms }: { rooms: RoomListItem[] }) {
