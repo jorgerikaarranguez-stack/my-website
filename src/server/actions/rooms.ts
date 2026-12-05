@@ -55,6 +55,47 @@ export async function createRoomAction(propertyId: string, input: unknown): Prom
   return { ok: true };
 }
 
+const roomNamesSchema = z.array(z.string().trim().min(1).max(60)).min(1).max(30);
+
+/**
+ * Adds several rooms with the same details (e.g. Room 1 to Room 10). Each one
+ * passes the same room rules as a single room; names already used in this
+ * property are skipped and reported back instead of failing the whole batch.
+ */
+export async function createRoomsAction(
+  propertyId: string,
+  input: unknown,
+  names: string[],
+): Promise<ActionResult<{ added: number; skipped: string[] }>> {
+  if (!idSchema.safeParse(propertyId).success) return fail("Invalid property.");
+  const list = roomNamesSchema.safeParse(names);
+  if (!list.success) return fail("Choose between 1 and 30 rooms.");
+  const parsed = roomSchema.safeParse(input);
+  if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? "Please check the form.");
+  const ctx = await landlordContext();
+  if (!(await ownsProperty(ctx, propertyId))) return fail("Property not found.");
+
+  const { data: existing, error: readError } = await ctx.supabase.from("rooms").select("name").eq("property_id", propertyId);
+  if (readError) return fail(dbError(readError));
+  const taken = new Set((existing ?? []).map((r) => r.name.trim().toLowerCase()));
+  const unique = [...new Set(list.data)];
+  const skipped = unique.filter((n) => taken.has(n.toLowerCase()));
+  const toAdd = unique.filter((n) => !taken.has(n.toLowerCase()));
+  if (!toAdd.length) return fail("All of those room names are already used in this property.");
+
+  const rows = [];
+  for (const name of toAdd) {
+    const one = roomSchema.safeParse({ ...parsed.data, name });
+    if (!one.success) return fail(one.error.issues[0]?.message ?? "Please check the form.");
+    rows.push({ ...toRow(one.data, 0), property_id: propertyId });
+  }
+  const { error } = await ctx.supabase.from("rooms").insert(rows);
+  if (error) return fail(error.code === "23505" ? "Another room in this property already has one of those names." : dbError(error));
+
+  afterChange({ publicPages: true });
+  return { ok: true, data: { added: toAdd.length, skipped } };
+}
+
 export async function updateRoomAction(roomId: string, input: unknown): Promise<ActionResult> {
   if (!idSchema.safeParse(roomId).success) return fail("Invalid room.");
   const parsed = roomSchema.safeParse(input);
