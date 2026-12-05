@@ -5,6 +5,7 @@ import { Suspense } from "react";
 
 import { PaymentDialog } from "@/components/dashboard/payment-dialog";
 import { PropertyFilter } from "@/components/dashboard/property-filter";
+import { ThisMonthPayments } from "@/components/dashboard/this-month-payments";
 import { ViewTabs } from "@/components/dashboard/view-tabs";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { EmptyState } from "@/components/shared/empty-state";
@@ -14,7 +15,14 @@ import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
 import { compareRoomNames, formatDate, formatPeso } from "@/lib/format";
 import { deletePaymentAction, markPaymentPaidAction } from "@/server/actions/records";
-import { getMyPayments, getMyPropertyOptions, getOccupantOptions, type PaymentRow } from "@/server/queries/landlord";
+import {
+  getMyPayments,
+  getMyPropertyOptions,
+  getOccupancyByProperty,
+  getOccupantOptions,
+  type OccupantOption,
+  type PaymentRow,
+} from "@/server/queries/landlord";
 
 export const metadata: Metadata = { title: "Payment records" };
 
@@ -43,13 +51,18 @@ function groupPayments(payments: PaymentRow[], order: string[]): PropertyGroup[]
 export default async function PaymentsPage({ searchParams }: PageProps<"/dashboard/payments">) {
   const { status: rawStatus, property: rawProperty } = await searchParams;
   const status = FILTERS.find((s) => s === rawStatus);
+  // No status in the link = the "This month" checklist; ?status=all = every record.
+  const monthView = !status && rawStatus !== "all";
   const propertyOptions = await getMyPropertyOptions();
   const propertyId = propertyOptions.find((o) => o.id === rawProperty)?.id;
 
-  const [payments, occupantOptions] = await Promise.all([
+  const [payments, occupantOptions, occupancy] = await Promise.all([
     getMyPayments({ status, propertyId }),
     getOccupantOptions(),
+    monthView ? getOccupancyByProperty() : Promise.resolve([]),
   ]);
+  const monthProperties = occupancy.filter((p) => !propertyId || p.id === propertyId);
+  const hasCurrentOccupants = occupantOptions.some((o) => o.current);
   const groups = groupPayments(
     payments,
     propertyOptions.map((o) => o.id),
@@ -75,7 +88,7 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/dashboa
     <PaymentDialog
       occupantOptions={occupantOptions}
       trigger={
-        <Button disabled={!occupantOptions.length}>
+        <Button disabled={!hasCurrentOccupants}>
           <PlusIcon /> Record payment
         </Button>
       }
@@ -94,7 +107,8 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/dashboa
         <ViewTabs
           label="Payment status"
           tabs={[
-            { label: "All", href: withProperty(), active: !status },
+            { label: "This month", href: withProperty(), active: monthView },
+            { label: "All records", href: withProperty("all"), active: rawStatus === "all" },
             ...FILTERS.map((s) => ({
               label: s[0].toUpperCase() + s.slice(1),
               href: withProperty(s),
@@ -111,7 +125,7 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/dashboa
         )}
       </div>
 
-      {!occupantOptions.length ? (
+      {!occupantOptions.length || (monthView && !hasCurrentOccupants) ? (
         <EmptyState
           icon={ReceiptIcon}
           title="Add an occupant first"
@@ -122,6 +136,8 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/dashboa
             </Button>
           }
         />
+      ) : monthView ? (
+        <ThisMonthPayments properties={monthProperties} payments={payments} occupantOptions={occupantOptions} />
       ) : !payments.length ? (
         <EmptyState
           icon={ReceiptIcon}
@@ -186,7 +202,7 @@ function PaymentItem({
   occupantOptions,
 }: {
   payment: PaymentRow;
-  occupantOptions: { id: string; label: string }[];
+  occupantOptions: OccupantOption[];
 }) {
   return (
     <li className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-muted/60 p-3">

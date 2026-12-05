@@ -22,17 +22,21 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { currentMonthRange } from "@/lib/dates";
+import { currentMonthRange, today } from "@/lib/dates";
 import { paymentSchema, type PaymentInput } from "@/lib/validations/landlord";
 import { savePaymentAction } from "@/server/actions/records";
 
+type OccupantChoice = { id: string; label: string; rent?: number; current?: boolean };
+
 type Props = {
   trigger: React.ReactNode;
-  occupantOptions: { id: string; label: string }[];
+  occupantOptions: OccupantChoice[];
   payment?: { id: string; values: PaymentInput };
+  /** Starting values for a new record, e.g. the occupant and amount when opened from their row. */
+  defaults?: Partial<PaymentInput>;
 };
 
-export function PaymentDialog({ trigger, occupantOptions, payment }: Props) {
+export function PaymentDialog({ trigger, occupantOptions, payment, defaults }: Props) {
   const [open, setOpen] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -45,7 +49,10 @@ export function PaymentDialog({ trigger, occupantOptions, payment }: Props) {
     status: "pending",
     paymentDate: "",
     notes: "",
+    ...defaults,
   };
+  // Only people living here now; a moved-out person appears only on their own old record.
+  const choices = occupantOptions.filter((o) => o.current !== false || o.id === payment?.values.occupantId);
 
   const form = useForm<PaymentInput, unknown, z.output<typeof paymentSchema>>({
     resolver: zodResolver(paymentSchema),
@@ -90,12 +97,20 @@ export function PaymentDialog({ trigger, occupantOptions, payment }: Props) {
                 control={form.control}
                 name="occupantId"
                 render={({ field }) => (
-                  <Select value={field.value} onValueChange={field.onChange}>
+                  <Select
+                    value={field.value}
+                    onValueChange={(value) => {
+                      field.onChange(value);
+                      // Fill in their usual rent (still editable) when the amount is empty.
+                      const rent = occupantOptions.find((o) => o.id === value)?.rent;
+                      if (rent && !form.getValues("amount")) form.setValue("amount", String(rent));
+                    }}
+                  >
                     <SelectTrigger id="pay-occupant" className="w-full" aria-invalid={!!errors.occupantId}>
                       <SelectValue placeholder="Who is this payment for?" />
                     </SelectTrigger>
                     <SelectContent>
-                      {occupantOptions.map((o) => (
+                      {choices.map((o) => (
                         <SelectItem key={o.id} value={o.id}>
                           {o.label}
                         </SelectItem>
@@ -119,7 +134,13 @@ export function PaymentDialog({ trigger, occupantOptions, payment }: Props) {
                   control={form.control}
                   name="status"
                   render={({ field }) => (
-                    <Select value={field.value} onValueChange={field.onChange}>
+                    <Select
+                      value={field.value}
+                      onValueChange={(value) => {
+                        field.onChange(value);
+                        if (value === "paid" && !form.getValues("paymentDate")) form.setValue("paymentDate", today());
+                      }}
+                    >
                       <SelectTrigger id="pay-status" className="w-full">
                         <SelectValue />
                       </SelectTrigger>

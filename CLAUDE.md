@@ -66,6 +66,8 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 
 - [x] **Room type help (owner)** — room form: one-line explanation under Room type (`ROOM_TYPE_HELP` by `room_types.code`: single, shared, bedspace, studio); picking a type sets "How rent is charged" (bedspace = per person, others = whole room), still changeable; plainer labels ("How rent is charged", "Whole room (one rent for the room)" / "Per person (each boarder pays)", "How many people can stay"). Next in the owner's queue: E/F/G payments, H, I, M, N, K/L, R/S/V, W–Z, Q, P, T/U (O skipped).
 
+- [x] **E, F, G. Easier payments (owner)** — Payments opens on a **This month** tab (`ThisMonthPayments`, no `status` in the URL; `?status=all` = every record, then Paid / Pending / Overdue): current occupants grouped property → room, usual rent (`suggestedRent` in `lib/format.ts`: bed price, or a whole-room rent split between the people in the room), summary (paid X of Y, collected, expected), **Mark paid** (new record for this month paid today via `savePaymentAction`, or `markPaymentPaidAction` on an existing unpaid one) and **Other amount** (form prefilled). `PaymentDialog`: only current occupants (a moved-out person only on their own old record), rent fills in when the amount is empty, today's date fills in when status becomes Paid, `defaults` prop. Occupants page: **Payment** button on each current occupant. `getOccupantOptions` returns `rent` and `current`; `getOccupancyByProperty`/`getMyOccupants` also read room `monthly_price`. Read-only query additions; no schema or validation changes. Not tested logged in (no test accounts).
+
 ## Useful commands
 
 ```bash

@@ -1,25 +1,37 @@
-import { BedIcon, PencilSimpleIcon, PlusIcon, TrashIcon, UsersIcon } from "@phosphor-icons/react/ssr";
+import { BedIcon, PencilSimpleIcon, PlusIcon, ReceiptIcon, TrashIcon, UsersIcon } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 import { MoveOutDialog } from "@/components/dashboard/move-out-dialog";
 import { OccupantDialog } from "@/components/dashboard/occupant-dialog";
+import { PaymentDialog } from "@/components/dashboard/payment-dialog";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { EmptyState } from "@/components/shared/empty-state";
 import { InitialsAvatar } from "@/components/shared/initials-avatar";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
-import { formatDate } from "@/lib/format";
+import { currentMonthRange } from "@/lib/dates";
+import { formatDate, suggestedRent } from "@/lib/format";
 import { deleteOccupantAction } from "@/server/actions/records";
-import { getMyRoomOptions, getOccupancyByProperty, type OccupancyProperty } from "@/server/queries/landlord";
+import {
+  getMyRoomOptions,
+  getOccupancyByProperty,
+  getOccupantOptions,
+  type OccupancyProperty,
+  type OccupantOption,
+} from "@/server/queries/landlord";
 
 export const metadata: Metadata = { title: "Occupants" };
 
 const people = (n: number) => `${n} ${n === 1 ? "occupant" : "occupants"}`;
 
 export default async function OccupantsPage() {
-  const [properties, roomOptions] = await Promise.all([getOccupancyByProperty(), getMyRoomOptions()]);
+  const [properties, roomOptions, occupantOptions] = await Promise.all([
+    getOccupancyByProperty(),
+    getMyRoomOptions(),
+    getOccupantOptions(),
+  ]);
   const total = properties.reduce((n, p) => n + p.occupantCount, 0);
 
   return (
@@ -59,7 +71,7 @@ export default async function OccupantsPage() {
           {properties
             .filter((p) => p.rooms.length > 0)
             .map((property) => (
-              <PropertyGroup key={property.id} property={property} roomOptions={roomOptions} />
+              <PropertyGroup key={property.id} property={property} roomOptions={roomOptions} occupantOptions={occupantOptions} />
             ))}
         </div>
       )}
@@ -70,9 +82,11 @@ export default async function OccupantsPage() {
 function PropertyGroup({
   property,
   roomOptions,
+  occupantOptions,
 }: {
   property: OccupancyProperty;
   roomOptions: Awaited<ReturnType<typeof getMyRoomOptions>>;
+  occupantOptions: OccupantOption[];
 }) {
   return (
     <section aria-labelledby={`prop-${property.id}`} className="surface">
@@ -139,6 +153,20 @@ function PropertyGroup({
                       </div>
                     </div>
                     <div className="flex gap-1">
+                      <PaymentDialog
+                        occupantOptions={occupantOptions}
+                        defaults={{
+                          occupantId: o.id,
+                          amount: String(suggestedRent(room.monthly_price, room.pricing_type, room.current.length)),
+                          periodStart: currentMonthRange().start,
+                          periodEnd: currentMonthRange().end,
+                        }}
+                        trigger={
+                          <Button variant="ghost" size="sm" aria-label={`Record a payment for ${o.full_name}`}>
+                            <ReceiptIcon /> <span className="hidden md:inline">Payment</span>
+                          </Button>
+                        }
+                      />
                       <MoveOutDialog occupantId={o.id} name={o.full_name} moveInDate={o.move_in_date} />
                       <OccupantDialog
                         roomOptions={roomOptions}

@@ -1,6 +1,6 @@
 import "server-only";
 
-import { compareRoomNames } from "@/lib/format";
+import { compareRoomNames, suggestedRent } from "@/lib/format";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 
@@ -139,7 +139,7 @@ export async function getMyOccupants({ showPast = false } = {}) {
     .from("occupants")
     .select(
       `id, full_name, contact_phone, notes, move_in_date, move_out_date, room_id,
-       rooms!inner ( name, properties!inner ( id, name, landlord_id ) )`,
+       rooms!inner ( name, monthly_price, pricing_type, properties!inner ( id, name, landlord_id ) )`,
     )
     .eq("rooms.properties.landlord_id", user.id)
     .order("move_in_date", { ascending: false });
@@ -207,7 +207,7 @@ export async function getOccupancyByProperty() {
       .from("properties")
       .select(
         `id, name,
-         rooms ( id, name, capacity, pricing_type, status, archived_at,
+         rooms ( id, name, capacity, pricing_type, monthly_price, status, archived_at,
            occupants ( id, full_name, contact_phone, notes, move_in_date, move_out_date ) )`,
       )
       .eq("landlord_id", user.id)
@@ -240,13 +240,27 @@ export async function getOccupancyByProperty() {
 export type OccupancyProperty = Awaited<ReturnType<typeof getOccupancyByProperty>>[number];
 
 /** Current and past occupants, for the "who paid" field. */
+/**
+ * Occupants for "who is this payment for?" fields. `rent` is the usual monthly
+ * amount: the bed price for a per-person room, or the room price split evenly
+ * between the people in a whole-room rental. `current` is false once moved out.
+ */
 export async function getOccupantOptions() {
   const occupants = await getMyOccupants({ showPast: true });
-  return occupants.map((o) => ({
-    id: o.id,
-    label: `${o.full_name} — ${o.propertyName}, ${o.roomName}${o.move_out_date ? " (moved out)" : ""}`,
-  }));
+  const livingInRoom = new Map<string, number>();
+  for (const o of occupants) if (!o.move_out_date) livingInRoom.set(o.room_id, (livingInRoom.get(o.room_id) ?? 0) + 1);
+  return occupants
+    .map((o) => ({
+      id: o.id,
+      label: `${o.full_name}, ${o.propertyName} ${o.roomName}${o.move_out_date ? " (moved out)" : ""}`,
+      rent: suggestedRent(o.rooms.monthly_price, o.rooms.pricing_type, livingInRoom.get(o.room_id) ?? 1),
+      current: !o.move_out_date,
+    }))
+    .sort((a, b) => Number(b.current) - Number(a.current) || compareRoomNames(a.label, b.label));
 }
+
+export type OccupantOption = Awaited<ReturnType<typeof getOccupantOptions>>[number];
+
 
 export async function getMyInquiries({ status }: { status?: string } = {}) {
   const { user, supabase } = await ctx();
