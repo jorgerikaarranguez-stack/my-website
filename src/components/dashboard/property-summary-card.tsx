@@ -1,4 +1,5 @@
 import {
+  ArrowUpRightIcon,
   BedIcon,
   ChatCircleTextIcon,
   DoorOpenIcon,
@@ -17,6 +18,7 @@ import type { OverviewProperty } from "@/server/queries/landlord";
 
 /** Landlord overview card for one property: cover photo with name and status, fact tiles, occupancy bar, actions. */
 export function PropertySummaryCard({ property: p }: { property: OverviewProperty }) {
+  const roomsHref = `/dashboard/properties/${p.id}/rooms`;
   return (
     <article className="surface flex h-full flex-col p-2">
       <div className="relative aspect-[16/8] overflow-hidden rounded-[1.25rem] bg-muted">
@@ -43,23 +45,29 @@ export function PropertySummaryCard({ property: p }: { property: OverviewPropert
 
       <div className="flex flex-1 flex-col px-3 pt-4 pb-3">
         <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          <Metric icon={BedIcon} label="Total rooms" value={p.totalRooms} />
+          <Metric icon={BedIcon} label="Total rooms" value={p.totalRooms} href={roomsHref} linkLabel={`Manage rooms of ${p.name}`} />
           <Metric
             icon={DoorOpenIcon}
             label="Vacant rooms"
             value={p.vacantRooms}
+            href={roomsHref}
+            linkLabel={`Vacant rooms of ${p.name}`}
             note={p.totalRooms ? `${p.vacantRooms} of ${p.totalRooms} vacant` : "No rooms yet"}
           />
           <Metric
             icon={UsersIcon}
             label="Occupied rooms"
             value={p.occupiedRooms}
+            href="/dashboard/occupants"
+            linkLabel="Occupants"
             note={p.totalRooms ? `${p.occupiedRooms} of ${p.totalRooms} occupied` : undefined}
           />
           <Metric
             icon={ChatCircleTextIcon}
             label="New inquiries"
             value={p.newInquiries}
+            href="/dashboard/inquiries?status=new"
+            linkLabel="New inquiries"
             note={p.newInquiries ? "Waiting for reply" : "None waiting"}
             attention={p.newInquiries > 0}
           />
@@ -110,19 +118,41 @@ function Metric({
   value,
   note,
   attention,
+  href,
+  linkLabel,
 }: {
   icon: typeof BedIcon;
   label: string;
   value: number;
   note?: string;
   attention?: boolean;
+  /** When set, the whole tile opens this page (arrow in the corner, like the summary tiles). */
+  href?: string;
+  linkLabel?: string;
 }) {
   return (
     // In a <dl> the label (dt) must come first; CSS order shows the number above it.
-    <div className={cn("flex flex-col rounded-2xl px-3.5 py-3", attention ? "bg-warning-muted" : "bg-muted")}>
+    <div
+      className={cn(
+        "group relative flex flex-col rounded-2xl px-3.5 py-3",
+        attention ? "bg-warning-muted" : "bg-muted",
+        href && "transition-colors hover:bg-olive-muted has-[a:focus-visible]:ring-3 has-[a:focus-visible]:ring-ring/50",
+      )}
+    >
       <dt className="order-2 mt-1 text-sm font-medium">{label}</dt>
       <dd className={cn("order-1 mt-2 text-2xl leading-none font-bold tabular-nums", attention && "text-warning")}>
-        <IconComponent className={cn("mb-2 block size-5", attention ? "text-warning" : "text-olive-strong")} aria-hidden />
+        <span className="mb-2 flex items-start justify-between gap-2">
+          <IconComponent className={cn("block size-5", attention ? "text-warning" : "text-olive-strong")} aria-hidden />
+          {href && (
+            <Link
+              href={href}
+              aria-label={linkLabel ?? label}
+              className="flex size-7 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors group-hover:border-foreground group-hover:bg-foreground group-hover:text-background after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none"
+            >
+              <ArrowUpRightIcon className="size-3.5" aria-hidden />
+            </Link>
+          )}
+        </span>
         {value}
       </dd>
       {note && <dd className={cn("order-3 text-xs", attention ? "font-medium text-warning" : "text-muted-foreground")}>{note}</dd>}

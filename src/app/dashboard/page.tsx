@@ -26,6 +26,8 @@ export const metadata: Metadata = { title: "Dashboard" };
 
 export default async function LandlordDashboardPage() {
   const { user, properties, summary, announcements } = await getLandlordOverview();
+  // Rooms are edited per property: with one property go straight to its rooms, otherwise pick the property first.
+  const roomsHref = properties.length === 1 ? `/dashboard/properties/${properties[0].id}/rooms` : "/dashboard/properties";
 
   return (
     <div className="space-y-10">
@@ -77,11 +79,12 @@ export default async function LandlordDashboardPage() {
         </h2>
         <StatGroup>
           <StatCard label="Properties" value={summary.properties} icon={BuildingsIcon} href="/dashboard/properties" />
-          <StatCard label="Total rooms" value={summary.totalRooms} icon={BedIcon} />
+          <StatCard label="Total rooms" value={summary.totalRooms} icon={BedIcon} href={roomsHref} />
           <StatCard
             label="Vacant rooms"
             value={summary.vacantRooms}
             icon={DoorOpenIcon}
+            href={roomsHref}
             hint={summary.totalRooms ? `${summary.vacantRooms} of ${summary.totalRooms} rooms` : undefined}
           />
           <StatCard
