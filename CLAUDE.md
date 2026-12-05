@@ -88,7 +88,9 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 
 - [x] **Q. Forgot password** — "Forgot password?" on login → `/forgot-password` (`requestPasswordResetAction`, always says "sent") → email link → `/auth/confirm` route (handles `code` or `token_hash`) → `/reset-password` (`updatePasswordAction`, same password rules as registration) → dashboard. Owner set up custom SMTP 2026-12-05: Gmail `abodee.mati@gmail.com` (smtp.gmail.com:465, App password; Username must equal the sender, a mismatch gave `535 BadCredentials` in Supabase Auth logs). Reset email confirmed arriving.
 
-- [ ] **P, T, U (waiting for owner)** — `docs/proposals-p-t-u.md`: T rent due day and U payment kinds as SQL in `supabase/proposals/` (not applied, app does not use them yet); P inquiry emails need a Resend key + webhook secret in Vercel, then an `/api/inquiry-email` route and a Supabase webhook.
+- [x] **T, U. Rent due day + payment types** — owner ran the SQL 2026-12-05; recorded as migration 9 (`20261205000009_rent_due_day_payment_kind.sql`): `occupants.rent_due_day` (1–28, optional) and `payment_records.kind` (rent/deposit/advance/electricity/water/other, default rent). Occupant form "Rent due every month on day" (empty = move-in day, `rentDueDay()` in `lib/dates.ts`); This month shows "Due in N days" / "Overdue by N days" (only `kind = rent` counts there); payment form "What is this for?" (`PAYMENT_KINDS`/`PAYMENT_KIND_LABELS`), type chip on records, on receipts and in the CSV. `src/types/database.ts` updated by hand. Not tested logged in.
+
+- [ ] **P (waiting for owner)** — inquiry email to the landlord; plan: reuse the Gmail SMTP sender (needs the App password + a webhook secret in Vercel env), `docs/proposals-p-t-u.md`.
 
 ## Useful commands
 

@@ -139,6 +139,7 @@ export type Database = {
           notes: string | null
           move_in_date: string
           move_out_date: string | null
+          rent_due_day: number | null
           created_at: string
           updated_at: string
         }
@@ -150,6 +151,7 @@ export type Database = {
           notes?: string | null
           move_in_date: string
           move_out_date?: string | null
+          rent_due_day?: number | null
           created_at?: string
           updated_at?: string
         }
@@ -161,6 +163,7 @@ export type Database = {
           notes?: string | null
           move_in_date?: string
           move_out_date?: string | null
+          rent_due_day?: number | null
           created_at?: string
           updated_at?: string
         }
@@ -184,6 +187,7 @@ export type Database = {
           status: string
           payment_date: string | null
           notes: string | null
+          kind: string
           created_at: string
           updated_at: string
         }
@@ -196,6 +200,7 @@ export type Database = {
           status?: string
           payment_date?: string | null
           notes?: string | null
+          kind?: string
           created_at?: string
           updated_at?: string
         }
@@ -208,6 +213,7 @@ export type Database = {
           status?: string
           payment_date?: string | null
           notes?: string | null
+          kind?: string
           created_at?: string
           updated_at?: string
         }

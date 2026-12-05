@@ -1,4 +1,6 @@
-# P, T, U: waiting for the owner
+# P, T, U
+
+**T and U are done** (owner ran the SQL on 2026-12-05; now migration 9). Only P is still waiting.
 
 These three need a database change or an outside service, so they are **not switched on yet**.
 The app does not use any of the new columns until you say yes and run the SQL.

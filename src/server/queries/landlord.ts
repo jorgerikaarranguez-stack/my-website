@@ -140,7 +140,7 @@ export async function getMyOccupants({ showPast = false } = {}) {
   let query = supabase
     .from("occupants")
     .select(
-      `id, full_name, contact_phone, notes, move_in_date, move_out_date, room_id,
+      `id, full_name, contact_phone, notes, move_in_date, move_out_date, rent_due_day, room_id,
        rooms!inner ( name, monthly_price, pricing_type, properties!inner ( id, name, landlord_id ) )`,
     )
     .eq("rooms.properties.landlord_id", user.id)
@@ -161,7 +161,7 @@ export async function getMyPayments({ status, propertyId }: { status?: string; p
   let query = supabase
     .from("payment_records")
     .select(
-      `id, amount, period_start, period_end, status, payment_date, notes, occupant_id, created_at,
+      `id, amount, period_start, period_end, status, payment_date, notes, kind, occupant_id, created_at,
        occupants!inner ( full_name, rooms!inner ( id, name, properties!inner ( id, name, landlord_id ) ) )`,
     )
     .eq("occupants.rooms.properties.landlord_id", user.id)
@@ -210,7 +210,7 @@ export async function getOccupancyByProperty() {
       .select(
         `id, name,
          rooms ( id, name, capacity, pricing_type, monthly_price, status, archived_at,
-           occupants ( id, full_name, contact_phone, notes, move_in_date, move_out_date ) )`,
+           occupants ( id, full_name, contact_phone, notes, move_in_date, move_out_date, rent_due_day ) )`,
       )
       .eq("landlord_id", user.id)
       .is("archived_at", null)

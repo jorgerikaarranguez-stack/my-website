@@ -5,7 +5,7 @@ import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { InitialsAvatar } from "@/components/shared/initials-avatar";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
-import { currentMonthRange, today } from "@/lib/dates";
+import { currentMonthRange, dueLabel, rentDueDay, today } from "@/lib/dates";
 import { formatDate, formatPeso, suggestedRent } from "@/lib/format";
 import { markPaymentPaidAction, savePaymentAction } from "@/server/actions/records";
 import type { OccupancyProperty, OccupantOption, PaymentRow } from "@/server/queries/landlord";
@@ -29,7 +29,10 @@ export function ThisMonthPayments({
   occupantOptions: OccupantOption[];
 }) {
   const month = currentMonthRange();
-  const thisMonth = payments.filter((p) => p.period_start <= month.end && p.period_end >= month.start);
+  // Only rent counts here; deposits and bills are kept in All records.
+  const thisMonth = payments.filter(
+    (p) => (p.kind ?? "rent") === "rent" && p.period_start <= month.end && p.period_end >= month.start,
+  );
   const recordFor = (occupantId: string) => {
     const mine = thisMonth.filter((p) => p.occupant_id === occupantId);
     return mine.find((p) => p.status === "paid") ?? mine[0];
@@ -97,6 +100,7 @@ export function ThisMonthPayments({
                         {room.current.map((o) => {
                           const rent = suggestedRent(room.monthly_price, room.pricing_type, room.current.length);
                           const record = recordFor(o.id);
+                          const due = record?.status === "paid" ? null : dueLabel(rentDueDay(o.rent_due_day, o.move_in_date));
                           return (
                             <li
                               key={o.id}
@@ -113,6 +117,11 @@ export function ThisMonthPayments({
                                         ? `${formatPeso(Number(record.amount))} recorded, not paid yet`
                                         : `Usual rent ${formatPeso(rent)}`}
                                   </p>
+                                  {due && (
+                                    <p className={due.overdue ? "text-sm font-semibold text-warning" : "text-sm text-muted-foreground"}>
+                                      {due.text}
+                                    </p>
+                                  )}
                                 </div>
                               </div>
                               <div className="flex flex-wrap items-center gap-2">
@@ -136,6 +145,7 @@ export function ThisMonthPayments({
                                         ? markPaymentPaidAction.bind(null, record.id)
                                         : savePaymentAction.bind(null, null, {
                                             occupantId: o.id,
+                                            kind: "rent",
                                             amount: String(rent),
                                             periodStart: month.start,
                                             periodEnd: month.end,

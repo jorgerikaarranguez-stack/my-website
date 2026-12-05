@@ -38,7 +38,7 @@ export function OccupantDialog({ trigger, roomOptions, occupant, defaultRoomId }
   const [open, setOpen] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
-  const empty: OccupantInput = { roomId: defaultRoomId ?? "", fullName: "", contactPhone: "", moveInDate: today(), moveOutDate: "", notes: "" };
+  const empty: OccupantInput = { roomId: defaultRoomId ?? "", fullName: "", contactPhone: "", moveInDate: today(), moveOutDate: "", rentDueDay: "", notes: "" };
 
   const form = useForm<OccupantInput, unknown, z.output<typeof occupantSchema>>({
     resolver: zodResolver(occupantSchema),
@@ -129,6 +129,26 @@ export function OccupantDialog({ trigger, roomOptions, occupant, defaultRoomId }
                 </Field>
               )}
             </div>
+            <Field data-invalid={!!errors.rentDueDay} className="sm:max-w-[calc(50%-0.5rem)]">
+              <FieldLabel htmlFor="o-due">
+                Rent due every month on day <span className="font-normal text-muted-foreground">(optional)</span>
+              </FieldLabel>
+              <Input
+                id="o-due"
+                type="number"
+                inputMode="numeric"
+                min={1}
+                max={28}
+                placeholder="e.g. 5"
+                aria-describedby="o-due-help"
+                aria-invalid={!!errors.rentDueDay}
+                {...form.register("rentDueDay")}
+              />
+              <p id="o-due-help" className="text-sm text-muted-foreground">
+                1 to 28. Leave empty to use the move-in day.
+              </p>
+              <FieldError errors={[errors.rentDueDay]} />
+            </Field>
             <Field data-invalid={!!errors.notes}>
               <FieldLabel htmlFor="o-notes">
                 Notes <span className="font-normal text-muted-foreground">(optional)</span>

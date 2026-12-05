@@ -18,6 +18,8 @@ export type ReceiptData = {
   propertyName: string;
   roomName: string;
   occupantName: string;
+  /** What the money is for, e.g. "Rent" or "Deposit". */
+  kind: string;
   amount: number;
   periodStart: string;
   periodEnd: string;
@@ -30,6 +32,7 @@ export type ReceiptData = {
 export function ReceiptDialog({ receipt: r }: { receipt: ReceiptData }) {
   const rows: [string, string][] = [
     ["Received from", r.occupantName],
+    ["Payment for", r.kind],
     ["Boarding house", r.propertyName],
     ["Room", r.roomName],
     [
@@ -64,7 +67,7 @@ export function ReceiptDialog({ receipt: r }: { receipt: ReceiptData }) {
           className="rounded-2xl border p-5 text-foreground"
         >
           <p className="text-xs font-semibold text-muted-foreground">
-            Rent receipt no. {r.id.slice(0, 8).toUpperCase()}
+            Receipt no. {r.id.slice(0, 8).toUpperCase()}
           </p>
           <p className="mt-1 text-lg font-bold">{r.propertyName}</p>
           <p className="mt-4 text-3xl font-bold tabular-nums">
