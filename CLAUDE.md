@@ -72,6 +72,8 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 
 - [x] **H. Add occupant on every room with space (owner)** — Occupants page: rooms that already have people and are still Open (`status = 'available'`, fewer people than capacity) end with a dashed row "N spaces left" + **Add occupant** (room preselected via `defaultRoomId`); empty rooms keep their existing button. Whole-room rentals that are taken show as Full, so the button is not offered there (top Add occupant still works).
 
+- [x] **I. Add several rooms at once (owner)** — Add room dialog has a checkbox "Add several rooms at once": name start (default "Room") + from/to numbers (max 30, preview of the names), same type/price/capacity. `createRoomsAction(propertyId, input, names)` checks ownership, validates every room with the unchanged `roomSchema`, skips names already used in the property (case-insensitive, reported in the toast) and inserts the rest in one insert. Not tested logged in.
+
 ## Useful commands
 
 ```bash
