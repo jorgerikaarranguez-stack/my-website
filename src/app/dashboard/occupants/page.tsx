@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { MoveOutDialog } from "@/components/dashboard/move-out-dialog";
+import { MoveRoomDialog } from "@/components/dashboard/move-room-dialog";
+import { RoomBoard } from "@/components/dashboard/room-board";
 import { OccupantDialog } from "@/components/dashboard/occupant-dialog";
 import { PaymentDialog } from "@/components/dashboard/payment-dialog";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
@@ -105,9 +107,11 @@ function PropertyGroup({
         </p>
       </header>
 
+      {property.rooms.length > 0 && <RoomBoard rooms={property.rooms} />}
+
       <ul className="divide-y">
         {property.rooms.map((room) => (
-          <li key={room.id} className="px-5 py-4">
+          <li key={room.id} id={`room-${room.id}`} className="scroll-mt-24 px-5 py-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="flex items-center gap-3 font-semibold">
                 <span className="flex size-9 items-center justify-center rounded-full bg-olive-muted text-olive-strong">
@@ -166,6 +170,21 @@ function PropertyGroup({
                             <ReceiptIcon /> <span className="hidden md:inline">Payment</span>
                           </Button>
                         }
+                      />
+                      <MoveRoomDialog
+                        name={o.full_name}
+                        roomOptions={roomOptions}
+                        occupant={{
+                          id: o.id,
+                          values: {
+                            roomId: room.id,
+                            fullName: o.full_name,
+                            contactPhone: o.contact_phone ?? "",
+                            moveInDate: o.move_in_date,
+                            moveOutDate: "",
+                            notes: o.notes ?? "",
+                          },
+                        }}
                       />
                       <MoveOutDialog occupantId={o.id} name={o.full_name} moveInDate={o.move_in_date} />
                       <OccupantDialog
