@@ -86,7 +86,7 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 
 - [x] **W, X, Y, Z. Listing extras** — "Listing last updated" (`properties.updated_at`); Save heart (`SaveButton` on cards and the listing page) with a "Saved" sheet in the header (`SavedPlaces`, `lib/saved-places.ts`, localStorage only, no new route); contact card "Call" and "Text" (`sms:`) rows; Share already existed.
 
-- [x] **Q. Forgot password** — "Forgot password?" on login → `/forgot-password` (`requestPasswordResetAction`, always says "sent") → email link → `/auth/confirm` route (handles `code` or `token_hash`) → `/reset-password` (`updatePasswordAction`, same password rules as registration) → dashboard. Owner must add the redirect URL and custom SMTP in Supabase: `docs/proposals-p-t-u.md`. Not tested end to end (no test account; no email sent from here).
+- [x] **Q. Forgot password** — "Forgot password?" on login → `/forgot-password` (`requestPasswordResetAction`, always says "sent") → email link → `/auth/confirm` route (handles `code` or `token_hash`) → `/reset-password` (`updatePasswordAction`, same password rules as registration) → dashboard. Owner set up custom SMTP 2026-12-05: Gmail `abodee.mati@gmail.com` (smtp.gmail.com:465, App password; Username must equal the sender, a mismatch gave `535 BadCredentials` in Supabase Auth logs). Reset email confirmed arriving.
 
 - [ ] **P, T, U (waiting for owner)** — `docs/proposals-p-t-u.md`: T rent due day and U payment kinds as SQL in `supabase/proposals/` (not applied, app does not use them yet); P inquiry emails need a Resend key + webhook secret in Vercel, then an `/api/inquiry-email` route and a Supabase webhook.
 
