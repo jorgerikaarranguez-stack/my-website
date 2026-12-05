@@ -66,7 +66,8 @@ export async function getMyProperty(id: string) {
       .select(
         `*, barangays ( name ),
          property_photos ( id, storage_path, is_cover, sort_order, created_at ),
-         property_amenities ( amenity_id )`,
+         property_amenities ( amenity_id ),
+         rooms ( id, archived_at )`,
       )
       .eq("id", id)
       .eq("landlord_id", user.id)
@@ -81,6 +82,7 @@ export async function getMyProperty(id: string) {
       (a, b) => a.sort_order - b.sort_order || a.created_at.localeCompare(b.created_at),
     ),
     amenityIds: data.property_amenities.map((a) => a.amenity_id),
+    activeRoomCount: data.rooms.filter((r) => !r.archived_at).length,
   };
 }
 
