@@ -74,6 +74,22 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 
 - [x] **I. Add several rooms at once (owner)** — Add room dialog has a checkbox "Add several rooms at once": name start (default "Room") + from/to numbers (max 30, preview of the names), same type/price/capacity. `createRoomsAction(propertyId, input, names)` checks ownership, validates every room with the unchanged `roomSchema`, skips names already used in the property (case-insensitive, reported in the toast) and inserts the rest in one insert. Not tested logged in.
 
+- [x] **Full-screen photo viewer (owner)** — viewer covers the whole screen, every photo whole (`object-contain`), any orientation; swipe, arrow keys, dots.
+
+- [x] **M. Listing checklist** — `ListingChecklist` on each property (Details, Rooms, Photos, Submit for review; progress bar, "Next:" button), hidden once published/suspended or archived.
+
+- [x] **N. New inquiries** — count badge on "Inquiries" in the landlord sidebar (dot on the phone bar) via `NewInquiryBadge` (`getNewInquiryCount`, streamed in `Suspense`); notice link on the overview when there are new ones.
+
+- [x] **K, L. Room board + move** — Occupants: `RoomBoard` tiles per property (Open / Partly filled / Full / Not available, link to the room); `MoveRoomDialog` moves a person to another open room in one step (`saveOccupantAction` with a new `roomId`).
+
+- [x] **R, S, V. Money tools** — Payments "All records": `IncomeSummary` (last 6 months, paid vs not yet, by rent month); receipt (`ReceiptDialog`, print or Save as PDF; print CSS in globals.css shows only `[data-print-receipt]`); `CsvButton` (client Blob, BOM, formula-safe) on payments and occupants.
+
+- [x] **W, X, Y, Z. Listing extras** — "Listing last updated" (`properties.updated_at`); Save heart (`SaveButton` on cards and the listing page) with a "Saved" sheet in the header (`SavedPlaces`, `lib/saved-places.ts`, localStorage only, no new route); contact card "Call" and "Text" (`sms:`) rows; Share already existed.
+
+- [x] **Q. Forgot password** — "Forgot password?" on login → `/forgot-password` (`requestPasswordResetAction`, always says "sent") → email link → `/auth/confirm` route (handles `code` or `token_hash`) → `/reset-password` (`updatePasswordAction`, same password rules as registration) → dashboard. Owner must add the redirect URL and custom SMTP in Supabase: `docs/proposals-p-t-u.md`. Not tested end to end (no test account; no email sent from here).
+
+- [ ] **P, T, U (waiting for owner)** — `docs/proposals-p-t-u.md`: T rent due day and U payment kinds as SQL in `supabase/proposals/` (not applied, app does not use them yet); P inquiry emails need a Resend key + webhook secret in Vercel, then an `/api/inquiry-email` route and a Supabase webhook.
+
 ## Useful commands
 
 ```bash
