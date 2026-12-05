@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { SpinnerIcon } from "@phosphor-icons/react";
 import { useState, useTransition } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import type { z } from "zod";
 
@@ -28,7 +28,7 @@ import { createRoomAction, updateRoomAction } from "@/server/actions/rooms";
 type RoomDialogProps = {
   trigger: React.ReactNode;
   propertyId: string;
-  roomTypes: { id: number; label: string }[];
+  roomTypes: { id: number; label: string; code?: string }[];
   room?: { id: string; values: RoomInput; activeOccupants?: number };
 };
 
@@ -40,6 +40,17 @@ const EMPTY: RoomInput = {
   capacity: 1,
   status: "available",
   description: "",
+};
+
+/**
+ * Plain explanation of each room type, and how rent is usually charged for it.
+ * Picking a type sets that rent choice for you; you can still change it.
+ */
+const ROOM_TYPE_HELP: Record<string, { help: string; pricing: "per_room" | "per_bed" }> = {
+  single: { help: "A private room for one person.", pricing: "per_room" },
+  shared: { help: "One room for 2 to 4 people who rent it together, like friends or siblings.", pricing: "per_room" },
+  bedspace: { help: "One bed in a room shared with other boarders. Each person pays for their own bed.", pricing: "per_bed" },
+  studio: { help: "A room with its own bathroom and small kitchen, like a tiny apartment.", pricing: "per_room" },
 };
 
 /** Add or edit a room in a dialog. */
@@ -57,6 +68,9 @@ export function RoomDialog({ trigger, propertyId, roomTypes, room }: RoomDialogP
     defaultValues: initial,
   });
   const { errors } = form.formState;
+  const typeId = useWatch({ control: form.control, name: "roomTypeId" });
+  const typeCode = roomTypes.find((t) => String(t.id) === String(typeId))?.code;
+  const typeHelp = typeCode ? ROOM_TYPE_HELP[typeCode] : undefined;
 
   const onSubmit = (values: z.output<typeof roomSchema>) => {
     setServerError(null);
@@ -102,7 +116,15 @@ export function RoomDialog({ trigger, propertyId, roomTypes, room }: RoomDialogP
                   control={form.control}
                   name="roomTypeId"
                   render={({ field }) => (
-                    <Select value={field.value ? String(field.value) : ""} onValueChange={field.onChange}>
+                    <Select
+                      value={field.value ? String(field.value) : ""}
+                      onValueChange={(value) => {
+                        field.onChange(value);
+                        const code = roomTypes.find((t) => String(t.id) === value)?.code;
+                        const pricing = code ? ROOM_TYPE_HELP[code]?.pricing : undefined;
+                        if (pricing) form.setValue("pricingType", pricing);
+                      }}
+                    >
                       <SelectTrigger id="r-type" className="w-full" aria-invalid={!!errors.roomTypeId}>
                         <SelectValue placeholder="Choose" />
                       </SelectTrigger>
@@ -119,6 +141,7 @@ export function RoomDialog({ trigger, propertyId, roomTypes, room }: RoomDialogP
                 <FieldError errors={[errors.roomTypeId]} />
               </Field>
             </div>
+            {typeHelp && <FieldDescription className="-mt-1">{typeHelp.help}</FieldDescription>}
 
             <div className="grid gap-4 sm:grid-cols-2">
               <Field data-invalid={!!errors.monthlyPrice}>
@@ -127,7 +150,7 @@ export function RoomDialog({ trigger, propertyId, roomTypes, room }: RoomDialogP
                 <FieldError errors={[errors.monthlyPrice]} />
               </Field>
               <Field>
-                <FieldLabel htmlFor="r-pricing">Price is charged</FieldLabel>
+                <FieldLabel htmlFor="r-pricing">How rent is charged</FieldLabel>
                 <Controller
                   control={form.control}
                   name="pricingType"
@@ -137,8 +160,8 @@ export function RoomDialog({ trigger, propertyId, roomTypes, room }: RoomDialogP
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="per_room">Per room (whole room)</SelectItem>
-                        <SelectItem value="per_bed">Per head (each person)</SelectItem>
+                        <SelectItem value="per_room">Whole room (one rent for the room)</SelectItem>
+                        <SelectItem value="per_bed">Per person (each boarder pays)</SelectItem>
                       </SelectContent>
                     </Select>
                   )}
@@ -148,7 +171,7 @@ export function RoomDialog({ trigger, propertyId, roomTypes, room }: RoomDialogP
 
             <div className="grid gap-4 sm:grid-cols-2">
               <Field data-invalid={!!errors.capacity}>
-                <FieldLabel htmlFor="r-capacity">Capacity (people)</FieldLabel>
+                <FieldLabel htmlFor="r-capacity">How many people can stay</FieldLabel>
                 <Input id="r-capacity" type="number" inputMode="numeric" min={1} max={20} aria-invalid={!!errors.capacity} {...form.register("capacity")} />
                 <FieldError errors={[errors.capacity]} />
               </Field>
