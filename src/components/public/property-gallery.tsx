@@ -1,10 +1,10 @@
 "use client";
 
-import { ImagesIcon } from "@phosphor-icons/react";
+import { ImagesIcon, XIcon } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 
 import { PropertyImage } from "@/components/public/property-image";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { isIllustration } from "@/lib/photos";
 import { cn } from "@/lib/utils";
 
@@ -13,7 +13,8 @@ type Photo = { id: string; storage_path: string };
 /**
  * Photo-first gallery: one large photo with up to four beside it, and a
  * viewer: a swipe carousel (swipe, arrow keys, dots below with the current
- * one filled; no arrow buttons, at the owner's request). Every photo fills the same frame.
+ * one filled; no arrow buttons, at the owner's request). The viewer fills the
+ * whole screen and shows each photo complete (object-contain), in any orientation.
  */
 export function PropertyGallery({ photos: allPhotos, name }: { photos: Photo[]; name: string }) {
   const [open, setOpen] = useState(false);
@@ -86,16 +87,30 @@ export function PropertyGallery({ photos: allPhotos, name }: { photos: Photo[]; 
       </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
+        {/* Full-screen viewer: dark background, every photo shown whole (no cropping), any screen or orientation. */}
         <DialogContent
+          showCloseButton={false}
           onCloseAutoFocus={(e) => {
             e.preventDefault();
             opener.current?.focus();
           }}
-          className="max-w-[min(64rem,calc(100vw-2rem))] gap-3 p-3 sm:max-w-[min(64rem,calc(100vw-2rem))]"
+          className="top-0 left-0 flex h-[100dvh] w-screen max-w-none translate-x-0 translate-y-0 flex-col gap-0 rounded-none bg-neutral-950 p-0 text-white ring-0 sm:max-w-none"
         >
-          <DialogTitle className="px-1 text-base">
-            Photo {index + 1} of {photos.length}
-          </DialogTitle>
+          {/* Title and close float over the top edge, so the photo can use the full height. */}
+          <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-3 bg-gradient-to-b from-black/70 to-transparent px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-6">
+            <DialogTitle className="text-base font-semibold text-white">
+              Photo {index + 1} of {photos.length}
+            </DialogTitle>
+            <DialogClose asChild>
+              <button
+                type="button"
+                aria-label="Close photos"
+                className="flex size-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:ring-3 focus-visible:ring-white/70 focus-visible:outline-none"
+              >
+                <XIcon className="size-5" weight="bold" aria-hidden />
+              </button>
+            </DialogClose>
+          </div>
           <PhotoCarousel photos={photos} name={name} index={index} onIndexChange={setIndex} />
         </DialogContent>
       </Dialog>
@@ -143,7 +158,8 @@ function PhotoButton({
 
 /**
  * Swipeable photo strip (native scroll snapping, so phones swipe naturally).
- * Each photo fills the same frame and the dot of the photo on screen is filled.
+ * Each photo is shown whole, as large as the screen allows; the dot of the photo
+ * on screen is filled. Turning the phone keeps the same photo in view.
  */
 function PhotoCarousel({
   photos,
@@ -167,6 +183,16 @@ function PhotoCarousel({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // After a resize or rotation the slide width changes: stay on the same photo.
+  useEffect(() => {
+    const keep = () => {
+      const el = track.current;
+      if (el) el.scrollTo({ left: index * el.clientWidth, behavior: "instant" });
+    };
+    window.addEventListener("resize", keep);
+    return () => window.removeEventListener("resize", keep);
+  }, [index]);
+
   const goTo = (i: number) => {
     const el = track.current;
     if (!el) return;
@@ -178,13 +204,13 @@ function PhotoCarousel({
 
   return (
     <div
-      className="space-y-3"
+      className="flex min-h-0 flex-1 flex-col"
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") goTo(index + 1);
         if (e.key === "ArrowLeft") goTo(index - 1);
       }}
     >
-      <div className="relative">
+      <div className="relative min-h-0 flex-1">
         <div
           ref={track}
           role="region"
@@ -195,21 +221,29 @@ function PhotoCarousel({
             const i = Math.round(el.scrollLeft / el.clientWidth);
             if (i !== index && i >= 0 && i < photos.length) onIndexChange(i);
           }}
-          className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-2xl focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex h-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain focus-visible:ring-3 focus-visible:ring-white/60 focus-visible:outline-none focus-visible:ring-inset [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {photos.map((photo, i) => (
             <div
               key={photo.id}
-              className="relative aspect-[4/3] max-h-[68svh] w-full shrink-0 snap-center snap-always bg-muted"
+              className="relative h-full w-full shrink-0 snap-center snap-always"
               aria-hidden={i !== index}
             >
-              <PropertyImage path={photo.storage_path} alt={`${name}, photo ${i + 1}`} sizes="(min-width: 1024px) 64rem, 100vw" />
+              <PropertyImage
+                path={photo.storage_path}
+                alt={`${name}, photo ${i + 1}`}
+                sizes="100vw"
+                className="object-contain"
+              />
             </div>
           ))}
         </div>
       </div>
       {many && (
-        <ul className="flex flex-wrap justify-center gap-0.5" aria-label="Choose a photo">
+        <ul
+          className="absolute inset-x-0 bottom-0 z-10 flex flex-wrap justify-center gap-0.5 bg-gradient-to-t from-black/70 to-transparent px-4 pt-6 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+          aria-label="Choose a photo"
+        >
           {photos.map((photo, i) => (
             <li key={photo.id}>
               <button
@@ -217,12 +251,12 @@ function PhotoCarousel({
                 onClick={() => goTo(i)}
                 aria-label={`Show photo ${i + 1}`}
                 aria-current={i === index ? "true" : undefined}
-                className="group flex size-7 items-center justify-center rounded-full focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                className="group flex size-7 items-center justify-center rounded-full focus-visible:ring-3 focus-visible:ring-white/70 focus-visible:outline-none"
               >
                 <span
                   className={cn(
-                    "block size-2.5 rounded-full border-[1.5px] border-primary transition-colors",
-                    i === index ? "bg-primary" : "bg-transparent group-hover:bg-primary/30",
+                    "block size-2.5 rounded-full border-[1.5px] border-white transition-colors",
+                    i === index ? "bg-white" : "bg-transparent group-hover:bg-white/40",
                   )}
                 />
               </button>
