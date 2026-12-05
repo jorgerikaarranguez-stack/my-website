@@ -23,7 +23,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { currentMonthRange, today } from "@/lib/dates";
-import { paymentSchema, type PaymentInput } from "@/lib/validations/landlord";
+import { PAYMENT_KIND_LABELS, PAYMENT_KINDS, paymentSchema, type PaymentInput } from "@/lib/validations/landlord";
 import { savePaymentAction } from "@/server/actions/records";
 
 type OccupantChoice = { id: string; label: string; rent?: number; current?: boolean };
@@ -43,6 +43,7 @@ export function PaymentDialog({ trigger, occupantOptions, payment, defaults }: P
   const month = currentMonthRange();
   const empty: PaymentInput = {
     occupantId: "",
+    kind: "rent",
     amount: "",
     periodStart: month.start,
     periodEnd: month.end,
@@ -120,6 +121,28 @@ export function PaymentDialog({ trigger, occupantOptions, payment, defaults }: P
                 )}
               />
               <FieldError errors={[errors.occupantId]} />
+            </Field>
+
+            <Field>
+              <FieldLabel htmlFor="pay-kind">What is this for?</FieldLabel>
+              <Controller
+                control={form.control}
+                name="kind"
+                render={({ field }) => (
+                  <Select value={field.value ?? "rent"} onValueChange={field.onChange}>
+                    <SelectTrigger id="pay-kind" className="w-full">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {PAYMENT_KINDS.map((k) => (
+                        <SelectItem key={k} value={k}>
+                          {PAYMENT_KIND_LABELS[k]}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                )}
+              />
             </Field>
 
             <div className="grid gap-4 sm:grid-cols-2">

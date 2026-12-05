@@ -25,6 +25,7 @@ import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
 import { getCurrentUser } from "@/lib/auth";
 import { compareRoomNames, formatDate, formatPeso } from "@/lib/format";
+import { PAYMENT_KIND_LABELS, type PaymentKind } from "@/lib/validations/landlord";
 import {
   deletePaymentAction,
   markPaymentPaidAction,
@@ -37,6 +38,8 @@ import {
   type OccupantOption,
   type PaymentRow,
 } from "@/server/queries/landlord";
+
+const kindLabel = (kind: string | null | undefined) => PAYMENT_KIND_LABELS[(kind ?? "rent") as PaymentKind] ?? "Rent";
 
 export const metadata: Metadata = { title: "Payment records" };
 
@@ -105,6 +108,7 @@ export default async function PaymentsPage({
     Property: p.propertyName,
     Room: p.roomName,
     Occupant: p.occupantName,
+    Type: kindLabel(p.kind),
     Amount: Number(p.amount),
     "Period start": p.period_start,
     "Period end": p.period_end,
@@ -308,6 +312,9 @@ function PaymentItem({
             <span className="ml-1 font-semibold tabular-nums">
               {formatPeso(Number(p.amount))}
             </span>
+            <span className="ml-2 rounded-full bg-card px-2.5 py-0.5 align-middle text-xs font-semibold">
+              {kindLabel(p.kind)}
+            </span>
           </p>
           <p className="text-sm text-muted-foreground">
             {formatDate(p.period_start)} – {formatDate(p.period_end)}
@@ -324,6 +331,7 @@ function PaymentItem({
               propertyName: p.propertyName,
               roomName: p.roomName,
               occupantName: p.occupantName,
+              kind: kindLabel(p.kind),
               amount: Number(p.amount),
               periodStart: p.period_start,
               periodEnd: p.period_end,
@@ -354,6 +362,7 @@ function PaymentItem({
             id: p.id,
             values: {
               occupantId: p.occupant_id,
+              kind: (p.kind ?? "rent") as PaymentKind,
               amount: String(p.amount),
               periodStart: p.period_start,
               periodEnd: p.period_end,

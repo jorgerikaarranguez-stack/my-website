@@ -22,6 +22,7 @@ function occupantRow(d: z.output<typeof occupantSchema>) {
     contact_phone: d.contactPhone || null,
     move_in_date: d.moveInDate,
     move_out_date: d.moveOutDate || null,
+    rent_due_day: d.rentDueDay === "" || d.rentDueDay === undefined ? null : d.rentDueDay,
     notes: d.notes || null,
   };
 }
@@ -74,6 +75,7 @@ export async function deleteOccupantAction(id: string): Promise<ActionResult> {
 function paymentRow(d: z.output<typeof paymentSchema>) {
   return {
     occupant_id: d.occupantId,
+    kind: d.kind,
     amount: d.amount,
     period_start: d.periodStart,
     period_end: d.periodEnd,

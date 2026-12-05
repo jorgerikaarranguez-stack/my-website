@@ -21,7 +21,7 @@ import { InitialsAvatar } from "@/components/shared/initials-avatar";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
-import { currentMonthRange } from "@/lib/dates";
+import { currentMonthRange, ordinal, rentDueDay } from "@/lib/dates";
 import { formatDate, suggestedRent } from "@/lib/format";
 import { deleteOccupantAction } from "@/server/actions/records";
 import {
@@ -202,6 +202,7 @@ function PropertyGroup({
                         <p className="text-sm text-muted-foreground">
                           Moved in {formatDate(o.move_in_date)}
                           {o.contact_phone ? `, ${o.contact_phone}` : ""}
+                          {`, rent due the ${ordinal(rentDueDay(o.rent_due_day, o.move_in_date))}`}
                         </p>
                       </div>
                     </div>
@@ -242,6 +243,7 @@ function PropertyGroup({
                             contactPhone: o.contact_phone ?? "",
                             moveInDate: o.move_in_date,
                             moveOutDate: "",
+                            rentDueDay: o.rent_due_day ?? "",
                             notes: o.notes ?? "",
                           },
                         }}
@@ -261,6 +263,7 @@ function PropertyGroup({
                             contactPhone: o.contact_phone ?? "",
                             moveInDate: o.move_in_date,
                             moveOutDate: o.move_out_date ?? "",
+                            rentDueDay: o.rent_due_day ?? "",
                             notes: o.notes ?? "",
                           },
                         }}

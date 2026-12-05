@@ -62,6 +62,10 @@ export const occupantSchema = z
     contactPhone: phPhone,
     moveInDate: isoDate,
     moveOutDate: optionalIsoDate,
+    /** Day of the month rent is due (1-28); empty = use the move-in day. */
+    rentDueDay: z
+      .union([z.literal(""), z.coerce.number().int("Use a whole number.").min(1, "Use 1 to 28.").max(28, "Use 1 to 28.")])
+      .optional(),
     notes: optionalText(500, "Keep notes under 500 characters."),
   })
   .refine((v) => !v.moveOutDate || v.moveOutDate >= v.moveInDate, {
@@ -71,9 +75,21 @@ export const occupantSchema = z
 
 export type OccupantInput = z.input<typeof occupantSchema>;
 
+export const PAYMENT_KINDS = ["rent", "deposit", "advance", "electricity", "water", "other"] as const;
+export type PaymentKind = (typeof PAYMENT_KINDS)[number];
+export const PAYMENT_KIND_LABELS: Record<PaymentKind, string> = {
+  rent: "Rent",
+  deposit: "Deposit",
+  advance: "Advance rent",
+  electricity: "Electricity",
+  water: "Water",
+  other: "Other",
+};
+
 export const paymentSchema = z
   .object({
     occupantId: z.uuid("Choose who paid."),
+    kind: z.enum(PAYMENT_KINDS).default("rent"),
     amount: z.coerce.number({ error: "Enter the amount." }).positive("Amount must be more than ₱0.").max(999999, "Too high."),
     periodStart: isoDate,
     periodEnd: isoDate,
