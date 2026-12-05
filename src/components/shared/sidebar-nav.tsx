@@ -47,6 +47,9 @@ export type NavItem = {
   exact?: boolean;
   /** Shorter name for the phone menu bar, where space is tight. */
   short?: string;
+  /** Optional count shown next to the label (sidebar) and on the icon (phone bar), e.g. new inquiries. */
+  badge?: React.ReactNode;
+  badgeDot?: React.ReactNode;
 };
 
 /**
@@ -94,6 +97,7 @@ function NavList({ items, pathname }: { items: NavItem[]; pathname: string | nul
               )}
               <IconComponent weight={active ? "fill" : "regular"} className="relative size-[1.375rem] shrink-0" aria-hidden />
               <span className="relative">{item.label}</span>
+              {item.badge}
             </Link>
           </li>
         );
@@ -155,7 +159,10 @@ function TabList({ items, pathname }: { items: NavItem[]; pathname: string | nul
                   transition={{ type: "spring", stiffness: 500, damping: 40 }}
                 />
               )}
-              <IconComponent weight={active ? "fill" : "regular"} className="relative size-[1.375rem] shrink-0" aria-hidden />
+              <span className="relative">
+                <IconComponent weight={active ? "fill" : "regular"} className="size-[1.375rem] shrink-0" aria-hidden />
+                {item.badgeDot}
+              </span>
               {active && (
                 <span className={cn("relative truncate text-[0.8125rem]", compact ? "sr-only" : "max-[379px]:sr-only")}>
                   {item.short ?? item.label}

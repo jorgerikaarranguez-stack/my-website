@@ -1,7 +1,7 @@
 import "server-only";
 
 import { compareRoomNames, suggestedRent } from "@/lib/format";
-import { requireRole } from "@/lib/auth";
+import { getCurrentUser, requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -345,3 +345,16 @@ export async function getLandlordOverview() {
 }
 
 export type OverviewProperty = Awaited<ReturnType<typeof getLandlordOverview>>["properties"][number];
+
+/** How many inquiries are still "new" (for the menu badge). Never redirects: 0 when not a landlord. */
+export async function getNewInquiryCount(): Promise<number> {
+  const user = await getCurrentUser();
+  if (!user || user.role !== "landlord") return 0;
+  const supabase = await createClient();
+  const { count } = await supabase
+    .from("inquiries")
+    .select("id, properties!inner ( landlord_id )", { count: "exact", head: true })
+    .eq("properties.landlord_id", user.id)
+    .eq("status", "new");
+  return count ?? 0;
+}
