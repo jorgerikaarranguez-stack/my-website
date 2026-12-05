@@ -56,7 +56,7 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 
 - [x] **Resting glow (owner)** — a soft warm glow is behind the dormitory from the start (`glow` 0.45 → 1 over 0–420px scroll) and a deeper amber layer fades in on scroll (`dusk`), so the glow darkens as you scroll; reduced motion shows the resting glow only. Headline wrapper and `HeroRise` content are `relative z-10` so the glow never fades the text.
 
-- [x] **Card chips + photo carousel (owner)** — `PropertyCard` fact chips sit at the bottom of every card as two even chips side by side, or stacked when the card is narrower than 14.5rem (container query `@container` / `@[14.5rem]:grid-cols-2`), so all cards in a grid match; no wrapping mid-row. Photo viewer (`PropertyGallery` → `PhotoCarousel`) is a native scroll-snap swipe strip: every photo fills the same 4:3 frame (max 68svh, `object-cover`), no arrow buttons (owner: swipe only), arrow keys and trackpad also work, dots below (filled = current), opens on the clicked photo; thumbnails removed. Checked on 8 devices (320 phone to 1440 desktop); axe 0 in the viewer. Card grids tightened (owner: "big gap"): homepage panel `p-4 sm:p-6`, grid `gap-4` on the homepage and `/properties` (cards 315 → 341px at desktop, still 3 per row).
+- [x] **Card chips + photo carousel (owner)** — `PropertyCard` fact chips sit at the bottom of every card as two even chips side by side, or stacked when the card is narrower than 14.5rem (container query `@container` / `@[14.5rem]:grid-cols-2`), so all cards in a grid match; no wrapping mid-row. Photo viewer (`PropertyGallery` → `PhotoCarousel`) is a native scroll-snap swipe strip: (owner, later) full-screen viewer: `DialogContent` covers the whole screen (`h-[100dvh] w-screen`, near-black), each photo shown whole with `object-contain` in any orientation, title + close (44px) and dots float over the top/bottom edges on soft gradients, the photo stays in place on rotate/resize, no arrow buttons (owner: swipe only), arrow keys and trackpad also work, dots below (filled = current), opens on the clicked photo; thumbnails removed. Checked on 8 devices (320 phone to 1440 desktop); axe 0 in the viewer. Card grids tightened (owner: "big gap"): homepage panel `p-4 sm:p-6`, grid `gap-4` on the homepage and `/properties` (cards 315 → 341px at desktop, still 3 per row).
 
 - [x] **Room status can't be set to full by hand (owner, item J)** — room form offers only "Open for occupants" / "Not available (e.g. repairs)"; `createRoomAction`/`updateRoomAction` work out open vs full from current occupants with the database's own rule (`roomStatus`: whole-room rental full at 1, bedspace full when every bed is taken). Form shows "Living here now: X of Y"; rooms page shows "X of Y filled" on phones; room badges read Open / Full / Not available; occupant room picker says (full) / (not available). Schema, validation and DB triggers unchanged. Rooms wrongly marked full before this fix correct themselves when edited and saved. Not tested logged in (no test accounts).
 
@@ -73,6 +73,22 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 - [x] **H. Add occupant on every room with space (owner)** — Occupants page: rooms that already have people and are still Open (`status = 'available'`, fewer people than capacity) end with a dashed row "N spaces left" + **Add occupant** (room preselected via `defaultRoomId`); empty rooms keep their existing button. Whole-room rentals that are taken show as Full, so the button is not offered there (top Add occupant still works).
 
 - [x] **I. Add several rooms at once (owner)** — Add room dialog has a checkbox "Add several rooms at once": name start (default "Room") + from/to numbers (max 30, preview of the names), same type/price/capacity. `createRoomsAction(propertyId, input, names)` checks ownership, validates every room with the unchanged `roomSchema`, skips names already used in the property (case-insensitive, reported in the toast) and inserts the rest in one insert. Not tested logged in.
+
+- [x] **Full-screen photo viewer (owner)** — viewer covers the whole screen, every photo whole (`object-contain`), any orientation; swipe, arrow keys, dots.
+
+- [x] **M. Listing checklist** — `ListingChecklist` on each property (Details, Rooms, Photos, Submit for review; progress bar, "Next:" button), hidden once published/suspended or archived.
+
+- [x] **N. New inquiries** — count badge on "Inquiries" in the landlord sidebar (dot on the phone bar) via `NewInquiryBadge` (`getNewInquiryCount`, streamed in `Suspense`); notice link on the overview when there are new ones.
+
+- [x] **K, L. Room board + move** — Occupants: `RoomBoard` tiles per property (Open / Partly filled / Full / Not available, link to the room); `MoveRoomDialog` moves a person to another open room in one step (`saveOccupantAction` with a new `roomId`).
+
+- [x] **R, S, V. Money tools** — Payments "All records": `IncomeSummary` (last 6 months, paid vs not yet, by rent month); receipt (`ReceiptDialog`, print or Save as PDF; print CSS in globals.css shows only `[data-print-receipt]`); `CsvButton` (client Blob, BOM, formula-safe) on payments and occupants.
+
+- [x] **W, X, Y, Z. Listing extras** — "Listing last updated" (`properties.updated_at`); Save heart (`SaveButton` on cards and the listing page) with a "Saved" sheet in the header (`SavedPlaces`, `lib/saved-places.ts`, localStorage only, no new route); contact card "Call" and "Text" (`sms:`) rows; Share already existed.
+
+- [x] **Q. Forgot password** — "Forgot password?" on login → `/forgot-password` (`requestPasswordResetAction`, always says "sent") → email link → `/auth/confirm` route (handles `code` or `token_hash`) → `/reset-password` (`updatePasswordAction`, same password rules as registration) → dashboard. Owner must add the redirect URL and custom SMTP in Supabase: `docs/proposals-p-t-u.md`. Not tested end to end (no test account; no email sent from here).
+
+- [ ] **P, T, U (waiting for owner)** — `docs/proposals-p-t-u.md`: T rent due day and U payment kinds as SQL in `supabase/proposals/` (not applied, app does not use them yet); P inquiry emails need a Resend key + webhook secret in Vercel, then an `/api/inquiry-email` route and a Supabase webhook.
 
 ## Useful commands
 

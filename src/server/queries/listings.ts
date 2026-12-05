@@ -137,7 +137,7 @@ export async function getPropertyBySlug(slug: string) {
     .select(
       `id, slug, name, description, street_address, house_rules,
        contact_name, contact_phone, contact_email, facebook_url,
-       is_featured, is_sample, published_at,
+       is_featured, is_sample, published_at, updated_at,
        barangays ( name ),
        rooms ( id, name, description, pricing_type, monthly_price, capacity, status, room_types ( label ) ),
        property_photos ( id, storage_path, is_cover, sort_order ),

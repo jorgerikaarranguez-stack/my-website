@@ -7,6 +7,7 @@ import {
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { ListingChecklist } from "@/components/dashboard/listing-checklist";
 import { PropertyStatusActions } from "@/components/dashboard/property-status-actions";
 import { PropertyTabs } from "@/components/dashboard/property-tabs";
 import { SampleBadge } from "@/components/public/sample-badge";
@@ -76,6 +77,14 @@ export default async function PropertyLayout({ children, params }: LayoutProps<"
         <p className="mb-6 text-sm text-muted-foreground">{STATUS_HELP[property.status]}</p>
       )}
 
+      {!property.archived_at && (
+        <ListingChecklist
+          propertyId={property.id}
+          status={property.status}
+          roomCount={property.activeRoomCount}
+          photoCount={property.photos.length}
+        />
+      )}
       <PropertyTabs propertyId={property.id} counts={{ photos: property.photos.length }} />
       {children}
     </div>

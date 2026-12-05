@@ -1,7 +1,13 @@
-import { BedIcon, DoorOpenIcon, MapPinIcon, StarIcon } from "@phosphor-icons/react/ssr";
+import {
+  BedIcon,
+  DoorOpenIcon,
+  MapPinIcon,
+  StarIcon,
+} from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 
 import { PropertyImage } from "@/components/public/property-image";
+import { SaveButton } from "@/components/public/save-button";
 import { SampleBadge } from "@/components/public/sample-badge";
 import { formatPeso, pricingSuffix, slotsLabel } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -12,7 +18,13 @@ import type { ListingCard } from "@/server/queries/listings";
  * the card with the price on it, then the name, the barangay and fact chips.
  * The whole card is one link; it lifts a little and the photo zooms on hover.
  */
-export function PropertyCard({ listing, priority }: { listing: ListingCard; priority?: boolean }) {
+export function PropertyCard({
+  listing,
+  priority,
+}: {
+  listing: ListingCard;
+  priority?: boolean;
+}) {
   const href = `/properties/${listing.slug}`;
   const full = !listing.available_slots;
 
@@ -29,7 +41,12 @@ export function PropertyCard({ listing, priority }: { listing: ListingCard; prio
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
           {listing.is_featured && (
             <span className="flex h-7 items-center gap-1.5 rounded-full bg-card px-3 text-xs font-semibold">
-              <StarIcon weight="fill" className="size-3.5 text-brand" aria-hidden /> Featured
+              <StarIcon
+                weight="fill"
+                className="size-3.5 text-brand"
+                aria-hidden
+              />{" "}
+              Featured
             </span>
           )}
           {listing.is_sample && <SampleBadge className="bg-card" />}
@@ -39,13 +56,32 @@ export function PropertyCard({ listing, priority }: { listing: ListingCard; prio
             </span>
           )}
         </div>
+        {/* Above the card-wide link, so it can be tapped on its own. */}
+        <SaveButton
+          overlay
+          className="absolute top-2 right-2 z-10"
+          place={{
+            slug: listing.slug ?? "",
+            name: listing.name ?? "",
+            barangay: listing.barangay_name ?? "",
+            photo: listing.cover_photo_path,
+            price: listing.starting_price
+              ? `From ${formatPeso(listing.starting_price)} ${pricingSuffix(listing.starting_pricing_type)}`
+              : "Prices on request",
+          }}
+        />
         {/* Price on the photo, like the references' "₱18,000 / month" label. */}
         <p className="absolute bottom-3 left-3 rounded-full bg-sidebar/90 px-3.5 py-1.5 text-white supports-[backdrop-filter]:bg-sidebar/80 supports-[backdrop-filter]:backdrop-blur-md">
           {listing.starting_price ? (
             <>
               <span className="text-sm text-white/90">From </span>
-              <span className="font-bold">{formatPeso(listing.starting_price)}</span>
-              <span className="text-sm text-white/90"> {pricingSuffix(listing.starting_pricing_type)}</span>
+              <span className="font-bold">
+                {formatPeso(listing.starting_price)}
+              </span>
+              <span className="text-sm text-white/90">
+                {" "}
+                {pricingSuffix(listing.starting_pricing_type)}
+              </span>
             </>
           ) : (
             <span className="text-sm font-semibold">Prices on request</span>
@@ -76,7 +112,9 @@ export function PropertyCard({ listing, priority }: { listing: ListingCard; prio
           <li
             className={cn(
               "flex min-w-0 items-center justify-center gap-1.5 rounded-full px-2 py-1.5 font-medium whitespace-nowrap",
-              full ? "bg-muted text-muted-foreground" : "bg-success-muted text-success",
+              full
+                ? "bg-muted text-muted-foreground"
+                : "bg-success-muted text-success",
             )}
           >
             <BedIcon className="size-[1.125rem] shrink-0" aria-hidden />
@@ -84,8 +122,12 @@ export function PropertyCard({ listing, priority }: { listing: ListingCard; prio
           </li>
           {!!listing.available_rooms && (
             <li className="flex min-w-0 items-center justify-center gap-1.5 rounded-full bg-muted px-2 py-1.5 font-medium whitespace-nowrap">
-              <DoorOpenIcon className="size-[1.125rem] shrink-0 text-olive-strong" aria-hidden />
-              {listing.available_rooms} {listing.available_rooms === 1 ? "room" : "rooms"} free
+              <DoorOpenIcon
+                className="size-[1.125rem] shrink-0 text-olive-strong"
+                aria-hidden
+              />
+              {listing.available_rooms}{" "}
+              {listing.available_rooms === 1 ? "room" : "rooms"} free
             </li>
           )}
         </ul>

@@ -1,11 +1,21 @@
-import { BedIcon, PencilSimpleIcon, PlusIcon, ReceiptIcon, TrashIcon, UsersIcon } from "@phosphor-icons/react/ssr";
+import {
+  BedIcon,
+  PencilSimpleIcon,
+  PlusIcon,
+  ReceiptIcon,
+  TrashIcon,
+  UsersIcon,
+} from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 import { MoveOutDialog } from "@/components/dashboard/move-out-dialog";
+import { MoveRoomDialog } from "@/components/dashboard/move-room-dialog";
+import { RoomBoard } from "@/components/dashboard/room-board";
 import { OccupantDialog } from "@/components/dashboard/occupant-dialog";
 import { PaymentDialog } from "@/components/dashboard/payment-dialog";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
+import { CsvButton } from "@/components/shared/csv-button";
 import { EmptyState } from "@/components/shared/empty-state";
 import { InitialsAvatar } from "@/components/shared/initials-avatar";
 import { PageHeader } from "@/components/shared/page-header";
@@ -33,10 +43,28 @@ export default async function OccupantsPage() {
     getOccupantOptions(),
   ]);
   const total = properties.reduce((n, p) => n + p.occupantCount, 0);
+  const csvRows = properties.flatMap((p) =>
+    p.rooms.flatMap((room) =>
+      room.current.map((o) => ({
+        Property: p.name,
+        Room: room.name,
+        Name: o.full_name,
+        Phone: o.contact_phone ?? "",
+        "Moved in": o.move_in_date,
+        "Usual rent": suggestedRent(
+          room.monthly_price,
+          room.pricing_type,
+          room.current.length,
+        ),
+        Notes: o.notes ?? "",
+      })),
+    ),
+  );
 
   return (
     <div>
-      <PageHeader icon={UsersIcon}
+      <PageHeader
+        icon={UsersIcon}
         title="Occupants"
         description="Current occupants, grouped by property and room. Room availability updates automatically when people move in or out."
         actions={
@@ -64,14 +92,26 @@ export default async function OccupantsPage() {
         />
       ) : (
         <div className="space-y-8">
-          <p className="text-sm text-muted-foreground">
-            {people(total)} living in your properties right now. Past occupants are hidden here; their records and payment
-            history are kept.
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-muted-foreground">
+              {people(total)} living in your properties right now. Past
+              occupants are hidden here; their records and payment history are
+              kept.
+            </p>
+            <CsvButton
+              rows={csvRows}
+              filename={`abodee-occupants-${new Date().toISOString().slice(0, 10)}.csv`}
+            />
+          </div>
           {properties
             .filter((p) => p.rooms.length > 0)
             .map((property) => (
-              <PropertyGroup key={property.id} property={property} roomOptions={roomOptions} occupantOptions={occupantOptions} />
+              <PropertyGroup
+                key={property.id}
+                property={property}
+                roomOptions={roomOptions}
+                occupantOptions={occupantOptions}
+              />
             ))}
         </div>
       )}
@@ -92,7 +132,9 @@ function PropertyGroup({
     <section aria-labelledby={`prop-${property.id}`} className="surface">
       <header className="flex flex-wrap items-baseline justify-between gap-2 border-b px-5 py-4">
         <h2 id={`prop-${property.id}`} className="text-lg font-semibold">
-          <span className="mr-2 rounded-full bg-muted px-3 py-1 align-middle text-xs font-semibold">Property {property.number}</span>
+          <span className="mr-2 rounded-full bg-muted px-3 py-1 align-middle text-xs font-semibold">
+            Property {property.number}
+          </span>
           <span className="sr-only">: </span>
           {property.name}
         </h2>
@@ -100,14 +142,21 @@ function PropertyGroup({
           {people(property.occupantCount)}
           <span className="font-normal text-muted-foreground">
             {" "}
-            in {property.rooms.length} {property.rooms.length === 1 ? "room" : "rooms"}
+            in {property.rooms.length}{" "}
+            {property.rooms.length === 1 ? "room" : "rooms"}
           </span>
         </p>
       </header>
 
+      {property.rooms.length > 0 && <RoomBoard rooms={property.rooms} />}
+
       <ul className="divide-y">
         {property.rooms.map((room) => (
-          <li key={room.id} className="px-5 py-4">
+          <li
+            key={room.id}
+            id={`room-${room.id}`}
+            className="scroll-mt-24 px-5 py-4"
+          >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="flex items-center gap-3 font-semibold">
                 <span className="flex size-9 items-center justify-center rounded-full bg-olive-muted text-olive-strong">
@@ -117,7 +166,8 @@ function PropertyGroup({
               </h3>
               <div className="flex items-center gap-2">
                 <span className="text-sm">
-                  {room.current.length} of {room.capacity} {room.pricing_type === "per_bed" ? "beds filled" : "max"}
+                  {room.current.length} of {room.capacity}{" "}
+                  {room.pricing_type === "per_bed" ? "beds filled" : "max"}
                 </span>
                 <StatusBadge kind="room" status={room.status} />
               </div>
@@ -141,15 +191,18 @@ function PropertyGroup({
             ) : (
               <ul className="mt-3 space-y-2">
                 {room.current.map((o) => (
-                  <li key={o.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-muted/60 p-3">
+                  <li
+                    key={o.id}
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-muted/60 p-3"
+                  >
                     <div className="flex min-w-0 items-center gap-3">
                       <InitialsAvatar name={o.full_name} />
                       <div className="min-w-0">
-                      <p className="font-medium">{o.full_name}</p>
-                      <p className="text-sm text-muted-foreground">
-                        Moved in {formatDate(o.move_in_date)}
-                        {o.contact_phone ? `, ${o.contact_phone}` : ""}
-                      </p>
+                        <p className="font-medium">{o.full_name}</p>
+                        <p className="text-sm text-muted-foreground">
+                          Moved in {formatDate(o.move_in_date)}
+                          {o.contact_phone ? `, ${o.contact_phone}` : ""}
+                        </p>
                       </div>
                     </div>
                     <div className="flex gap-1">
@@ -157,17 +210,47 @@ function PropertyGroup({
                         occupantOptions={occupantOptions}
                         defaults={{
                           occupantId: o.id,
-                          amount: String(suggestedRent(room.monthly_price, room.pricing_type, room.current.length)),
+                          amount: String(
+                            suggestedRent(
+                              room.monthly_price,
+                              room.pricing_type,
+                              room.current.length,
+                            ),
+                          ),
                           periodStart: currentMonthRange().start,
                           periodEnd: currentMonthRange().end,
                         }}
                         trigger={
-                          <Button variant="ghost" size="sm" aria-label={`Record a payment for ${o.full_name}`}>
-                            <ReceiptIcon /> <span className="hidden md:inline">Payment</span>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            aria-label={`Record a payment for ${o.full_name}`}
+                          >
+                            <ReceiptIcon />{" "}
+                            <span className="hidden md:inline">Payment</span>
                           </Button>
                         }
                       />
-                      <MoveOutDialog occupantId={o.id} name={o.full_name} moveInDate={o.move_in_date} />
+                      <MoveRoomDialog
+                        name={o.full_name}
+                        roomOptions={roomOptions}
+                        occupant={{
+                          id: o.id,
+                          values: {
+                            roomId: room.id,
+                            fullName: o.full_name,
+                            contactPhone: o.contact_phone ?? "",
+                            moveInDate: o.move_in_date,
+                            moveOutDate: "",
+                            notes: o.notes ?? "",
+                          },
+                        }}
+                      />
+                      <MoveOutDialog
+                        occupantId={o.id}
+                        name={o.full_name}
+                        moveInDate={o.move_in_date}
+                      />
                       <OccupantDialog
                         roomOptions={roomOptions}
                         occupant={{
@@ -182,8 +265,13 @@ function PropertyGroup({
                           },
                         }}
                         trigger={
-                          <Button variant="ghost" size="sm" aria-label={`Edit ${o.full_name}`}>
-                            <PencilSimpleIcon /> <span className="hidden md:inline">Edit</span>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            aria-label={`Edit ${o.full_name}`}
+                          >
+                            <PencilSimpleIcon />{" "}
+                            <span className="hidden md:inline">Edit</span>
                           </Button>
                         }
                       />
@@ -209,22 +297,31 @@ function PropertyGroup({
                   </li>
                 ))}
                 {/* Space left in this room: add the next person here directly. */}
-                {room.status === "available" && room.current.length < room.capacity && (
-                  <li className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-dashed px-3 py-2 text-sm text-muted-foreground">
-                    <span>
-                      {room.capacity - room.current.length} {room.capacity - room.current.length === 1 ? "space" : "spaces"} left
-                    </span>
-                    <OccupantDialog
-                      roomOptions={roomOptions}
-                      defaultRoomId={room.id}
-                      trigger={
-                        <Button variant="outline" size="sm" aria-label={`Add an occupant to ${room.name}`}>
-                          <PlusIcon /> Add occupant
-                        </Button>
-                      }
-                    />
-                  </li>
-                )}
+                {room.status === "available" &&
+                  room.current.length < room.capacity && (
+                    <li className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-dashed px-3 py-2 text-sm text-muted-foreground">
+                      <span>
+                        {room.capacity - room.current.length}{" "}
+                        {room.capacity - room.current.length === 1
+                          ? "space"
+                          : "spaces"}{" "}
+                        left
+                      </span>
+                      <OccupantDialog
+                        roomOptions={roomOptions}
+                        defaultRoomId={room.id}
+                        trigger={
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            aria-label={`Add an occupant to ${room.name}`}
+                          >
+                            <PlusIcon /> Add occupant
+                          </Button>
+                        }
+                      />
+                    </li>
+                  )}
               </ul>
             )}
           </li>

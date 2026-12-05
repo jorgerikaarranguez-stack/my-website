@@ -1,10 +1,17 @@
 "use server";
 
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
-import { homeFor, safeNextPath, type UserRole } from "@/lib/auth";
+import { getCurrentUser, homeFor, safeNextPath, type UserRole } from "@/lib/auth";
+import { siteUrl } from "@/lib/constants";
 import { createClient } from "@/lib/supabase/server";
-import { loginSchema, registerSchema } from "@/lib/validations/auth";
+import {
+  forgotPasswordSchema,
+  loginSchema,
+  registerSchema,
+  resetPasswordSchema,
+} from "@/lib/validations/auth";
 
 export type AuthActionResult = { error: string } | undefined;
 
@@ -79,4 +86,62 @@ export async function logoutAction(): Promise<void> {
   const supabase = await createClient();
   await supabase.auth.signOut();
   redirect("/login");
+}
+
+/** The address this request came in on (so preview sites link back to themselves). */
+async function currentOrigin(): Promise<string> {
+  const h = await headers();
+  const host = h.get("x-forwarded-host") ?? h.get("host");
+  if (!host) return siteUrl;
+  const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
+  return `${proto}://${host}`;
+}
+
+export type ForgotPasswordResult = { error: string } | { sent: true };
+
+/**
+ * Sends a password reset email. Always reports "sent" for a valid email, so the
+ * form never reveals which emails have accounts.
+ */
+export async function requestPasswordResetAction(input: unknown): Promise<ForgotPasswordResult> {
+  const parsed = forgotPasswordSchema.safeParse(input);
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Please check the form." };
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(parsed.data.email, {
+    redirectTo: `${await currentOrigin()}/auth/confirm?next=/reset-password`,
+  });
+  if (error) {
+    if (error.status === 429) {
+      return { error: "Too many emails were sent. Please wait a few minutes and try again." };
+    }
+    console.error("requestPasswordResetAction:", error.code, error.message);
+  }
+  return { sent: true };
+}
+
+/** Saves the new password for the person who opened the reset link, then opens their dashboard. */
+export async function updatePasswordAction(input: unknown): Promise<AuthActionResult> {
+  const parsed = resetPasswordSchema.safeParse(input);
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Please check the form." };
+  }
+  const user = await getCurrentUser();
+  if (!user) {
+    return { error: "This reset link has expired. Ask for a new one on the Forgot password page." };
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
+  if (error) {
+    if (error.code === "same_password") {
+      return { error: "Choose a password that is different from your old one." };
+    }
+    if (error.code === "weak_password") {
+      return { error: "That password is too weak. Try a longer one." };
+    }
+    console.error("updatePasswordAction:", error.code, error.message);
+    return { error: "We couldn't save your new password. Please try again." };
+  }
+  redirect(homeFor(user.role));
 }

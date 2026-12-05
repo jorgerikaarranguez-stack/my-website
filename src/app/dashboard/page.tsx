@@ -45,6 +45,23 @@ export default async function LandlordDashboardPage() {
         }
       />
 
+      {summary.newInquiries > 0 && (
+        <Link
+          href="/dashboard/inquiries?status=new"
+          className="flex items-center gap-4 rounded-3xl bg-warning-muted p-5 transition-colors hover:bg-warning-muted/70 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+        >
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-card text-warning">
+            <ChatCircleTextIcon className="size-[1.375rem]" aria-hidden />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold">
+              You have {summary.newInquiries} new {summary.newInquiries === 1 ? "inquiry" : "inquiries"}
+            </span>
+            <span className="block text-sm text-foreground/80">People are waiting for your reply. Tap to read them.</span>
+          </span>
+        </Link>
+      )}
+
       {announcements.length > 0 && (
         <section aria-label="Announcements" className="space-y-3">
           {announcements.map((a) => (
