@@ -68,6 +68,8 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 
 - [x] **E, F, G. Easier payments (owner)** — Payments opens on a **This month** tab (`ThisMonthPayments`, no `status` in the URL; `?status=all` = every record, then Paid / Pending / Overdue): current occupants grouped property → room, usual rent (`suggestedRent` in `lib/format.ts`: bed price, or a whole-room rent split between the people in the room), summary (paid X of Y, collected, expected), **Mark paid** (new record for this month paid today via `savePaymentAction`, or `markPaymentPaidAction` on an existing unpaid one) and **Other amount** (form prefilled). `PaymentDialog`: only current occupants (a moved-out person only on their own old record), rent fills in when the amount is empty, today's date fills in when status becomes Paid, `defaults` prop. Occupants page: **Payment** button on each current occupant. `getOccupantOptions` returns `rent` and `current`; `getOccupancyByProperty`/`getMyOccupants` also read room `monthly_price`. Read-only query additions; no schema or validation changes. Not tested logged in (no test accounts).
 
+- [x] **Room shortcuts on the landlord overview (owner)** — summary tiles "Total rooms" and "Vacant rooms" now link (arrow) to the rooms page when there is one property, else to `/dashboard/properties`; each property card's four tiles link too (Total/Vacant → that property's rooms, Occupied → occupants, New inquiries → inquiries) via `Metric` `href` (stretched link, arrow in the corner). Visual/navigation only.
+
 ## Useful commands
 
 ```bash
