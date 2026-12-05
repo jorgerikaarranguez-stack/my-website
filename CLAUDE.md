@@ -58,6 +58,8 @@ Read first: `docs/project-plan.md` (requirements, architecture, design decisions
 
 - [x] **Card chips + photo carousel (owner)** — `PropertyCard` fact chips sit at the bottom of every card as two even chips side by side, or stacked when the card is narrower than 14.5rem (container query `@container` / `@[14.5rem]:grid-cols-2`), so all cards in a grid match; no wrapping mid-row. Photo viewer (`PropertyGallery` → `PhotoCarousel`) is a native scroll-snap swipe strip: every photo fills the same 4:3 frame (max 68svh, `object-cover`), no arrow buttons (owner: swipe only), arrow keys and trackpad also work, dots below (filled = current), opens on the clicked photo; thumbnails removed. Checked on 8 devices (320 phone to 1440 desktop); axe 0 in the viewer. Card grids tightened (owner: "big gap"): homepage panel `p-4 sm:p-6`, grid `gap-4` on the homepage and `/properties` (cards 315 → 341px at desktop, still 3 per row).
 
+- [x] **Room status can't be set to full by hand (owner, item J)** — room form offers only "Open for occupants" / "Not available (e.g. repairs)"; `createRoomAction`/`updateRoomAction` work out open vs full from current occupants with the database's own rule (`roomStatus`: whole-room rental full at 1, bedspace full when every bed is taken). Form shows "Living here now: X of Y"; rooms page shows "X of Y filled" on phones; room badges read Open / Full / Not available; occupant room picker says (full) / (not available). Schema, validation and DB triggers unchanged. Rooms wrongly marked full before this fix correct themselves when edited and saved. Not tested logged in (no test accounts).
+
 ## Useful commands
 
 ```bash

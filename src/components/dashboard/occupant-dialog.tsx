@@ -90,7 +90,7 @@ export function OccupantDialog({ trigger, roomOptions, occupant, defaultRoomId }
                       {roomOptions.map((r) => (
                         <SelectItem key={r.id} value={r.id}>
                           {r.label}
-                          {r.status !== "available" ? ` (${r.status})` : ""}
+                          {r.status === "occupied" ? " (full)" : r.status === "unavailable" ? " (not available)" : ""}
                         </SelectItem>
                       ))}
                     </SelectContent>

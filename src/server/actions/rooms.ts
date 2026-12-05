@@ -7,14 +7,25 @@ import { afterChange, dbError, fail, landlordContext, type ActionResult } from "
 
 const idSchema = z.uuid();
 
-function toRow(data: z.output<typeof roomSchema>) {
+/**
+ * "Full" is never chosen by hand: it follows the occupants, using the same rule
+ * as the database (a whole-room rental is full with 1 person, a bedspace room
+ * when every bed is taken). Only "unavailable" (repairs) is a manual choice.
+ */
+function roomStatus(data: z.output<typeof roomSchema>, activeOccupants: number) {
+  if (data.status === "unavailable") return "unavailable" as const;
+  const full = data.pricingType === "per_room" ? activeOccupants >= 1 : activeOccupants >= data.capacity;
+  return full ? ("occupied" as const) : ("available" as const);
+}
+
+function toRow(data: z.output<typeof roomSchema>, activeOccupants: number) {
   return {
     name: data.name,
     room_type_id: data.roomTypeId,
     pricing_type: data.pricingType,
     monthly_price: data.monthlyPrice,
     capacity: data.capacity,
-    status: data.status,
+    status: roomStatus(data, activeOccupants),
     description: data.description || null,
   };
 }
@@ -37,7 +48,7 @@ export async function createRoomAction(propertyId: string, input: unknown): Prom
   const ctx = await landlordContext();
   if (!(await ownsProperty(ctx, propertyId))) return fail("Property not found.");
 
-  const { error } = await ctx.supabase.from("rooms").insert({ ...toRow(parsed.data), property_id: propertyId });
+  const { error } = await ctx.supabase.from("rooms").insert({ ...toRow(parsed.data, 0), property_id: propertyId });
   if (error) return fail(error.code === "23505" ? "Another room in this property already has that name." : dbError(error));
 
   afterChange({ publicPages: true });
@@ -50,7 +61,19 @@ export async function updateRoomAction(roomId: string, input: unknown): Promise<
   if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? "Please check the form.");
   const { supabase } = await landlordContext();
 
-  const { data, error } = await supabase.from("rooms").update(toRow(parsed.data)).eq("id", roomId).select("id");
+  // Current occupants (still living there), so the status matches reality.
+  const { count, error: countError } = await supabase
+    .from("occupants")
+    .select("id", { count: "exact", head: true })
+    .eq("room_id", roomId)
+    .is("move_out_date", null);
+  if (countError) return fail(dbError(countError));
+
+  const { data, error } = await supabase
+    .from("rooms")
+    .update(toRow(parsed.data, count ?? 0))
+    .eq("id", roomId)
+    .select("id");
   if (error) return fail(error.code === "23505" ? "Another room in this property already has that name." : dbError(error));
   if (!data?.length) return fail("Room not found.");
 
